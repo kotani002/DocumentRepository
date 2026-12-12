@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Markdown(:::note / :::more 記法つき)を、共通スタイルのHTMLに変換する。
+"""Markdown(:::note / :::more / :::anim 記法つき)を、共通スタイルのHTMLに変換する。
 
 使い方(リポジトリのルートで実行):
     python tools/md2html.py docs/git/git-study.md docs/git/index.html
@@ -45,17 +45,41 @@ def convert_more(src: str) -> str:
     return pattern.sub(repl, src)
 
 
+def convert_anim(src: str) -> str:
+    """:::anim 名前 ... ::: を、アニメーション図の入れ物 <div class="anim"> に置き換える。
+
+    中には静止画を書いておく(JS が動かないときは、そのまま表示される)。
+    図の中身は assets/js/anim-scenes.js の ANIM_SCENES["名前"] に書く。
+    """
+    pattern = re.compile(r"^:::anim[ \t]+([\w-]+)[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
+    return pattern.sub(lambda m: (f'<div class="anim" data-anim="{m.group(1)}" markdown="1">\n\n'
+                                  f'{m.group(2)}\n\n</div>'), src)
+
+
 def main(md_path: str, out_path: str) -> None:
     src = open(md_path, encoding="utf-8").read()
     title = re.search(r"^# (.+)$", src, re.M).group(1).strip()
     src = re.sub(r"^# .+\n", "", src, count=1, flags=re.M)
 
     body = markdown.markdown(
-        convert_more(convert_notes(src)),
+        convert_more(convert_anim(convert_notes(src))),
         extensions=["tables", "fenced_code", "sane_lists", "md_in_html"],
     )
 
     body = re.sub(r"<p>(<img [^>]*>)</p>", r'<div class="figure">\1</div>', body)
+
+    # スマホ用の図(○○_sp.svg)があれば、幅 640px 以下ではそちらに切り替える
+    out_dir_abs = os.path.dirname(os.path.abspath(out_path))
+
+    def use_sp(m):
+        src = m.group(2)
+        sp = re.sub(r"\.svg$", "_sp.svg", src)
+        if sp == src or not os.path.exists(os.path.join(out_dir_abs, sp)):
+            return m.group(0)
+        return (f'<div class="figure figure-fit"><picture>'
+                f'<source media="(max-width: 640px)" srcset="{sp}">{m.group(1)}</picture></div>')
+
+    body = re.sub(r'<div class="figure">(<img [^>]*src="([^"]+)"[^>]*>)</div>', use_sp, body)
     body = body.replace("<p>※", '<p class="footnote">※')
 
     # h2 に id を付け、目次(最初の h2 直後の番号付きリスト)をリンクにする
@@ -78,6 +102,11 @@ def main(md_path: str, out_path: str) -> None:
     out_dir = os.path.dirname(os.path.abspath(out_path))
     css = os.path.relpath(os.path.join(ROOT, "assets", "css", "style.css"), out_dir).replace(os.sep, "/")
     js = os.path.relpath(os.path.join(ROOT, "assets", "js", "doc.js"), out_dir).replace(os.sep, "/")
+    anim = ""
+    if 'class="anim"' in body:
+        js_dir = os.path.relpath(os.path.join(ROOT, "assets", "js"), out_dir).replace(os.sep, "/")
+        anim = (f'<script src="{js_dir}/anim-scenes.js"></script>\n'
+                f'<script src="{js_dir}/anim.js"></script>\n')
     top = os.path.relpath(ROOT, out_dir).replace(os.sep, "/") + "/"
 
     html = f"""<!DOCTYPE html>
@@ -96,7 +125,7 @@ def main(md_path: str, out_path: str) -> None:
 </main>
 <footer>資料置き場</footer>
 <script src="{js}"></script>
-</body>
+{anim}</body>
 </html>
 """
     open(out_path, "w", encoding="utf-8").write(html)

@@ -51,6 +51,20 @@ python tools/md2html.py docs/git/git-study.md docs/git/index.html
 
 内容は、前後を `:::note`(または `:::more 見出し`)と `:::` の行で挟みます。`:::more` の中には `:::note` を書けます。
 
+### アニメーション図(`:::anim`)
+
+ボタンで1コマずつ進む図を入れられます。中には静止画を書いておきます(JavaScript が動かないときは、静止画がそのまま表示されます)。
+
+```
+:::anim commit-push
+![commitとpushの違い](images/git_commit_push.svg)
+:::
+```
+
+- 図の中身とコマの説明は `assets/js/anim-scenes.js` に書く(書き方は `assets/js/anim.js` の先頭)
+- 動かす仕組みは `assets/js/anim.js`(すべての図で共通)
+- `:::anim` があるページだけ、この2つの JavaScript が読み込まれる
+
 ## GitHub Pages の設定
 
 1. リポジトリの Settings → Pages を開く

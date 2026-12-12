@@ -128,7 +128,11 @@ GitHub のような預け先は、ほかにもあります(GitLab、Bitbucket �
 commit は「自分の PC にセーブ」、push は「そのセーブを GitHub に送る」です。
 :::
 
+「次へ ▶」を押すと、1コマずつ進みます。
+
+:::anim commit-push
 ![commitとpushの違い](images/git_commit_push.svg)
+:::
 
 | | commit | push |
 |---|---|---|
