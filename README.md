@@ -65,6 +65,15 @@ python tools/md2html.py docs/git/git-study.md docs/git/index.html
 - 動かす仕組みは `assets/js/anim.js`(すべての図で共通)
 - `:::anim` があるページだけ、この2つの JavaScript が読み込まれる
 
+### 画像の自動の設定
+
+変換スクリプトは、画像に次の設定を自動で付けます。
+
+| 画像 | 付く設定 |
+|---|---|
+| 写真(PNG・JPEG・WebP) | 表示する直前に読み込む(`loading="lazy"`)。幅と高さを書く(読み込んだときに本文がずれない)。スマホでは画面の幅に合わせる |
+| SVG の図で、同じ名前の `○○_sp.svg` がある | 幅 640px 以下では `○○_sp.svg`(スマホ用の図)に切り替える |
+
 ## GitHub Pages の設定
 
 1. リポジトリの Settings → Pages を開く

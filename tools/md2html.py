@@ -56,6 +56,39 @@ def convert_anim(src: str) -> str:
                                   f'{m.group(2)}\n\n</div>'), src)
 
 
+def image_size(path: str):
+    """PNG / JPEG / WebP の幅と高さを返す(読めないときは None)。標準ライブラリだけで読む。"""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(64)
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+            if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+                kind = head[12:16]
+                if kind == b"VP8X":
+                    return 1 + int.from_bytes(head[24:27], "little"), 1 + int.from_bytes(head[27:30], "little")
+                if kind == b"VP8 ":
+                    return (int.from_bytes(head[26:28], "little") & 0x3FFF,
+                            int.from_bytes(head[28:30], "little") & 0x3FFF)
+                if kind == b"VP8L":
+                    b = int.from_bytes(head[21:25], "little")
+                    return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+            if head[:2] == b"\xff\xd8":
+                f.seek(2)
+                while True:
+                    marker = f.read(2)
+                    if len(marker) < 2 or marker[0] != 0xFF:
+                        return None
+                    length = int.from_bytes(f.read(2), "big")
+                    if marker[1] in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                        data = f.read(5)
+                        return int.from_bytes(data[3:5], "big"), int.from_bytes(data[1:3], "big")
+                    f.seek(length - 2, 1)
+    except OSError:
+        return None
+    return None
+
+
 def main(md_path: str, out_path: str) -> None:
     src = open(md_path, encoding="utf-8").read()
     title = re.search(r"^# (.+)$", src, re.M).group(1).strip()
@@ -80,6 +113,21 @@ def main(md_path: str, out_path: str) -> None:
                 f'<source media="(max-width: 640px)" srcset="{sp}">{m.group(1)}</picture></div>')
 
     body = re.sub(r'<div class="figure">(<img [^>]*src="([^"]+)"[^>]*>)</div>', use_sp, body)
+
+    # 写真(PNG / JPEG / WebP)は、表示する直前に読み込み、スマホでは画面の幅に合わせる。
+    # 幅と高さを書いておくと、読み込んだときに本文がずれない。
+    def photo(m):
+        img, src = m.group(1), m.group(2)
+        if not re.search(r"\.(png|jpe?g|webp)$", src, re.I) or src.startswith(("http:", "https:")):
+            return m.group(0)
+        extra = ' loading="lazy" decoding="async"'
+        size = image_size(os.path.join(out_dir_abs, src))
+        if size:
+            extra += f' width="{size[0]}" height="{size[1]}"'
+        img = re.sub(r"\s*/?>$", extra + " />", img)
+        return f'<div class="figure figure-photo">{img}</div>'
+
+    body = re.sub(r'<div class="figure">(<img [^>]*src="([^"]+)"[^>]*>)</div>', photo, body)
     body = body.replace("<p>※", '<p class="footnote">※')
 
     # h2 に id を付け、目次(最初の h2 直後の番号付きリスト)をリンクにする

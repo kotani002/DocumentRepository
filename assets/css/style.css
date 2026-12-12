@@ -168,6 +168,11 @@
     .figure-fit img { width: 100%; max-width: 440px; margin: 8px auto; }
     .figure-fit::before { content: none; }
   }
+  /* 画面写真は、どの幅でも横スクロールさせずに画面の幅に合わせる(タップで拡大できる) */
+  .figure-photo img { width: auto; max-width: 100%; height: auto; }
+  @media (max-width: 700px) {
+    .figure-photo img { width: 100%; max-width: 100%; margin: 8px auto; }
+  }
 
   /* ---- スマホ向けの追加UI ---- */
   .figure img { cursor: zoom-in; }
@@ -217,6 +222,9 @@
   .anim-stage .is-glow { filter: drop-shadow(0 0 7px #f9a825) drop-shadow(0 0 2px #f9a825); }
   .anim-stage .anim-pop { transform-box: fill-box; transform-origin: center; }
   .anim-stage .anim-pop.is-hidden { transform: scale(.3); }
+  .anim-stage .anim-late:not(.is-hidden) { transition-delay: .75s; }
+  tr.anim-row-on td { background: var(--yellow-soft) !important; transition: background .3s; }
+  tr.anim-row-on td:first-child { box-shadow: inset 5px 0 0 var(--yellow); }
   .anim-caption { min-height: 3.6em; margin: 8px 4px; padding: 8px 12px; background: var(--yellow-light); border-left: 6px solid var(--yellow); border-radius: 6px; font-size: 1.05rem; }
   .anim-step { display: inline-block; min-width: 1.7em; margin-right: 8px; padding: 0 6px; text-align: center; color: #ffffff; background: var(--blue); border-radius: 12px; font-weight: bold; font-size: .9em; }
   .anim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 4px; }

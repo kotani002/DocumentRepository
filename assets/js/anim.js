@@ -13,6 +13,11 @@
  *   - SVG に書いた is-〇〇 のクラスが、その部品の最初の状態になる
  *   使えるクラス: is-hidden(隠す) is-dim(薄くする) is-glow(光らせる) と、
  *   図ごとに anim-scenes.js の css で決めたクラス
+ *   ずっと付けておくクラス: anim-pop(出るときに大きくなる) anim-late(少し遅れて出る)
+ *
+ * 表と連動させる:
+ *   図に linkTable: true を書き、コマに row: 0 のように行の番号(0 から)を書くと、
+ *   図のすぐ後ろ(次の見出しまで)にある表の、その行が光る
  */
 (function () {
   "use strict";
@@ -75,6 +80,14 @@
       };
     });
 
+    // 図のすぐ後ろ(次の h2 まで)にある表を探す
+    var rows = null;
+    if (scene.linkTable) {
+      for (var n = box.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) {
+        if (n.tagName === "TABLE" && n.tBodies[0]) { rows = n.tBodies[0].rows; break; }
+      }
+    }
+
     var cur = -1, timer = null;
 
     function show(k, forward) {
@@ -95,6 +108,9 @@
       caption.innerHTML = '<span class="anim-step">' + (k + 1) + "</span>" + scene.steps[k].text;
       count.textContent = (k + 1) + " / " + scene.steps.length;
       Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle("on", i <= k); });
+      if (rows) {
+        Array.prototype.forEach.call(rows, function (tr, i) { tr.classList.toggle("anim-row-on", i === scene.steps[k].row); });
+      }
       prev.disabled = k === 0;
       next.disabled = k === scene.steps.length - 1;
       if (next.disabled) stopAuto();
