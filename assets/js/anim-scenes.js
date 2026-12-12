@@ -166,6 +166,9 @@ window.ANIM_SCENES["commit-push"] = {
       '<rect width="' + w + '" height="' + h + '" fill="#ffffff"/>' + body.join("") + '</svg>';
   }
 
+  // ほかの資料の図からも使えるように公開する
+  window.ANIM_PARTS = { node: node, line: line, file: file, pill: pill, text: text, frame: frame, svg: svg };
+
   var S = window.ANIM_SCENES;
 
   /* ---- 4. stage の役割 ---- */
@@ -314,6 +317,252 @@ window.ANIM_SCENES["commit-push"] = {
         set: { ghM: "", ghMLine2: "is-hidden", ghC: "is-hidden", ghFeatLine: "is-hidden", ghFeatLabel: "is-hidden",
                midPull: "is-glow", flyM: { cls: "", then: "fw-down" }, pcMLine: "", pcM: "is-glow",
                pcC: "is-hidden", pcFeatLine: "is-hidden", pcFeatLabel: "is-hidden" } }
+    ]
+  };
+})();
+
+/* ======== 2.Git入門 の図 ======== */
+(function () {
+  var P = window.ANIM_PARTS, S = window.ANIM_SCENES;
+  var node = P.node, line = P.line, file = P.file, pill = P.pill, text = P.text, frame = P.frame, svg = P.svg;
+  // 名札(branch の名前や「今ここ」)
+  function tag(cx, cy, w, label, attrs, kind) {
+    var c = kind === "work" ? ["#ffd54f", "#f9a825"] : kind === "remote" ? ["#e3f2fd", "#1565c0"] : ["#ffffff", "#607d8b"];
+    return '<g' + (attrs ? " " + attrs : "") + '><rect x="' + (cx - w / 2) + '" y="' + (cy - 14) + '" width="' + w + '" height="28" rx="14" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="2"/>' +
+      text(cx, cy + 6, label, "", 15, "#212121", "middle") + '</g>';
+  }
+  function box(x, y, w, h, fill, stroke) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>';
+  }
+
+  /* ---- 2. commit とは:変更が通る4つの場所 ---- */
+  S["commit-flow"] = {
+    title: "変更が通る4つの場所(アニメーション)",
+    css: ".cf-a { transform: translate(0,0); } .cf-a.cf-staged { transform: translateX(196px); } .cf-fly { transform: translateY(0); } .cf-fly.cf-sent { transform: translateY(190px); }",
+    svg: svg(600, 420, [
+      frame(4, 4, 592, 228, "pc", "自分の PC(Local)"),
+      box(16, 48, 176, 140, "#f5faff", "#90caf9"), text(104, 72, "作業中のフォルダ", "", 17, "#0d47a1", "middle"),
+      box(212, 48, 176, 140, "#fff8e1", "#f9a825"), text(300, 72, "stage(かご)", "", 17, "#8a5a00", "middle"),
+      box(408, 48, 176, 140, "#f1f8e9", "#81c784"), text(496, 72, "自分の PC の記録", "", 17, "#1b5e20", "middle"),
+      line(456, 140, 478, 140), node(440, 140, "A", "plain", "", 16), node(496, 140, "B", "plain", "", 16),
+      line(512, 140, 534, 140, 'data-k="cfLine" class="is-hidden"'),
+      node(552, 140, "C", "work", 'data-k="cfC" class="anim-pop anim-late is-hidden"', 16),
+      file(44, 108, 120, "a.txt", 'data-k="cfA" class="cf-a"'),
+      line(194, 210, 210, 210, 'data-k="cfAddLine" class="is-dim"'), pill(202, 210, 64, "add", 'data-k="cfAdd" class="is-dim"'),
+      line(390, 210, 406, 210, 'data-k="cfComLine" class="is-dim"'), pill(398, 210, 92, "commit", 'data-k="cfCom" class="is-dim"'),
+      frame(4, 272, 592, 144, "gh", "GitHub(Remote)"),
+      line(456, 330, 478, 330), node(440, 330, "A", "plain", "", 16), node(496, 330, "B", "plain", "", 16),
+      line(512, 330, 534, 330, 'data-k="cfRLine" class="anim-late is-hidden"'),
+      node(552, 330, "C", "work", 'data-k="cfRC" class="anim-pop anim-late is-hidden"', 16),
+      '<g data-k="cfPush" class="is-dim">' + line(552, 236, 552, 310) + pill(486, 252, 76, "push", "") + '</g>',
+      text(300, 392, "作業中 → stage → 自分の PC の記録 → GitHub", 'data-k="cfSum" class="is-hidden"', 17, "#0d47a1", "middle"),
+      node(552, 140, "C", "work", 'data-k="cfFly" class="cf-fly is-hidden"', 16)
+    ]),
+    steps: [
+      { text: "<b>作業中のフォルダ</b>で、a.txt を編集しました。", set: { cfA: "is-glow" } },
+      { text: "<b>add</b> で、a.txt を <b>stage(かご)</b>に入れます。", set: { cfA: { cls: "is-glow", then: "cf-staged" }, cfAdd: "is-glow", cfAddLine: "" } },
+      { text: "<b>commit</b> で、かごの中身を<b>自分の PC の記録</b>にセーブします。C が増えました。",
+        set: { cfA: "is-hidden cf-staged", cfAdd: "is-dim", cfAddLine: "is-dim", cfCom: "is-glow", cfComLine: "", cfLine: "", cfC: "is-glow" } },
+      { text: "<b>push</b> で、C を <b>GitHub</b> に送ります。",
+        set: { cfCom: "is-dim", cfComLine: "is-dim", cfC: "", cfPush: "is-glow", cfFly: { cls: "", then: "cf-sent" }, cfRLine: "", cfRC: "is-glow" } },
+      { text: "まとめ:変更は <b>作業中 → stage → 自分の PC の記録 → GitHub</b> の順に進みます。",
+        set: { cfPush: "is-dim", cfFly: "is-hidden cf-sent", cfRC: "", cfSum: "" } }
+    ]
+  };
+
+  /* ---- 4. push とは(送れないときも) ---- */
+  S["push"] = {
+    title: "push(アニメーション)",
+    css: ".ps-fly { transform: translateY(0); } .ps-fly.ps-sent { transform: translateY(230px); } .ps-fly.ps-half { transform: translateY(105px); } .ps-up { transform: translateY(0); } .ps-up.ps-got { transform: translate(0,-170px); }",
+    svg: svg(600, 450, [
+      frame(4, 4, 592, 206, "pc", "自分の PC(Local)"),
+      line(132, 100, 158, 100), line(202, 100, 228, 100), line(272, 100, 298, 100),
+      node(110, 100, "A", "plain"), node(180, 100, "B", "plain"), node(250, 100, "C", "plain"), node(320, 100, "D", "work"),
+      line(342, 100, 368, 100, 'data-k="psFLine" class="is-hidden"'),
+      node(390, 100, "F", "work", 'data-k="psF" class="anim-pop is-hidden"'),
+      text(390, 146, "自分の F", 'data-k="psFNote" class="is-hidden"', 16, "#8a5a00", "middle"),
+      node(390, 172, "E", "plain", 'data-k="psPE" class="anim-pop anim-late is-hidden"'),
+      line(410, 162, 444, 116, 'data-k="psML1" class="anim-late is-hidden"'), line(412, 100, 438, 100, 'data-k="psML2" class="anim-late is-hidden"'),
+      node(460, 100, "M", "work", 'data-k="psM" class="anim-pop anim-late is-hidden"'),
+      frame(4, 260, 592, 186, "gh", "GitHub(Remote)"),
+      line(132, 330, 158, 330), line(202, 330, 228, 330), line(272, 330, 298, 330),
+      node(110, 330, "A", "plain"), node(180, 330, "B", "plain"), node(250, 330, "C", "plain"),
+      node(320, 330, "D", "ghost", 'data-k="psGhost"'),
+      node(320, 330, "D", "work", 'data-k="psRD" class="anim-pop anim-late is-hidden"'),
+      text(300, 410, "up to date(手元と同じ)", 'data-k="psSame" class="is-hidden"', 16, "#4a148c", "middle"),
+      line(342, 330, 368, 330, 'data-k="psELine" class="is-hidden"'),
+      node(390, 330, "E", "plain", 'data-k="psE" class="anim-pop is-hidden"'),
+      text(390, 376, "ほかの人の E", 'data-k="psENote" class="is-hidden"', 16, "#546e7a", "middle"),
+      line(412, 330, 438, 330, 'data-k="psRMLine" class="anim-late is-hidden"'),
+      node(460, 330, "M", "work", 'data-k="psRM" class="anim-pop anim-late is-hidden"'),
+      text(520, 336, "✔ 送れた", 'data-k="psOK" class="anim-late is-hidden"', 16, "#2e7d32"),
+      '<g data-k="psArrow" class="is-dim">' + line(530, 214, 530, 256) + text(518, 242, "push", "", 17, "#37474f", "end") + '</g>',
+      '<g data-k="psRej" class="anim-pop anim-late is-hidden"><rect x="250" y="216" width="220" height="38" rx="19" fill="#ffebee" stroke="#c62828" stroke-width="2.5"/>' +
+        text(360, 241, "✖ rejected(拒否)", "", 17, "#b71c1c", "middle") + '</g>',
+      node(320, 100, "D", "work", 'data-k="psFlyD" class="ps-fly is-hidden"'),
+      node(390, 100, "F", "work", 'data-k="psFlyF" class="ps-fly is-hidden"'),
+      node(390, 342, "E", "plain", 'data-k="psFlyE" class="ps-up is-hidden"')
+    ]),
+    steps: [
+      { text: "自分の PC には <b>D</b> がありますが、GitHub にはまだありません。", set: { psGhost: "is-glow" } },
+      { text: "<b>push</b> で、D を GitHub に送ります。", set: { psGhost: "", psArrow: "is-glow", psFlyD: { cls: "", then: "ps-sent" }, psRD: "" } },
+      { text: "手元と GitHub が同じになりました(<b>up to date</b>)。", set: { psArrow: "is-dim", psFlyD: "is-hidden ps-sent", psGhost: "is-hidden", psSame: "" } },
+      { text: "別の日:<b>ほかの人が E</b> を push しました。あなたは手元で <b>F</b> を作りました。",
+        set: { psSame: "is-hidden", psELine: "", psE: "is-glow", psENote: "", psFLine: "", psF: "is-glow", psFNote: "" } },
+      { text: "このまま push すると <b>rejected(拒否)</b>。GitHub のほうが先に進んでいるからです。",
+        set: { psE: "", psArrow: "is-glow", psFlyF: { cls: "", then: "ps-half" }, psRej: "is-glow" } },
+      { text: "先に <b>pull</b> で E を取り込みます。手元で F と E が合流しました(M)。",
+        set: { psArrow: "is-dim", psFlyF: "is-hidden ps-half", psRej: "is-hidden", psFNote: "is-hidden", psFlyE: { cls: "", then: "ps-got" }, psPE: "", psML1: "", psML2: "", psM: "is-glow" } },
+      { text: "もう一度 <b>push</b> すると、今度は送れます。<b>force push(強制上書き)はしない</b>でください。",
+        set: { psFlyE: "is-hidden ps-got", psM: "", psArrow: "is-glow", psRMLine: "", psRM: "is-glow", psOK: "" } }
+    ]
+  };
+
+  /* ---- 5. merge とは(2つの場面) ---- */
+  S["merge"] = {
+    title: "merge(アニメーション)",
+    css: ".mg-t1 { transform: translate(0,0); } .mg-t1.mg-ff { transform: translate(80px,60px); } .mg-t2 { transform: translate(0,0); } .mg-t2.mg-go { transform: translateX(90px); }",
+    svg: svg(600, 450, [
+      frame(4, 4, 592, 442, "pc", "自分の PC(Local)"),
+      '<g data-k="mgCase1">',
+      text(20, 66, "場面1:main に新しい commit がない", "", 16, "#0d47a1"),
+      line(162, 120, 188, 120), node(140, 120, "A", "plain"), node(210, 120, "B", "plain"),
+      '<path d="M224,136 Q240,180 268,180" fill="none" stroke="#37474f" stroke-width="3" marker-end="url(#an-m)"/>',
+      node(290, 180, "C", "work"), tag(380, 180, 96, "feature", ""),
+      text(370, 130, "fast-forward(進めるだけ)", 'data-k="mgFF" class="anim-late is-hidden"', 17, "#8a5a00"),
+      '</g>',
+      tag(210, 86, 76, "main", 'data-k="mgMain1" class="mg-t1"', "work"),
+      '<g data-k="mgCase2" class="is-hidden">',
+      text(20, 262, "場面2:main にも新しい commit がある", "", 16, "#0d47a1"),
+      line(162, 316, 188, 316), line(232, 316, 268, 316),
+      node(140, 316, "A", "plain"), node(210, 316, "B", "plain"), node(290, 316, "D", "plain"),
+      '<path d="M224,332 Q240,390 268,390" fill="none" stroke="#37474f" stroke-width="3" marker-end="url(#an-m)"/>',
+      node(290, 390, "C", "work"), tag(380, 404, 96, "feature", 'data-k="mgFeat2"'),
+      '</g>',
+      line(312, 316, 358, 316, 'data-k="mgL1" class="is-hidden"'), line(308, 378, 362, 330, 'data-k="mgL2" class="is-hidden"'),
+      node(380, 316, "M", "work", 'data-k="mgM" class="anim-pop anim-late is-hidden"'),
+      '<g data-k="mgMNote" class="anim-late is-hidden">' + text(414, 314, "merge commit", "", 17, "#8a5a00") + text(414, 336, "が増える", "", 17, "#8a5a00") + '</g>',
+      tag(290, 282, 76, "main", 'data-k="mgMain2" class="mg-t2 is-hidden"', "work")
+    ]),
+    steps: [
+      { text: "場面1:feature で <b>C</b> を作りました。main には新しい commit がありません。", set: {} },
+      { text: "main に切り替えて feature を merge すると、main の名札が C まで<b>進むだけ</b>です(<b>fast-forward</b>)。",
+        set: { mgMain1: { cls: "is-glow", then: "mg-ff" }, mgFF: "" } },
+      { text: "場面2:今度は、main にも <b>D</b> が増えています。",
+        set: { mgCase1: "is-dim", mgMain1: "is-dim mg-ff", mgFF: "is-hidden", mgCase2: "", mgMain2: "" } },
+      { text: "merge すると、2本の流れをつなぐ <b>merge commit(M)</b>が増え、main の名札が M に進みます。",
+        set: { mgL1: "", mgL2: "", mgM: "is-glow", mgMNote: "", mgMain2: { cls: "is-glow", then: "mg-go" } } },
+      { text: "merge で変わるのは<b>今いる branch(main)だけ</b>。feature は変わりません。",
+        set: { mgM: "", mgMain2: "mg-go", mgFeat2: "is-glow" } }
+    ]
+  };
+
+  /* ---- 6. fetch と pull ---- */
+  S["fetch-pull"] = {
+    title: "fetch と pull(アニメーション)",
+    css: ".fp-f { transform: translateY(0); } .fp-f.fp-down { transform: translateY(200px); } .fp-p { transform: translateY(0); } .fp-p.fp-down2 { transform: translateY(90px); }",
+    svg: svg(600, 460, [
+      frame(4, 4, 592, 156, "gh", "GitHub(Remote)"),
+      text(24, 96, "main", "", 16, "#546e7a"),
+      line(202, 90, 218, 90), line(262, 90, 278, 90), line(322, 90, 338, 90),
+      node(180, 90, "A", "plain", "", 20), node(240, 90, "B", "plain", "", 20), node(300, 90, "C", "plain", "", 20),
+      node(360, 90, "D", "work", 'data-k="fpD"', 20),
+      text(392, 96, "← ほかの人が push", 'data-k="fpDNote"', 17, "#8a5a00"),
+      frame(4, 210, 592, 246, "pc", "自分の PC(Local)"),
+      text(24, 284, "origin/main", "", 16, "#1565c0"), text(24, 304, "(GitHub の控え)", "", 14, "#546e7a"),
+      line(202, 290, 218, 290), line(262, 290, 278, 290),
+      node(180, 290, "A", "plain", "", 20), node(240, 290, "B", "plain", "", 20), node(300, 290, "C", "plain", "", 20),
+      line(322, 290, 338, 290, 'data-k="fpL1" class="anim-late is-hidden"'),
+      node(360, 290, "D", "work", 'data-k="fpD1" class="anim-pop anim-late is-hidden"', 20),
+      text(24, 374, "main", "", 16, "#1b5e20"), text(24, 394, "(作業中)", "", 14, "#546e7a"),
+      line(202, 380, 218, 380), line(262, 380, 278, 380),
+      node(180, 380, "A", "plain", "", 20), node(240, 380, "B", "plain", "", 20), node(300, 380, "C", "plain", "", 20),
+      line(322, 380, 338, 380, 'data-k="fpL2" class="anim-late is-hidden"'),
+      node(360, 380, "D", "work", 'data-k="fpD2" class="anim-pop anim-late is-hidden"', 20),
+      text(392, 386, "C のまま", 'data-k="fpStay" class="is-hidden"', 17, "#78909c"),
+      text(392, 386, "D まで進んだ", 'data-k="fpGo" class="anim-late is-hidden"', 17, "#1b5e20"),
+      '<g data-k="fpFetch" class="is-dim">' + line(470, 164, 470, 270) + pill(530, 214, 80, "fetch", "") + '</g>',
+      '<g data-k="fpPull" class="is-dim">' + line(470, 306, 470, 362) + pill(530, 334, 70, "pull", "") + '</g>',
+      node(360, 90, "D", "work", 'data-k="fpFly" class="fp-f is-hidden"', 20),
+      node(360, 290, "D", "work", 'data-k="fpFly2" class="fp-p is-hidden"', 20)
+    ]),
+    steps: [
+      { text: "ほかの人が <b>D</b> を push しました。GitHub の main が、手元より先に進んでいます。", set: { fpD: "is-glow" } },
+      { text: "<b>fetch</b> で、GitHub の最新を見に行きます。", set: { fpD: "", fpFetch: "is-glow", fpFly: { cls: "", then: "fp-down" }, fpL1: "", fpD1: "is-glow" } },
+      { text: "fetch で変わるのは<b>控え(origin/main)だけ</b>。作業中の main は <b>C のまま</b>です。",
+        set: { fpFetch: "is-dim", fpFly: "is-hidden fp-down", fpD1: "", fpStay: "" } },
+      { text: "<b>pull</b> は、fetch に加えて、作業中の main にも取り込みます(<b>pull = fetch + merge</b>)。",
+        set: { fpStay: "is-hidden", fpPull: "is-glow", fpFly2: { cls: "", then: "fp-down2" }, fpL2: "", fpD2: "is-glow", fpGo: "" } },
+      { text: "これで作業中の main も D まで進みました。迷ったら、まず <b>fetch</b> で確かめてから取り込むのが安全です。",
+        set: { fpPull: "is-dim", fpFly2: "is-hidden fp-down2", fpD2: "" } }
+    ]
+  };
+
+  /* ---- 7. 逆 merge ---- */
+  S["reverse-merge"] = {
+    title: "逆 merge(アニメーション)",
+    svg: svg(600, 400, [
+      frame(4, 4, 592, 392, "pc", "自分の PC(Local)"),
+      tag(70, 100, 92, "main", 'data-k="rmMainTag"'),
+      tag(84, 210, 120, "feature", 'data-k="rmFeatTag" class="is-glow"', "work"),
+      text(84, 248, "今いる branch", 'data-k="rmHere"', 15, "#8a5a00", "middle"),
+      line(222, 100, 248, 100), node(200, 100, "A", "plain"), node(270, 100, "B", "plain"),
+      '<path d="M284,116 Q300,210 328,210" fill="none" stroke="#37474f" stroke-width="3" marker-end="url(#an-m)"/>',
+      node(350, 210, "C", "work", 'data-k="rmC"'),
+      line(292, 100, 328, 100, 'data-k="rmDLine" class="is-hidden"'),
+      node(350, 100, "D", "plain", 'data-k="rmD" class="anim-pop is-hidden"'),
+      text(380, 80, "ほかの人が main に追加", 'data-k="rmDNote" class="is-hidden"', 16, "#546e7a"),
+      line(368, 114, 432, 196, 'data-k="rmL1" class="is-hidden"'), line(372, 210, 428, 210, 'data-k="rmL2" class="is-hidden"'),
+      node(450, 210, "M", "work", 'data-k="rmM" class="anim-pop anim-late is-hidden"'),
+      text(450, 256, "main の最新が入った", 'data-k="rmMNote" class="anim-late is-hidden"', 16, "#8a5a00", "middle"),
+      text(300, 330, "conflict があれば、ここ(自分の branch)で直せる", 'data-k="rmSum" class="is-hidden"', 17, "#0d47a1", "middle"),
+      text(300, 360, "そのあと Pull Request で main へ", 'data-k="rmSum2" class="is-hidden"', 17, "#546e7a", "middle")
+    ]),
+    steps: [
+      { text: "feature で <b>C</b> を作業中です。", set: { rmC: "is-glow" } },
+      { text: "その間に、ほかの人が main に <b>D</b> を追加しました。", set: { rmC: "", rmDLine: "", rmD: "is-glow", rmDNote: "" } },
+      { text: "<b>feature にいるまま</b>、main を merge します(<b>逆 merge</b>)。",
+        set: { rmD: "", rmL1: "", rmL2: "", rmM: "is-glow", rmMNote: "" } },
+      { text: "feature に最新の main(D)が入りました。<b>main は変わりません</b>。", set: { rmM: "", rmMainTag: "is-dim" } },
+      { text: "conflict があれば、ここで<b>自分の branch の上で</b>直せます。そのあと Pull Request で main に合流します。",
+        set: { rmMainTag: "", rmSum: "", rmSum2: "" } }
+    ]
+  };
+
+  /* ---- 11. reset と revert ---- */
+  S["reset-revert"] = {
+    title: "reset と revert(アニメーション)",
+    css: ".rr-head { transform: translateX(0); } .rr-head.rr-b { transform: translateX(-80px); } .rr-head.rr-c2 { transform: translateX(80px); }",
+    svg: svg(600, 430, [
+      frame(4, 4, 592, 220, "pc", "記録(履歴)"),
+      text(30, 76, "reset(Hard)", 'data-k="rrResetLabel" class="is-hidden"', 17, "#c62828"),
+      text(30, 76, "revert", 'data-k="rrRevertLabel" class="is-hidden"', 17, "#1565c0"),
+      line(192, 130, 218, 130), line(272, 130, 298, 130, 'data-k="rrBC"'),
+      node(170, 130, "A", "plain"), node(250, 130, "B", "plain"),
+      '<g data-k="rrC">' + '<circle cx="330" cy="130" r="22" fill="#ffebee" stroke="#c62828" stroke-width="3"/>' + text(330, 137, "C", "", 20, "#b71c1c", "middle") + '</g>',
+      text(330, 176, "C(間違い)", 'data-k="rrCNote"', 16, "#b71c1c", "middle"),
+      text(330, 200, "履歴から外れる", 'data-k="rrGone" class="anim-late is-hidden"', 16, "#78909c", "middle"),
+      line(352, 130, 388, 130, 'data-k="rrC2Line" class="is-hidden"'),
+      node(410, 130, "C'", "work", 'data-k="rrC2" class="anim-pop is-hidden"'),
+      text(410, 200, "C を打ち消す", 'data-k="rrC2Note" class="is-hidden"', 16, "#8a5a00", "middle"),
+      tag(330, 84, 84, "今ここ", 'data-k="rrHead" class="rr-head"', "work"),
+      '<rect x="4" y="244" width="592" height="182" rx="14" fill="#f5faff" stroke="#90caf9" stroke-width="3"/>',
+      text(20, 276, "フォルダの中身", "", 18, "#0d47a1"),
+      file(30, 300, 150, "a.txt", ""), file(220, 300, 150, "b.txt", ""),
+      file(410, 300, 150, "c.txt", 'data-k="rrCtxt"'),
+      text(300, 400, "reset は履歴ごと戻す / revert は履歴を残して打ち消す", 'data-k="rrSum" class="is-hidden"', 16, "#0d47a1", "middle")
+    ]),
+    steps: [
+      { text: "A・B・<b>C(間違い)</b>の3つの commit があります。C を取り消したい場面です。", set: { rrC: "is-glow" } },
+      { text: "<b>reset(Hard)</b>で B に戻すと、「今ここ」が B に戻り、C は<b>履歴から外れます</b>。",
+        set: { rrC: "is-dim", rrBC: "is-dim", rrCNote: "is-dim", rrResetLabel: "", rrHead: { cls: "is-glow", then: "rr-b" }, rrGone: "", rrCtxt: "is-hidden" } },
+      { text: "reset は履歴を書き換えるので、<b>まだ push していないとき</b>に使います。", set: { rrHead: "rr-b" } },
+      { text: "(元に戻して)今度は <b>revert</b>。C を打ち消す <b>C'</b> を、新しく追加します。",
+        set: { rrC: "", rrBC: "", rrCNote: "", rrResetLabel: "is-hidden", rrRevertLabel: "", rrGone: "is-hidden", rrCtxt: "", rrHead: { cls: "is-glow", then: "rr-c2" }, rrC2Line: "", rrC2: "is-glow", rrC2Note: "" } },
+      { text: "C は<b>履歴に残ったまま</b>、c.txt は消えました。<b>push 済みでも安全</b>に取り消せます。",
+        set: { rrHead: "rr-c2", rrC2: "", rrCtxt: "is-hidden" } },
+      { text: "まとめ:<b>reset は履歴ごと戻す</b>、<b>revert は履歴を残して打ち消す</b>。",
+        set: { rrSum: "" } }
     ]
   };
 })();

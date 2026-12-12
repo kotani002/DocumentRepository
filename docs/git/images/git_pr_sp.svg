@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 900" width="360" height="900" font-family="'Meiryo','Hiragino Sans','Noto Sans JP',sans-serif">
+  <defs>
+    <marker id="m" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#37474f"/></marker>
+    <marker id="g" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#90a4ae"/></marker>
+  </defs>
+  <rect width="360" height="900" fill="#ffffff"/>
+  <text x="180.0" y="30" font-size="19" font-weight="bold" fill="#0d47a1" text-anchor="middle">Pull Request(PR)の流れ</text>
+  <rect x="8" y="56" width="344" height="290" rx="14" fill="#ffffff" stroke="#2e7d32" stroke-width="4"/><text x="24" y="82" font-size="16" font-weight="bold" fill="#1b5e20" text-anchor="start">Local(手元のPC)</text>
+  <rect x="8" y="366" width="344" height="344" rx="14" fill="#ffffff" stroke="#6a1b9a" stroke-width="4"/><text x="24" y="392" font-size="16" font-weight="bold" fill="#4a148c" text-anchor="start">Remote(GitHub)</text>
+  <rect x="40" y="96" width="280" height="66" rx="12" fill="#ffd54f" stroke="#f9a825" stroke-width="3"/>
+  <text x="180" y="124" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">① branch を作る</text>
+  <text x="180" y="148" font-size="14" font-weight="normal" fill="#37474f" text-anchor="middle">branch を作る</text>
+  <line x1="180" y1="164" x2="180" y2="178" stroke="#37474f" stroke-width="3" marker-end="url(#m)"/>
+  <rect x="40" y="180" width="280" height="66" rx="12" fill="#ffd54f" stroke="#f9a825" stroke-width="3"/>
+  <text x="180" y="208" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">② 変更を commit</text>
+  <text x="180" y="232" font-size="14" font-weight="normal" fill="#37474f" text-anchor="middle">add → commit</text>
+  <line x1="180" y1="248" x2="180" y2="262" stroke="#37474f" stroke-width="3" marker-end="url(#m)"/>
+  <rect x="40" y="264" width="280" height="66" rx="12" fill="#ffd54f" stroke="#f9a825" stroke-width="3"/>
+  <text x="180" y="292" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">③ branch を push</text>
+  <text x="180" y="316" font-size="14" font-weight="normal" fill="#37474f" text-anchor="middle">push(origin へ送る)</text>
+  <line x1="180" y1="332" x2="180" y2="404" stroke="#37474f" stroke-width="3" marker-end="url(#m)"/>
+  <rect x="40" y="406" width="280" height="66" rx="12" fill="#ffffff" stroke="#607d8b" stroke-width="3"/>
+  <text x="180" y="434" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">④ PR を作成</text>
+  <text x="180" y="458" font-size="14" font-weight="normal" fill="#37474f" text-anchor="middle">New pull request</text>
+  <line x1="180" y1="474" x2="180" y2="502" stroke="#37474f" stroke-width="3" marker-end="url(#m)"/>
+  <rect x="40" y="504" width="280" height="66" rx="12" fill="#ffffff" stroke="#607d8b" stroke-width="4"/>
+  <text x="180" y="532" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">⑤ 差分を review</text>
+  <text x="180" y="556" font-size="14" font-weight="normal" fill="#37474f" text-anchor="middle">不要ファイル・秘密情報の確認</text>
+  <line x1="180" y1="572" x2="180" y2="586" stroke="#37474f" stroke-width="3" marker-end="url(#m)"/>
+  <rect x="196" y="475" width="140" height="26" rx="13" fill="#37474f" stroke="#37474f" stroke-width="2"/>
+  <text x="266" y="493" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ここで汚染を防ぐ</text>
+  <rect x="40" y="588" width="280" height="66" rx="12" fill="#64b5f6" stroke="#1565c0" stroke-width="3"/>
+  <text x="180" y="616" font-size="18" font-weight="bold" fill="#212121" text-anchor="middle">⑥ main に merge</text>
+  <text x="180" y="640" font-size="14" font-weight="normal" fill="#37474f" text-anchor="middle">Merge pull request</text>
+  <rect x="8" y="726" width="344" height="166" rx="10" fill="#fafafa" stroke="#b0bec5" stroke-width="1.5"/><text x="22" y="750" font-size="15" font-weight="bold" fill="#37474f" text-anchor="start">図の色の見方</text><rect x="22" y="762" width="20" height="20" rx="4" fill="#ffd54f" stroke="#f9a825" stroke-width="2.5"/><text x="50" y="777" font-size="14" font-weight="normal" fill="#212121" text-anchor="start">黄 = 作業中の branch</text><rect x="22" y="788" width="20" height="20" rx="4" fill="#64b5f6" stroke="#1565c0" stroke-width="2.5"/><text x="50" y="803" font-size="14" font-weight="normal" fill="#212121" text-anchor="start">青 = merge 先などの未来の branch</text><rect x="22" y="814" width="20" height="20" rx="4" fill="#ffffff" stroke="#607d8b" stroke-width="2.5"/><text x="50" y="829" font-size="14" font-weight="normal" fill="#212121" text-anchor="start">白 = それ以外</text><rect x="22" y="840" width="20" height="20" rx="4" fill="#ffffff" stroke="#2e7d32" stroke-width="2.5"/><text x="50" y="855" font-size="14" font-weight="normal" fill="#212121" text-anchor="start">緑の枠 = Local(手元のPC)</text><rect x="22" y="866" width="20" height="20" rx="4" fill="#ffffff" stroke="#6a1b9a" stroke-width="2.5"/><text x="50" y="881" font-size="14" font-weight="normal" fill="#212121" text-anchor="start">紫の枠 = Remote(GitHub)</text>
+</svg>
