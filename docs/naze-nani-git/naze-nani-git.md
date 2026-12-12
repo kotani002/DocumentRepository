@@ -2,354 +2,420 @@
 
 ## 目次
 
-1. Git と GitHub の違い
-2. commit と push の違い
-3. stage の役割
-4. branch の仕組み(具体例つき)
-5. 開発開始から終了までの流れ
-6. Git を扱うクライアント(GitHub Desktop・Sourcetree・Fork)
+1. まず覚える12の言葉
+2. Git と GitHub の違い
+3. commit と push の違い
+4. stage の役割
+5. branch の仕組み
+6. 開発の始めから終わりまでの流れ
+7. Git を使うためのアプリ(GitHub Desktop・Sourcetree・Fork)
 
-「なぜ必要なの?」「何が違うの?」という疑問に答える、Git の基本の考え方を説明するページです。このページでは、コマンドの打ち方ではなく、**用語の意味を覚えること**を目的にしています。画面やメッセージに出てくる名前が、何を意味しているのかが分かるようになりましょう。用語集や、GUI ツールのボタンの名前は、[2.Git入門](../git/index.html) にまとめています。
+Git を初めて使う人のためのページです。コマンドの打ち方ではなく、**言葉の意味**が分かることを目指します。
+
+このページでは、Git を「**ゲームのセーブ**」にたとえて説明します。
+
+:::note info
+「▶ もっと知りたい人へ」は、クリックすると開きます。最初は読まなくても大丈夫です。
+:::
 
 ---
 
-## 1. Git と GitHub の違い
+## 1. まず覚える12の言葉
 
-名前は似ていますが、別のものです。
+:::note point
+最初は、この12個だけ覚えれば大丈夫です。
+:::
+
+画面に出てくる名前は英語なので、英語のまま覚えます。
+
+| 言葉 | 読み方 | ひとことで(ゲームのセーブでたとえると) |
+|---|---|---|
+| Git | ギット | ファイルの変更を記録する道具(セーブ機能) |
+| GitHub | ギットハブ | 記録をネットに預けて、みんなで共有する Web サイト(セーブデータの預け先) |
+| repository | リポジトリ | ファイルと、その記録をまとめて入れておく箱(セーブデータの保管箱) |
+| commit | コミット | 今の状態を記録する(セーブする) |
+| stage / add | ステージ / アド | 記録するファイルを選ぶ(セーブに入れるものを選ぶ) |
+| push | プッシュ | 自分の PC の記録を GitHub に送る(預け先にアップロード) |
+| pull | プル | GitHub の最新の記録を自分の PC に持ってくる(預け先からダウンロード) |
+| clone | クローン | GitHub の箱を、丸ごと自分の PC にコピーする(最初の1回だけ) |
+| branch | ブランチ | 記録の流れを分けて、別々に作業する(セーブ枠を分ける) |
+| main | メイン | 基本になる branch(本編のセーブ枠) |
+| merge | マージ | 分けた branch を合流させる(別ルートの進み具合を本編に取り込む) |
+| Pull Request | プルリクエスト | 「合流させてください」と頼んで、確認してもらう仕組み(略して PR) |
+
+図の中には、次の2つの言葉も出てきます。
+
+| 言葉 | 意味 |
+|---|---|
+| Local(ローカル) | 自分の PC の中 |
+| Remote(リモート) | GitHub など、ネット上 |
+
+ここにない言葉は、[2.Git入門](../git/index.html) の「用語集」にまとめています。
+
+---
+
+## 2. Git と GitHub の違い
+
+:::note point
+Git は「自分の PC で記録する道具」、GitHub は「その記録をネットに預ける場所」です。
+:::
 
 ![GitとGitHubの違い](images/git_vs_github.svg)
 
+名前は似ていますが、別のものです。
+
 | | Git | GitHub |
 |---|---|---|
-| 何か | 履歴を記録・管理する**道具**(ソフトウェア) | Git の履歴を置いて共有する**サービス**(Web サイト) |
-| どこにあるか | 自分の PC の中 | ネット上(remote) |
-| ネットは必要か | 不要(commit や branch は PC の中だけで使える) | 必要 |
-| できること | commit、branch、履歴の確認、巻き戻し | 履歴の共有、Pull Request、review、issue の管理 |
+| 何か | 記録する**道具**(アプリ) | 記録を預ける**場所**(Web サイト) |
+| どこにある | 自分の PC の中 | ネット上 |
+| ネットは必要? | いらない | いる |
+| ゲームでたとえると | セーブ機能 | セーブデータの預け先 |
 
-たとえると、Git は「ゲームのセーブ機能」、GitHub は「セーブデータを預けておく共有の棚」です。セーブ機能だけでも使えますが、棚に預けることで、ほかの人と同じデータを見たり、バックアップにしたりできます。
+Git だけでも使えます。GitHub に預けると、ほかの人と共有したり、PC が壊れたときの備えになったりします。
 
-:::note info
-GitHub のように、Git の履歴を置けるサービスは、ほかにもあります(GitLab、Bitbucket など)。Git の使い方は共通で、「どこに置くか」だけが違います。
-:::
+:::more もっと知りたい人へ:GitHub は無料? 作ったものは公開される?
 
-:::note info
-Git を使うだけなら、GitHub のアカウントは要りません。共同作業をするとき、または履歴をネット上に置きたいときに、GitHub を使います。
-:::
+GitHub は、個人で使うなら**無料**です。有料プランは、会社やチームで細かい管理をしたいときのものです。
 
-### GitHub は無料? 作ったものは公開される?
+公開するかどうかは、repository ごとに選べます。
 
-GitHub は、個人で使う分には**無料**で使えます。有料プランもありますが、会社やチームで細かい管理機能が必要になったときのためのもので、学習や個人の開発なら無料プランで足ります。
-
-作ったものが全世界に公開されるかどうかは、repository(履歴を保存する置き場所)ごとに、**public** と **private** のどちらかを選んで決めます。
-
-| | public(公開) | private(非公開) |
+| | public(パブリック) | private(プライベート) |
 |---|---|---|
-| 見られる人 | ネット上の誰でも | 自分と、自分が招待した人だけ |
-| 変更できる人 | 自分と、自分が許可した人だけ | 自分と、自分が許可した人だけ |
-| 向いているもの | 公開して見てもらいたいもの(学習の成果、公開資料など) | 仕事のもの、まだ人に見せたくないもの |
-| 無料プランで使えるか | 使える | 使える |
+| 見られる人 | ネット上の誰でも | 自分と、招待した人だけ |
+| 書き換えられる人 | 自分と、許可した人だけ | 自分と、許可した人だけ |
+| 向いているもの | 見てもらいたいもの(学習の成果など) | 仕事のもの、まだ見せたくないもの |
+| 無料で使える? | 使える | 使える |
 
-- **public** という名前が出てきたら、誰でも中身を見られる(ただし、勝手に書き換えられることはない)ということです。
-- **private** という名前が出てきたら、自分と招待した人だけが見られるということです。
+あとから、repository の設定(Settings)で切り替えられます。
 
-public と private は、作ったあとでも repository の設定(Settings)から切り替えられます。
-
-:::note warn
-public にすると、今のファイルだけでなく、**過去の commit の履歴もすべて**見られるようになります。途中でパスワードなどを commit して、あとで消したつもりでも、履歴には残っています。public にする前に、秘密情報が入っていないか確認してください。
+:::note alert
+public にすると、今のファイルだけでなく、**過去の記録もすべて**見られます。パスワードを一度でも commit すると、あとで消しても記録に残ります。public にする前に、秘密の情報が入っていないか確認してください。
 :::
 
-:::note info
-GitHub Pages(repository の中身を Web ページとして公開する機能)は、無料プランでは public の repository でだけ使えます。
+GitHub Pages(repository の中身を Web ページとして公開する機能)は、無料プランでは public の repository だけで使えます。
+
+GitHub のような預け先は、ほかにもあります(GitLab、Bitbucket など)。Git の使い方は同じです。
 :::
 
-### Git は何を記録しているの?(履歴の中身)
+:::more もっと知りたい人へ:Git は何を記録しているの?
 
-commit すると、Git は次のものを、ひとまとめにして記録します。この1回分のまとまりが「commit」で、commit が順番につながったものが「履歴」です。
+1回の commit で、次のものがまとめて記録されます。commit が順番につながったものを「**履歴**」と呼びます。
 
 | 記録されるもの | 内容 |
 |---|---|
-| ファイルの中身 | その時点の、フォルダ全体の状態(スナップショット※) |
-| message | 「ログイン画面を追加」など、何をしたかの説明 |
-| 作成者と日時 | 誰が、いつ commit したか |
+| ファイルの中身 | その時点の、フォルダ全体の状態 |
+| message(メッセージ) | 「ログイン画面を追加」など、何をしたかの説明 |
+| 誰が・いつ | commit した人と日時 |
 | 1つ前の commit | どの commit の続きか(これで履歴がつながる) |
-| hash | commit を見分けるための ID(英数字の文字列) |
+| hash(ハッシュ) | commit を見分けるための ID(英数字) |
 
-※ スナップショットとは、その瞬間のフォルダ全体を写真に撮ったようなものです。
+毎回フォルダ全体を記録しても、容量はあまり増えません。変更していないファイルは、もう一度コピーせず、「前と同じ」という印だけを記録するからです。
 
-「フォルダ全体を毎回記録するなら、すぐに容量がいっぱいになるのでは?」と思うかもしれません。実際には、**変更していないファイルは、前の commit と同じものを指すだけで、もう一度コピーはしません**。変更したファイルだけが新しく保存されるので、commit を何度くり返しても、それほど重くなりません。
+| 言葉 | 意味 |
+|---|---|
+| snapshot(スナップショット) | その時点のフォルダ全体の状態。写真を撮ったようなもの |
+| diff(ディフ・差分) | 2つの時点を比べて、変わったところを表示したもの |
+| .git(ドット・ギット) | 記録が保存されているフォルダ。ふだんは隠れている |
 
-たとえると、アルバムに毎回フォルダ全体の写真を貼っているように見えて、変わっていない部分は「前のページと同じ」と書いてあるだけ、というイメージです。
-
-- **snapshot(スナップショット)** という名前が出てきたら、その時点のフォルダ全体の状態ということです。
-- **diff(差分)** という名前が出てきたら、2つの時点を比べて、どこが変わったかを表示したものということです。Git は差分を保存しているのではなく、スナップショットどうしを比べて、そのつど差分を表示しています。
-- **.git** という名前のフォルダが出てきたら、それが履歴の保存場所(local repository)ということです。ふだんは隠しフォルダになっています。
-
-:::note warn
-`.git` フォルダを消すと、履歴もすべて消えます。中身を直接さわらないようにしてください。
+`.git` フォルダを消すと、記録もすべて消えます。中身はさわらないでください。
 :::
 
 ---
 
-## 2. commit と push の違い
+## 3. commit と push の違い
 
-どちらも「記録する」ように見えますが、**記録する場所**が違います。
+:::note point
+commit は「自分の PC にセーブ」、push は「そのセーブを GitHub に送る」です。
+:::
 
 ![commitとpushの違い](images/git_commit_push.svg)
 
 | | commit | push |
 |---|---|---|
-| 何をするか | 変更を、履歴として記録する | 手元の commit を、remote に送る |
-| 記録される場所 | 手元の PC(local) | GitHub など(remote) |
-| ほかの人から見えるか | 見えない | 見える |
-| ネットは必要か | 不要 | 必要 |
+| すること | 今の状態を記録する | 記録を GitHub に送る |
+| 記録される場所 | 自分の PC | GitHub |
+| ほかの人から見える? | 見えない | 見える |
+| ネットは必要? | いらない | いる |
 
-- **commit** という名前が出てきたら、変更を手元の PC の履歴に記録するということです。
-- **push** という名前が出てきたら、手元の commit を GitHub などの remote に送るということです。
-- **message**(commit message)という名前が出てきたら、その commit で何をしたかを書く説明文ということです。
+commit だけでは、記録はまだ自分の PC の中だけです。ほかの人に見せたいときや、PC が壊れたときに備えたいときは、push します。
 
-commit だけでは、まだ自分の PC の中にしかありません。PC が壊れたり、ほかの人に見てほしいときは、push が必要です。
+commit は小まめに、push はひと区切りついたときに、というのがよくある使い方です。
 
 :::note warn
-「commit したのに、GitHub に反映されていない」は、push 忘れが原因のことがほとんどです。「**ahead of 'origin/main' by 1 commit**」という表示が出てきたら、push していない commit が手元に1つ残っているということです。
+「commit したのに GitHub に出てこない」ときは、ほとんどが **push 忘れ**です。
 :::
 
-:::note info
-commit は小まめに、push はひと区切りついたときに、という使い分けがよく行われます。commit は手元だけなので、気軽にやり直せます。
+:::more もっと知りたい人へ:よく出てくる表示
+
+| 言葉 | 意味 |
+|---|---|
+| message(commit message) | その commit で何をしたかを書く説明文 |
+| ahead of 'origin/main' by 1 commit | まだ push していない commit が、自分の PC に1つあるという表示 |
 :::
 
 ---
 
-## 3. stage の役割
+## 4. stage の役割
 
-stage は、**次の commit に入れる変更を、いったん置いておく場所**です。「荷造り」にたとえると、部屋(working directory)に散らかった物のうち、箱(stage)に入れた物だけが、発送(commit)されます。
+:::note point
+stage は「セーブに入れるものを選ぶかご」です。かごに入れたファイルだけが commit されます。
+:::
 
 ![stageの役割](images/git_stage.svg)
 
-### なぜ stage があるのか
+ファイルを2つ変えても、そのうち1つだけを記録したいことがあります。そのときは、記録したいファイルだけを stage に入れます。stage に入れることを **add** と言います。
 
-a.txt と b.txt を両方変更したとき、「a.txt の変更だけを、1つの commit にしたい」ことがあります。stage があるおかげで、変更したファイルのうち、**commit に入れるものだけを選べます**。
+**例**:a.txt と b.txt を両方変えたとき
 
-1つの commit に、関係ない変更が混ざらないので、あとから「何のための commit か」が分かりやすく、巻き戻すときも楽になります。
+1. a.txt だけを stage に入れる(add)
+2. commit する → a.txt の変更だけが記録される
+3. b.txt の変更は、記録されずにそのまま残る
 
-### 具体例
+関係ない変更が混ざらないので、あとで「この commit は何をしたのか」が分かりやすくなります。
 
-1. a.txt と b.txt を両方変更する(どちらも「変更あり」の状態)
-2. a.txt だけを stage に載せる
-3. commit する → stage にある a.txt の変更だけが記録される
-4. b.txt の変更は、記録されずに working directory に残っている
+ゲームでたとえると、不具合を直している途中で、確認用のコード(たとえば `Debug.Log`)を書き足したとします。記録したいのは「不具合の修正」だけです。このとき、修正したファイルだけを stage に入れれば、確認用のコードは記録されません。
 
-| 場所 | 役割 | そこへ移す操作の名前 |
+図の3つの場所は、次の意味です。
+
+| 図の名前 | 意味 | そこへ移す操作 |
 |---|---|---|
-| working directory | 実際にファイルを編集する場所 | (ファイルを編集する) |
-| stage | 次の commit に入れる変更を置く場所 | add |
-| local repository | commit した履歴が残る場所 | commit |
-
-- **working directory** という名前が出てきたら、ふだんファイルを編集しているフォルダのことです。
-- **add** という名前が出てきたら、変更を stage に載せる(commit に入れるものとして選ぶ)ということです。
-- **staged** という名前が出てきたら、stage に載っていて、次の commit に入る状態ということです。
-- **unstaged**(not staged)という名前が出てきたら、変更はあるけれど、まだ stage に載っていない状態ということです。
-- **untracked** という名前が出てきたら、Git がまだ一度も記録していない、新しく作ったファイルということです。
+| working directory | ふだんファイルを編集しているフォルダ | (ファイルを編集する) |
+| stage | 次の commit に入れるものを置くかご | add |
+| local repository | 記録がたまっていく場所(自分の PC の中) | commit |
 
 :::note info
-「**unstage**」という名前が出てきたら、stage から外すということです。ファイルの変更は消えず、stage から working directory に戻るだけです。
+GitHub Desktop などのアプリでは、ファイルの横の**チェックボックス**が stage です。チェックを入れたファイルだけが commit されます。
 :::
 
-:::note info
-GitHub Desktop などの GUI ツールでは、変更ファイルの横の**チェックボックス**が stage にあたります。チェックを入れたファイルだけが commit されます。
+:::more もっと知りたい人へ:画面に出てくる言葉
+
+| 言葉 | 意味 |
+|---|---|
+| staged(ステージド) | stage に入っていて、次の commit で記録される状態 |
+| unstaged(アンステージド) | 変更はあるが、まだ stage に入っていない状態 |
+| unstage(アンステージ) | stage から外すこと。変更は消えない |
+| untracked(アントラックト) | 新しく作って、まだ一度も記録していないファイル |
+| tracked(トラックト) | 記録の対象になっているファイル。一度 commit すると tracked になる |
 :::
 
 ---
 
-## 4. branch の仕組み(具体例つき)
+## 5. branch の仕組み
 
-branch は、履歴の流れを枝分かれさせて、別々に作業を進めるための仕組みです。ここでは「**ログイン画面を新しく作る**」例で、フォルダの中身がどうなるかを見ます。
+:::note point
+branch は「セーブ枠を分けること」です。本編(main)をこわさずに、別の枠で新しいことを試せます。
+:::
 
 ![branchの具体例](images/git_branch_example.svg)
 
-### 手順
+「**ログイン画面を新しく作る**」例で見てみます。最初は、main に `index.html` だけがあります。
 
-最初は、main に `index.html` だけがある状態です。
+1. 作業用の branch(`feature/login`)を作って、そこに移る
+2. `login.html` を作って、commit する
 
-1. 作業用の branch(`feature/login`)を作って、そこに移動する
-2. `login.html` を作る(フォルダに `login.html` が増える)
-3. `login.html` を stage に載せて、commit する
-
-この時点で、2つの branch は次のように別々の状態です。
+すると、2つの branch の中身は次のように分かれます。
 
 | branch | フォルダの中身 | 状態 |
 |---|---|---|
-| `main` | `index.html` | ログイン画面は、まだ無い(安定した状態のまま) |
+| `main` | `index.html` | ログイン画面はまだ無い(動く状態のまま) |
 | `feature/login` | `index.html`、`login.html` | ログイン画面を作っている途中 |
 
-### branch を切り替えると、フォルダの中身も切り替わる
+branch を切り替えると、**フォルダの中身も切り替わります**。
 
-- `main` に切り替えると、`login.html` がフォルダから消える
-- `feature/login` に戻ると、`login.html` がまた現れる
+- `main` に切り替える → `login.html` がフォルダから見えなくなる
+- `feature/login` に戻る → `login.html` がまた出てくる
 
-`login.html` は消えたのではなく、`feature/login` の履歴に記録されているので、戻れば元通りになります。**branch ごとに、フォルダの中身が切り替わる**のが、branch の仕組みです。
+ファイルが消えたわけではありません。`feature/login` の記録に残っているので、戻れば元どおりです。
 
-- **main** という名前が出てきたら、基本となる(安定した状態を保つ)branch のことです。古い repository では **master** という名前のこともありますが、同じ役割です。
-- **switch** や **checkout** という名前が出てきたら、branch を切り替える(移動する)ということです。checkout は古い呼び方で、GUI ツールでは今も使われています。
-- **feature** という名前が出てきたら、新しい機能を作るための、作業用の branch ということです。`feature/login` の `/` は、フォルダのように名前を整理するための区切りです。
-- **HEAD** という名前が出てきたら、今自分がいる branch のことです。
+**何がうれしいのか**
 
-### 何がうれしいのか
-
-- ログイン画面が未完成でも、`main` は動く状態のままです
-- 作業中に「別の不具合を、今すぐ直して」と頼まれたら、`main` から別の branch を作って、そちらで直せます
-- 完成したら `main` に merge して、ログイン画面を取り込みます(「[2.Git入門](../git/index.html) の merge とは」)
-- 失敗したら、その branch を捨てるだけで、`main` には影響しません
-
-:::note info
-branch は、ファイルを丸ごとコピーしているわけではありません。commit に付けた名前(しおりのようなもの)なので、作成は一瞬で、いくつ作っても重くなりません。ファイルの中身は、各 commit のスナップショットとして記録されているので、branch を切り替えると、その branch が指す commit の状態にフォルダが入れ替わります。
-:::
+- 作っている途中でも、`main` は動く状態のまま
+- 「別の不具合を今すぐ直して」と言われても、`main` から別の branch を作って直せる
+- 完成したら、`main` に merge して取り込む
+- 失敗したら、その branch を捨てるだけ。`main` には影響しない
 
 :::note warn
-branch を切り替える前に、commit していない変更があると、切り替えられなかったり、変更が一緒に付いてきたりします。切り替える前に、commit しておくのが安全です。
+branch を切り替える前に、**commit しておく**のが安全です。commit していない変更は、元に戻せないことがあります。
+:::
+
+:::more もっと知りたい人へ:よく出てくる言葉
+
+| 言葉 | 意味 |
+|---|---|
+| feature(フィーチャー) | 新しい機能を作るための、作業用の branch。`feature/login` の `/` は、名前を整理するための区切り |
+| switch / checkout(スイッチ / チェックアウト) | branch を切り替えること。checkout は古い呼び方だが、アプリでは今も使われる |
+| master(マスター) | main の古い呼び方。役割は同じ |
+| HEAD(ヘッド) | 今いる場所を示す目印。ふだんは「今いる branch」と覚えておけばよい |
+| stash(スタッシュ) | commit していない変更を、一時的によけておくこと。あとで元に戻せる |
+
+branch はファイルを丸ごとコピーしているわけではなく、commit に付けた「しおり」のようなものです。いくつ作っても重くなりません。
+:::
+
+:::more もっと知りたい人へ:commit しないまま切り替えるとどうなる?
+
+commit していない変更があるまま branch を切り替えると、次のどちらかになります。
+
+| 場合 | どうなるか |
+|---|---|
+| 切り替え先でも、同じファイルが変わっている | 変更が消えないように、Git が切り替えを止める |
+| それ以外 | 変更がそのまま切り替え先に付いてくる(別の作業の変更が混ざる原因になる) |
+
+まだ commit したくないときは、**stash** で変更をよけてから切り替えます。
+
+GitHub Desktop では、変更があるまま切り替えると、「今の branch に残す(stash する)」か「切り替え先に持っていく」かを選ぶ画面が出ます。残した変更は **Stashed Changes** に表示されます。
 :::
 
 ---
 
-## 5. 開発開始から終了までの流れ
+## 6. 開発の始めから終わりまでの流れ
 
-実際の作業は、次の流れで進みます。ここでは「GitHub に repository があり、`feature` branch で作業して、main に取り込む」までを見ます。
+:::note point
+「コピーする → 枝を作る → セーブ → 送る → 確認してもらう → 合流」の順に進みます。
+:::
 
 ![開発開始から終了までの流れ](images/git_dev_flow.svg)
 
-| 手順 | やること | 出てくる名前 | 場所 |
-|---|---|---|---|
-| ① clone | remote の repository を、手元にコピーする(最初の1回だけ) | clone | Local |
-| ② branch を作る | 作業用の branch を作って移動する | branch、switch | Local |
-| ③ 編集して commit | ファイルを編集し、stage に載せて、記録する | add → commit | Local |
-| ④ push | 作った branch を remote に送る | push、origin | Local → Remote |
-| ⑤ PR を作成 | 「取り込んでください」と依頼する | Pull Request(New pull request) | Remote |
-| ⑥ review | 差分を確認してもらう(不要なファイルや秘密情報が混ざっていないか) | review | Remote |
-| ⑦ merge | 問題なければ main に取り込む | merge(Merge pull request) | Remote |
-| ⑧ 最新にして片付ける | 手元の main を最新にして、使い終わった branch を消す | switch → pull → branch の削除 | Local |
+| 順番 | やること | 場所 |
+|---|---|---|
+| ① clone | GitHub の repository を、自分の PC にコピーする(最初の1回だけ) | PC |
+| ② branch を作る | 作業用の branch を作って、そこに移る | PC |
+| ③ add → commit | ファイルを編集して、記録する | PC |
+| ④ push | 作った branch を GitHub に送る | PC → GitHub |
+| ⑤ Pull Request を作る | 「main に合流させてください」と頼む | GitHub |
+| ⑥ 確認してもらう | 変更した内容を、ほかの人に見てもらう | GitHub |
+| ⑦ merge | 問題なければ main に合流させる | GitHub |
+| ⑧ 片付ける | 自分の PC の main を最新にして(pull)、使い終わった branch を消す | PC・GitHub |
 
 次の作業は、また ② からくり返します。
 
-この流れで出てくる名前は、次の意味です。
-
-- **repository** という名前が出てきたら、ファイルと、その履歴をまとめて保存する置き場所のことです。
-- **clone** という名前が出てきたら、remote の repository を、履歴ごと手元の PC にコピーするということです。
-- **origin** という名前が出てきたら、clone した元の remote(ふつうは GitHub 上の repository)のことです。
-- **Pull Request(PR)** という名前が出てきたら、「自分の branch の変更を main に取り込んでください」と依頼して、確認してもらう仕組みのことです。
-- **review** という名前が出てきたら、ほかの人に変更内容(差分)を確認してもらうということです。
-- **merge** という名前が出てきたら、別の branch の変更を取り込んで合流させるということです。
-- **pull** という名前が出てきたら、remote の最新の変更を、手元に取り込むということです。
-- **fetch** という名前が出てきたら、remote の更新情報を取得するだけで、手元の作業にはまだ取り込まないということです。
-
 :::note info
-作業の途中で、ほかの人が main を更新することがあります。その場合は、push や Pull Request の前に、最新の main を自分の branch に取り込んでおくと安全です([2.Git入門](../git/index.html) の「逆 merge とは」)。
+一人で作っているときも、Pull Request は便利です。合流させる前に、変更した内容を GitHub の画面でまとめて見直せるので、消し忘れや入れ忘れに気づけます。
 :::
 
-:::note warn
-**conflict** という名前が出てきたら、同じ場所を別々に変更したため、Git が自動で merge できなかったということです。慌てずに、解消の手順を確認してください([2.Git入門](../git/index.html) の「conflict とは」)。
+:::more もっと知りたい人へ:流れの中で出てくる言葉
+
+| 言葉 | 意味 |
+|---|---|
+| origin(オリジン) | clone した元の場所。ふつうは GitHub の repository のこと |
+| review(レビュー) | ほかの人に、変更した内容を確認してもらうこと(⑥) |
+| fetch(フェッチ) | GitHub の最新の情報を見に行くだけで、自分の作業にはまだ取り込まないこと |
+| conflict(コンフリクト) | 同じ場所を別々に変えたため、Git が自動で合流できなかった状態。直し方は [2.Git入門](../git/index.html) の「conflict とは」 |
+| New pull request / Merge pull request | GitHub の画面にある、⑤ と ⑦ のボタン |
+| Delete branch | GitHub の画面にある、使い終わった branch を消すボタン |
 :::
 
-:::note info
-GUI ツール(GitHub Desktop、SourceTree、TortoiseGit)でも、流れは同じです。ボタンやメニューの名前は、[2.Git入門](../git/index.html) の「GUIツールの用語集」を参照してください。
+:::more もっと知りたい人へ:① の前に、repository を用意するには
+
+repository を用意する方法は2つあります。
+
+- GitHub で新しい repository を作り(**New repository**)、それを clone する
+- 自分の PC で作った repository を、GitHub Desktop の **Publish repository** で GitHub に送る
+
+どちらでも、そのあとの ② からの流れは同じです。
+:::
+
+:::more もっと知りたい人へ:作業中に、ほかの人が main を変えたら
+
+作業の途中で、ほかの人が main を変えることがあります。push や Pull Request の前に、最新の main を自分の branch に取り込んでおくと安全です。くわしくは [2.Git入門](../git/index.html) の「逆 merge とは」を見てください。
+
+branch は、GitHub 上と自分の PC に別々にあります。GitHub 上の branch は、Pull Request を merge したあとの **Delete branch** ボタンで消せます。自分の PC の branch は、アプリで別に消します。
 :::
 
 ---
 
-## 6. Git を扱うクライアント(GitHub Desktop・Sourcetree・Fork)
+## 7. Git を使うためのアプリ(GitHub Desktop・Sourcetree・Fork)
 
-Git の操作は、ボタンやメニューで行える**クライアント**(GUI ツール)を使うと、目で見ながら進められます。ここでは、よく使われる3つを紹介します。どれを使っても、中で行っている Git の操作は同じです。
+:::note point
+はじめての人には、GitHub Desktop がおすすめです。どのアプリを使っても、中でしていることは同じです。
+:::
 
-- **クライアント**(Git クライアント)という名前が出てきたら、Git の操作を画面のボタンで行えるようにしたアプリのことです。
-- **GUI** という名前が出てきたら、ボタンやメニューを使って操作する画面のことです。反対に、文字を打ち込んで操作する画面は **CUI**(コマンドライン)と呼びます。
+Git は、ボタンを押して操作できるアプリを使うと、目で見ながら進められます。こうしたアプリを「**Git クライアント**」とも呼びます。
 
 | | GitHub Desktop | Sourcetree | Fork |
 |---|---|---|---|
-| 作っているところ | GitHub | Atlassian | Fork の開発者(個人) |
-| 料金 | 無料 | 無料 | 有料(買い切り $59.99。無料で試用できる) |
-| 対応 OS | Windows、Mac | Windows、Mac | Windows、Mac |
-| 特徴 | 画面がシンプルで、GitHub との連携がかんたん | 機能が多く、履歴を branch のグラフで見られる | 動作が軽く、履歴のグラフと変更の確認が見やすい |
-| 向いている人 | はじめて Git を使う人 | 多くの操作を GUI で行いたい人 | 慣れてきて、速さや見やすさを重視したい人 |
+| 作っているところ | GitHub | Atlassian | 個人の開発者 |
+| 料金 | 無料 | 無料 | 有料(買い切り $59.99。無料で試せる) |
+| 使える PC | Windows、Mac | Windows、Mac | Windows、Mac |
+| 特徴 | 画面がシンプル。GitHub と使いやすい | 機能が多い。履歴を図で見られる | 動きが軽い。履歴と変更が見やすい |
+| 向いている人 | はじめて Git を使う人 | 多くの操作をボタンでしたい人 | 慣れてきて、速さを重視したい人 |
 
-:::note info
-料金や対応 OS は、この資料を書いた時点の公式ページの情報です。最新の情報は、各公式ページで確認してください。
-:::
+料金などは、この資料を書いた時点の情報です。最新の情報は、各公式ページで確認してください。ボタンやメニューの名前は、[2.Git入門](../git/index.html) の「GUIツールの用語集」にもまとめています。
 
 ### GitHub Desktop
 
-GitHub が作っている、無料のクライアントです。ボタンの数が少なく、はじめての人でも迷いにくいのが特徴です。
+GitHub が作っている無料のアプリです。ボタンが少なく、迷いにくいのが特徴です。
 
 ![GitHub Desktop の画面](images/client_github_desktop_main.webp)
 
-出典: [GitHub Desktop 公式ページ](https://github.com/apps/desktop?locale=ja)
+出典・ダウンロード: [GitHub Desktop 公式ページ](https://github.com/apps/desktop?locale=ja)(ページ上部のボタンから、Windows 版・Mac 版を選べます)
 
-ダウンロード: [GitHub Desktop 公式ページ](https://github.com/apps/desktop?locale=ja)(ページ上部のダウンロードボタンから、Windows 版・Mac 版を選べます)
+:::more もっと知りたい人へ:GitHub Desktop の画面に出てくる言葉
 
-画面に出てくる名前は、次の意味です。
-
-- **Current Repository** という名前が出てきたら、今開いている repository のことです。
-- **Current Branch** という名前が出てきたら、今いる branch のことです。ここから branch の作成や切り替えができます。
-- **Fetch origin** / **Pull origin** / **Push origin** という名前が出てきたら、remote(origin)とのやりとりのボタンということです。状況に合わせて、表示が切り替わります。
-- **Changes** という名前が出てきたら、まだ commit していない変更の一覧ということです。ファイルの横の**チェック**が stage にあたります。
-- **History** という名前が出てきたら、commit の履歴の一覧ということです。
-- **Stashed Changes** という名前が出てきたら、一時的によけておいた(stash した)変更のことです。
-- **Summary** / **Description** という名前が出てきたら、commit message の1行目(要約)と、くわしい説明ということです。
-- **Commit to ○○** という名前が出てきたら、○○ の branch に commit するボタンということです。
+| 画面の名前 | 意味 |
+|---|---|
+| Current Repository | 今開いている repository |
+| Current Branch | 今いる branch。ここで branch を作ったり切り替えたりする |
+| Fetch origin / Pull origin / Push origin | GitHub とやりとりするボタン。状況に合わせて表示が変わる |
+| Changes | まだ commit していない変更の一覧。ファイルの横のチェックが stage |
+| History | commit の履歴の一覧 |
+| Stashed Changes | 一時的によけておいた(stash した)変更 |
+| Summary / Description | commit message の1行目(要約)と、くわしい説明 |
+| Commit to ○○ | ○○ の branch に commit するボタン |
 
 参照: [GitHub Desktop のドキュメント](https://docs.github.com/ja/desktop)
+:::
 
 ### Sourcetree
 
-Atlassian(Bitbucket を運営している会社)が作っている、無料のクライアントです。機能が多く、履歴を branch ごとに色分けしたグラフで見られます。
-
-ダウンロード: [Sourcetree 公式ページ](https://www.sourcetreeapp.com/)(Windows 版・Mac 版のダウンロードボタンがあります)
+Atlassian という会社が作っている無料のアプリです。機能が多く、履歴を branch ごとに色分けした図で見られます。
 
 ![Sourcetree の画面(履歴)](images/client_sourcetree_main.png)
 
-出典: [Sourcetree 公式ページ](https://www.sourcetreeapp.com/)
-
 ![Sourcetree の画面(commit)](images/client_sourcetree_commit.png)
 
-出典: [Sourcetree 公式ページ](https://www.sourcetreeapp.com/)
+出典・ダウンロード: [Sourcetree 公式ページ](https://www.sourcetreeapp.com/)
 
-画面に出てくる名前は、次の意味です。
+:::more もっと知りたい人へ:Sourcetree の画面に出てくる言葉
 
-- **Commit** / **Pull** / **Push** という名前が出てきたら、上のツールバーにある、それぞれの操作のボタンということです。
-- **Branch** / **Merge** という名前が出てきたら、branch の作成と、merge のボタンということです。
-- **Shelve** や **Stash** という名前が出てきたら、commit していない変更を、一時的によけておくということです。
-- **File status** という名前が出てきたら、まだ commit していない変更の一覧(GitHub Desktop の Changes にあたる画面)ということです。
-- **History** という名前が出てきたら、commit の履歴をグラフで表示する画面ということです。左の **Graph** の線が、branch の分かれ方と合流を表しています。
-- **BRANCHES** / **REMOTES** / **TAGS** という名前が出てきたら、手元の branch の一覧、remote の一覧、tag(commit に付けた目印)の一覧ということです。
-- **Staged files** という名前が出てきたら、stage に載っている(次の commit に入る)ファイルということです。
-- **Unstaged files** という名前が出てきたら、変更はあるけれど、まだ stage に載っていないファイルということです。
-- **Commit message** という名前が出てきたら、commit の説明文を書く欄ということです。
+| 画面の名前 | 意味 |
+|---|---|
+| Commit / Pull / Push | 上にある、それぞれの操作のボタン |
+| Branch / Merge | branch を作るボタンと、merge のボタン |
+| Shelve / Stash | commit していない変更を、一時的によけておくこと |
+| File status | まだ commit していない変更の一覧(GitHub Desktop の Changes にあたる) |
+| History | commit の履歴を図で表示する画面。左の Graph の線が、branch の分かれ方と合流を表す |
+| BRANCHES / REMOTES / TAGS | branch の一覧、GitHub など預け先の一覧、tag(commit に付けた目印)の一覧 |
+| Staged files / Unstaged files | stage に入っているファイル / まだ入っていないファイル |
+| Commit message | commit の説明文を書く欄 |
+:::
 
 ### Fork
 
-個人の開発者が作っている、有料(無料で試用できる)のクライアントです。動作が軽く、履歴のグラフや変更の確認が見やすいのが特徴です。
-
-ダウンロード: [Fork 公式ページ](https://git-fork.com/)(「Download Fork for Windows」「Download Fork for Mac」のボタンがあります)
+個人の開発者が作っている有料のアプリです(無料で試せます)。動きが軽く、履歴や変更が見やすいのが特徴です。
 
 ![Fork の画面(履歴)](images/client_fork_main.jpg)
 
-出典: [Fork 公式ページ](https://git-fork.com/)
-
 ![Fork の画面(commit)](images/client_fork_commit.jpg)
 
-出典: [Fork 公式ページ](https://git-fork.com/)
+出典・ダウンロード: [Fork 公式ページ](https://git-fork.com/)(「Download Fork for Windows」「Download Fork for Mac」のボタンがあります)
 
-画面に出てくる名前は、次の意味です。
+:::more もっと知りたい人へ:Fork の画面に出てくる言葉
 
-- **Fetch** / **Pull** / **Push** / **Stash** という名前が出てきたら、上のツールバーにある、それぞれの操作のボタンということです。
-- **New Branch** という名前が出てきたら、新しい branch を作るボタンということです。
-- **Changes** という名前が出てきたら、まだ commit していない変更の一覧ということです。( )の中の数字は、変更があるファイルの数です。
-- **All Commits** という名前が出てきたら、すべての commit の履歴をグラフで表示する画面ということです。
-- **Starred** という名前が出てきたら、よく使う branch に星を付けて、上にまとめておく場所ということです。
-- **Branches** / **Remotes** / **Tags** / **Stashes** という名前が出てきたら、branch の一覧、remote の一覧、tag の一覧、stash した変更の一覧ということです。
-- **Unstaged** / **Staged** という名前が出てきたら、stage にまだ載っていない変更と、stage に載っている変更ということです。**Stage** / **Unstage** のボタンで、ファイルを行き来させます。
-- **Discard** という名前が出てきたら、commit していない変更を捨てるということです。
-- **Amend** という名前が出てきたら、直前の commit をやり直す(上書きする)ということです。
-- **Commit ○ Files** という名前が出てきたら、○ 個のファイルを commit するボタンということです。
+| 画面の名前 | 意味 |
+|---|---|
+| Fetch / Pull / Push / Stash | 上にある、それぞれの操作のボタン |
+| New Branch | 新しい branch を作るボタン |
+| Changes | まだ commit していない変更の一覧。( )の数字は、変更があるファイルの数 |
+| All Commits | すべての commit の履歴を図で表示する画面 |
+| Starred | よく使う branch に星を付けて、上にまとめておく場所 |
+| Branches / Remotes / Tags / Stashes | branch、預け先、tag、よけておいた変更の、それぞれの一覧 |
+| Unstaged / Staged | stage にまだ入っていない変更 / 入っている変更。Stage / Unstage のボタンで行き来させる |
+| Discard | commit していない変更を捨てる |
+| Amend | 直前の commit をやり直す。**push したあとの commit には使わない**(GitHub の記録と食い違うため) |
+| Commit ○ Files | ○ 個のファイルを commit するボタン |
+:::
 
-### 参照した URL
+:::more 参照した URL
 
 | 内容 | URL |
 |---|---|
@@ -358,6 +424,5 @@ Atlassian(Bitbucket を運営している会社)が作っている、無料の�
 | Sourcetree 公式ページ(画面の画像・ダウンロード) | <https://www.sourcetreeapp.com/> |
 | Fork 公式ページ(画面の画像・料金・ダウンロード) | <https://git-fork.com/> |
 
-:::note warn
-画面の画像は、各公式ページに掲載されているものです。アプリのバージョンや OS(Windows / Mac)によって、ボタンの位置や名前が少し違うことがあります。
+画面の画像は、各公式ページに載っているものです。アプリのバージョンや PC(Windows / Mac)によって、ボタンの位置や名前が少し違うことがあります。
 :::

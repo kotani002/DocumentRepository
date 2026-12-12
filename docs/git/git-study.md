@@ -41,6 +41,18 @@
 | Pull Request(PR) | 「この変更を取り込んでください」と GitHub 上で依頼し、確認してもらう仕組み |
 | reset | 履歴を過去の commit まで巻き戻すこと |
 | revert | 過去の commit を打ち消す、新しい commit を作ること |
+| repository | ファイルと、その履歴をまとめて保存する置き場所 |
+| clone | remote の repository を、履歴ごと手元の PC にコピーすること(最初の1回だけ) |
+| origin | clone した元の remote(ふつうは GitHub 上の repository) |
+| add | 変更を stage に載せること(commit に入れるものとして選ぶ) |
+| staged / unstaged | staged は stage に載っている状態、unstaged は変更はあるがまだ載っていない状態 |
+| untracked / tracked | untracked は Git がまだ一度も記録していない新しいファイル、tracked は記録の対象になっているファイル |
+| switch / checkout | branch を切り替えること(checkout は古い呼び方) |
+| stash | commit していない変更を、一時的によけておくこと。あとで元に戻せる |
+| review | ほかの人に、変更内容(差分)を確認してもらうこと |
+| snapshot | その時点の、フォルダ全体の状態(写真に撮ったようなもの) |
+| diff(差分) | 2つの時点を比べて、変わったところを表示したもの |
+| .git | 履歴が保存されているフォルダ(ふだんは隠れている)。消すと履歴もすべて消える |
 
 ---
 

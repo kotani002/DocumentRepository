@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Markdown(:::note 記法つき)を、共通スタイルのHTMLに変換する。
+"""Markdown(:::note / :::more 記法つき)を、共通スタイルのHTMLに変換する。
 
 使い方(リポジトリのルートで実行):
     python tools/md2html.py docs/git/git-study.md docs/git/index.html
@@ -13,12 +13,12 @@ import sys
 import markdown
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NOTE_LABELS = {"info": "補足", "warn": "注意", "alert": "警告"}
+NOTE_LABELS = {"info": "補足", "warn": "注意", "alert": "警告", "point": "ひとことで"}
 
 
 def convert_notes(src: str) -> str:
-    """:::note [info|warn|alert] ... ::: を <div class="note ..."> に置き換える。"""
-    pattern = re.compile(r"^:::note(?:[ \t]+(info|warn|alert))?[ \t]*\n(.*?)\n:::[ \t]*$",
+    """:::note [info|warn|alert|point] ... ::: を <div class="note ..."> に置き換える。"""
+    pattern = re.compile(r"^:::note(?:[ \t]+(info|warn|alert|point))?[ \t]*\n(.*?)\n:::[ \t]*$",
                          re.M | re.S)
 
     def repl(m):
@@ -30,13 +30,28 @@ def convert_notes(src: str) -> str:
     return pattern.sub(repl, src)
 
 
+def convert_more(src: str) -> str:
+    """:::more 見出し ... ::: を、開閉できる <details class="more"> に置き換える。
+
+    中に :::note を書いてもよい(先に convert_notes で変換しておくため)。
+    """
+    pattern = re.compile(r"^:::more[ \t]+(.+?)[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
+
+    def repl(m):
+        return (f'<details class="more" markdown="1">\n'
+                f'<summary>{m.group(1)}</summary>\n\n'
+                f'{m.group(2)}\n\n</details>')
+
+    return pattern.sub(repl, src)
+
+
 def main(md_path: str, out_path: str) -> None:
     src = open(md_path, encoding="utf-8").read()
     title = re.search(r"^# (.+)$", src, re.M).group(1).strip()
     src = re.sub(r"^# .+\n", "", src, count=1, flags=re.M)
 
     body = markdown.markdown(
-        convert_notes(src),
+        convert_more(convert_notes(src)),
         extensions=["tables", "fenced_code", "sane_lists", "md_in_html"],
     )
 
