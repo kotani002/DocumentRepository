@@ -134,6 +134,12 @@
   details.more[open] > summary { border-bottom: 2px dashed #bbdefb; }
   details.more > :not(summary) { margin-left: 16px; margin-right: 16px; }
   details.more > h3:first-of-type { margin-top: 1em; }
+  /* 表は箱の余白の内側に収める(width:100% のままだと余白の分はみ出す) */
+  details.more > table { width: auto; }
+  @media (max-width: 640px) {
+    details.more > :not(summary) { margin-left: 10px; margin-right: 10px; }
+    details.more > summary { padding: 10px 12px; }
+  }
 
   /* ※ の注釈 */
   .footnote { margin: 0.8em 0; padding: 6px 12px; font-size: 0.92rem; color: #37474f; background: #fafafa; border-left: 4px solid #b0bec5; border-radius: 4px; }
@@ -189,7 +195,7 @@
   @media (max-width: 640px) {
     body { font-size: 16px; }
     #toc + ol li { margin: 0; }
-    #toc + ol a { display: block; padding: 8px 0; text-decoration: none; }
+    #toc + ol a { display: block; padding: 3px 0; line-height: 1.6; text-decoration: none; }
     pre { margin-left: -4px; margin-right: -4px; }
 
     /* 表:1行ずつのカード表示(横スクロール不要) */

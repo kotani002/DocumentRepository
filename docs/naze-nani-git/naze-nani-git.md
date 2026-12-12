@@ -128,6 +128,8 @@ GitHub のような預け先は、ほかにもあります(GitLab、Bitbucket �
 commit は「自分の PC にセーブ」、push は「そのセーブを GitHub に送る」です。
 :::
 
+### Animationで分かる commit と push
+
 「次へ ▶」を押すと、1コマずつ進みます。
 
 :::anim commit-push
@@ -164,6 +166,8 @@ commit は小まめに、push はひと区切りついたときに、という�
 :::note point
 stage は「セーブに入れるものを選ぶかご」です。かごに入れたファイルだけが commit されます。
 :::
+
+### Animationで分かる stage
 
 :::anim stage
 ![stageの役割](images/git_stage.svg)
@@ -211,6 +215,8 @@ GitHub Desktop などのアプリでは、ファイルの横の**チェックボ
 :::note point
 branch は「セーブ枠を分けること」です。本編(main)をこわさずに、別の枠で新しいことを試せます。
 :::
+
+### Animationで分かる branch
 
 :::anim branch
 ![branchの具体例](images/git_branch_example.svg)
@@ -280,6 +286,8 @@ GitHub Desktop では、変更があるまま切り替えると、「今の bran
 :::note point
 「コピーする → 枝を作る → セーブ → 送る → 確認してもらう → 合流」の順に進みます。
 :::
+
+### Animationで分かる開発の流れ
 
 :::anim dev-flow
 ![開発開始から終了までの流れ](images/git_dev_flow.svg)
