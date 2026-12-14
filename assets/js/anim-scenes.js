@@ -21,8 +21,8 @@ window.ANIM_SCENES["commit-push"] = {
     '<rect width="600" height="430" fill="#ffffff"/>',
 
     /* 自分の PC(Local) */
-    '<rect x="8" y="8" width="584" height="196" rx="14" fill="#ffffff" stroke="#2e7d32" stroke-width="4"/>',
-    '<text x="24" y="40" font-size="20" font-weight="bold" fill="#1b5e20">自分の PC(Local)</text>',
+    '<rect x="8" y="20" width="584" height="184" rx="14" fill="#ffffff" stroke="#2e7d32" stroke-width="4"/>',
+    '<rect x="194" y="3" width="212" height="34" rx="17" fill="#2e7d32"/><text x="300" y="27" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">自分の PC(Local)</text>',
 
     /* 編集するファイル */
     '<g data-k="file" class="is-dim">',
@@ -62,8 +62,8 @@ window.ANIM_SCENES["commit-push"] = {
     '<text data-k="pushNote" class="is-hidden" x="352" y="243" font-size="18" font-weight="bold" fill="#37474f" text-anchor="end">GitHub へ送る →</text>',
 
     /* GitHub(Remote) */
-    '<rect x="8" y="270" width="584" height="152" rx="14" fill="#ffffff" stroke="#6a1b9a" stroke-width="4"/>',
-    '<text x="24" y="302" font-size="20" font-weight="bold" fill="#4a148c">GitHub(Remote)</text>',
+    '<rect x="8" y="282" width="584" height="140" rx="14" fill="#ffffff" stroke="#6a1b9a" stroke-width="4"/>',
+    '<rect x="200" y="265" width="200" height="34" rx="17" fill="#6a1b9a"/><text x="300" y="289" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">GitHub(Remote)</text>',
     '<line x1="284" y1="340" x2="316" y2="340" stroke="#37474f" stroke-width="3" marker-end="url(#cp-m)"/>',
     '<circle cx="260" cy="340" r="24" fill="#ffffff" stroke="#607d8b" stroke-width="3"/>',
     '<text x="260" y="348" font-size="22" font-weight="bold" fill="#212121" text-anchor="middle">A</text>',
@@ -155,10 +155,14 @@ window.ANIM_SCENES["commit-push"] = {
       '" font-weight="bold" fill="' + (color || "#37474f") + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + '>' + s + '</text>';
   }
   // 枠(自分の PC = 緑、GitHub = 紫)
+  // 名前は枠の上の線に乗せる(ーー[自分の PC(Local)]ーー)
   function frame(x, y, w, h, kind, label) {
-    var c = kind === "pc" ? ["#2e7d32", "#1b5e20"] : ["#6a1b9a", "#4a148c"];
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="#ffffff" stroke="' + c[0] + '" stroke-width="4"/>' +
-      text(x + 16, y + 30, label, "", 19, c[1]);
+    var c = kind === "pc" ? "#2e7d32" : kind === "gh" ? "#6a1b9a" : "#546e7a";
+    var ty = y + 16, cx = x + w / 2, lw = 32;
+    for (var i = 0; i < label.length; i++) lw += label.charCodeAt(i) > 255 ? 20 : 12;
+    return '<rect x="' + x + '" y="' + ty + '" width="' + w + '" height="' + (h - 16) + '" rx="14" fill="#ffffff" stroke="' + c + '" stroke-width="4"/>' +
+      '<rect x="' + (cx - lw / 2) + '" y="' + (ty - 17) + '" width="' + lw + '" height="34" rx="17" fill="' + c + '"/>' +
+      text(cx, ty + 7, label, "", 20, "#ffffff", "middle");
   }
   function svg(w, h, body) {
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" ' + FONT + '>' +
@@ -481,7 +485,7 @@ window.ANIM_SCENES["commit-push"] = {
       node(360, 380, "D", "work", 'data-k="fpD2" class="anim-pop anim-late is-hidden"', 20),
       text(392, 386, "C のまま", 'data-k="fpStay" class="is-hidden"', 17, "#78909c"),
       text(392, 386, "D まで進んだ", 'data-k="fpGo" class="anim-late is-hidden"', 17, "#1b5e20"),
-      '<g data-k="fpFetch" class="is-dim">' + line(470, 164, 470, 270) + pill(530, 214, 80, "fetch", "") + '</g>',
+      '<g data-k="fpFetch" class="is-dim">' + line(470, 164, 470, 270) + pill(530, 192, 80, "fetch", "") + '</g>',
       '<g data-k="fpPull" class="is-dim">' + line(470, 306, 470, 362) + pill(530, 334, 70, "pull", "") + '</g>',
       node(360, 90, "D", "work", 'data-k="fpFly" class="fp-f is-hidden"', 20),
       node(360, 290, "D", "work", 'data-k="fpFly2" class="fp-p is-hidden"', 20)

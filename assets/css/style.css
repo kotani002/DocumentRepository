@@ -212,7 +212,8 @@
 
   /* ---- アニメーション図(:::anim、assets/js/anim.js) ---- */
   .anim { margin: 1.2em 0; }
-  .anim.anim-ready { border: 2px solid #bbdefb; border-radius: 10px; background: #ffffff; padding: 8px 10px 12px; }
+  .anim.anim-ready { border: 2px solid #bbdefb; border-radius: 10px; background: #ffffff; padding: 16px 16px 14px; }
+  .anim-stage { margin: 0 0 16px; }
   .anim-stage svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
   .anim-stage [data-k] { transition: opacity .45s ease, transform .9s ease-in-out, filter .3s; }
   .anim-stage .is-hidden { opacity: 0; }
@@ -223,9 +224,9 @@
   .anim-stage .anim-late:not(.is-hidden) { transition-delay: .75s; }
   tr.anim-row-on td { background: var(--yellow-soft) !important; transition: background .3s; }
   tr.anim-row-on td:first-child { box-shadow: inset 5px 0 0 var(--yellow); }
-  .anim-caption { min-height: 3.6em; margin: 8px 4px; padding: 8px 12px; background: var(--yellow-light); border-left: 6px solid var(--yellow); border-radius: 6px; font-size: 1.05rem; }
+  .anim-caption { box-sizing: border-box; min-height: 3.6em; margin: 0 0 16px; padding: 10px 14px; line-height: 1.7; background: var(--yellow-light); border-left: 6px solid var(--yellow); border-radius: 6px; font-size: 1.05rem; }
   .anim-step { display: inline-block; min-width: 1.7em; margin-right: 8px; padding: 0 6px; text-align: center; color: #ffffff; background: var(--blue); border-radius: 12px; font-weight: bold; font-size: .9em; }
-  .anim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 4px; }
+  .anim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding-top: 14px; border-top: 1px solid #e3f2fd; }
   .anim-btn { appearance: none; min-height: 44px; padding: 8px 16px; font: inherit; font-weight: bold; color: var(--blue-dark); background: var(--blue-light); border: 2px solid #bbdefb; border-radius: 22px; cursor: pointer; }
   .anim-btn:hover:not(:disabled) { background: #bbdefb; }
   .anim-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
@@ -239,10 +240,11 @@
   .anim-dot.on { background: var(--blue); }
   /* スマホ(日本で多い幅は 375〜414px):図の中の文字と大きさをそろえる */
   @media (max-width: 640px) {
-    .anim.anim-ready { padding: 4px 4px 8px; margin-left: 0; margin-right: 0; }
-    .anim-caption { min-height: 0; margin: 6px 2px; padding: 6px 10px; font-size: 0.88rem; line-height: 1.6; border-left-width: 4px; }
+    .anim.anim-ready { padding: 12px 8px 10px; margin-left: 0; margin-right: 0; }
+    .anim-stage { margin-bottom: 12px; }
+    .anim-caption { min-height: 0; margin: 0 0 12px; padding: 8px 10px; font-size: 0.88rem; line-height: 1.65; border-left-width: 4px; }
     .anim-step { min-width: 1.5em; margin-right: 6px; font-size: 0.8em; }
-    .anim-controls { flex-wrap: nowrap; gap: 4px; margin: 0 2px; }
+    .anim-controls { flex-wrap: nowrap; gap: 6px; padding-top: 10px; }
     .anim-btn { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 4px 2px; font-size: 0.78rem; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
     .anim-count { flex: none; margin-left: 2px; font-size: 0.78rem; }
     .anim-dots { display: none; }
