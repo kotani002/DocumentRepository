@@ -8,23 +8,7 @@
     });
   });
 
-  // 2) 図:タップすると画面いっぱいに拡大(ドラッグ・ピンチで動かせる)
-  var box = document.createElement("div");
-  box.className = "lightbox";
-  box.innerHTML = '<button type="button" class="lightbox-close" aria-label="閉じる">× 閉じる</button><div class="lightbox-body"><img alt=""></div>';
-  document.body.appendChild(box);
-  var big = box.querySelector("img");
-  function close() { box.classList.remove("open"); document.body.classList.remove("no-scroll"); }
-  box.addEventListener("click", function (e) { if (e.target !== big) close(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-  document.querySelectorAll(".figure img").forEach(function (img) {
-    img.addEventListener("click", function () {
-      big.src = img.src; big.alt = img.alt;
-      box.classList.add("open"); document.body.classList.add("no-scroll");
-    });
-  });
-
-  // 3) 「↑ 目次」ボタン:少しスクロールしたら右下に表示
+  // 2) 「↑ 目次」ボタン:少しスクロールしたら右下に表示
   var toc = document.getElementById("toc");
   if (toc) {
     var a = document.createElement("a");

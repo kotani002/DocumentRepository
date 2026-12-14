@@ -4,7 +4,7 @@
     <marker id="g" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#90a4ae"/></marker>
   </defs>
   <rect width="900" height="490" fill="#ffffff"/>
-  <text x="450" y="34" font-size="22" font-weight="bold" fill="#0d47a1" text-anchor="middle">conflict の解消:発生を示す行を消して、残す内容を決める</text>
+  <text x="450" y="34" font-size="22" font-weight="bold" fill="#0d47a1" text-anchor="middle">conflict の直し方:目印の行を消して、残す内容を決める</text>
   <rect x="20" y="56" width="860" height="240" rx="14" fill="#ffffff" stroke="#2e7d32" stroke-width="4"/>
   <text x="38" y="84" font-size="17" font-weight="bold" fill="#1b5e20" text-anchor="start">Local(手元のPC)</text>
   <text x="40" y="112" font-size="16" font-weight="bold" fill="#37474f" text-anchor="start">conflict 中のファイル</text>
@@ -30,14 +30,14 @@
   <text x="760" y="254" font-size="13" font-weight="normal" fill="#455a64" text-anchor="middle">&lt;&lt;&lt;  ===  &gt;&gt;&gt; の行はなくなる</text>
   <rect x="22" y="316" width="196" height="64" rx="12" fill="#ffffff" stroke="#607d8b" stroke-width="3"/>
   <text x="120" y="343" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">① ファイルを開く</text>
-  <text x="120" y="365" font-size="13" font-weight="normal" fill="#455a64" text-anchor="middle">conflict の発生を示す行がある</text>
+  <text x="120" y="365" font-size="13" font-weight="normal" fill="#455a64" text-anchor="middle">目印の行がある</text>
   <line x1="220" y1="348" x2="245" y2="348" stroke="#37474f" stroke-width="3" marker-end="url(#m)"/>
   <rect x="247" y="316" width="196" height="64" rx="12" fill="#ffffff" stroke="#607d8b" stroke-width="3"/>
   <text x="345" y="343" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">② 残す内容を決める</text>
   <text x="345" y="365" font-size="13" font-weight="normal" fill="#455a64" text-anchor="middle">main・feature・両方</text>
   <line x1="445" y1="348" x2="470" y2="348" stroke="#37474f" stroke-width="3" marker-end="url(#m)"/>
   <rect x="472" y="316" width="196" height="64" rx="12" fill="#ffffff" stroke="#607d8b" stroke-width="3"/>
-  <text x="570" y="343" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">③ 発生を示す行を消す</text>
+  <text x="570" y="343" font-size="17" font-weight="bold" fill="#212121" text-anchor="middle">③ 目印の行を消す</text>
   <text x="570" y="365" font-size="13" font-weight="normal" fill="#455a64" text-anchor="middle">&lt;&lt;&lt;  ===  &gt;&gt;&gt; の行</text>
   <line x1="670" y1="348" x2="695" y2="348" stroke="#37474f" stroke-width="3" marker-end="url(#m)"/>
   <rect x="697" y="316" width="196" height="64" rx="12" fill="#ffffff" stroke="#607d8b" stroke-width="3"/>

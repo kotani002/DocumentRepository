@@ -26,107 +26,199 @@
 <li><a href="#sec12">GUIツール(GitHub Desktop・Sourcetree・TortoiseGit)の用語集</a></li>
 <li><a href="#sec13">練習問題(reset と revert を GUI で試す)</a></li>
 </ol>
-<p>このページでは、コマンドの打ち方ではなく、<strong>用語の意味を覚えること</strong>を目的にしています。GUI ツールのボタンや、画面に出てくるメッセージに「その名前が出てきたら、何を意味するのか」が分かるようになりましょう。</p>
+<p>このページでは、コマンドの打ち方ではなく、<strong>画面に出てくる名前の意味</strong>が分かることを目指します。ボタンやメッセージに出てくる名前を見て、「何をするものか」が分かるようになりましょう。</p>
+<p>Git の基本がまだの人は、先に <a href="../naze-nani-git/index.html">1.Gitの概念</a> を読んでください。</p>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>「▶ もっと知りたい人へ」は、クリックすると開きます。最初は読まなくても大丈夫です。</p>
+</div>
 <hr />
 <h2 id="sec1">1. 用語集</h2>
-<p>この資料に出てくる Git の用語を、先にまとめて紹介します。くわしい説明は、2章以降で順番に行います。</p>
-<p>★ が付いている用語は、まず覚えるものです。ほかの用語は、出てきたときにこの表で確認すれば大丈夫です。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>まずは、下の8個を覚えれば大丈夫です。ほかの言葉は、出てきたときに確認します。</p>
+</div>
 <table>
 <thead>
 <tr>
-<th>用語</th>
-<th>簡単な説明</th>
+<th>言葉</th>
+<th>読み方</th>
+<th>ひとことで</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>commit ★</td>
-<td>作業の途中経過を「セーブ」して、履歴に残すこと。また、その1回分の記録</td>
+<td>commit</td>
+<td>コミット</td>
+<td>今の状態を記録する(セーブする)こと。また、その1回分の記録</td>
 </tr>
 <tr>
-<td>hash</td>
+<td>stage</td>
+<td>ステージ</td>
+<td>次の commit に入れる変更を、いったん置いておく場所(かご)</td>
+</tr>
+<tr>
+<td>branch</td>
+<td>ブランチ</td>
+<td>記録の流れを分けて、別々に作業する仕組み</td>
+</tr>
+<tr>
+<td>push</td>
+<td>プッシュ</td>
+<td>自分の PC の commit を、GitHub に送ること</td>
+</tr>
+<tr>
+<td>pull</td>
+<td>プル</td>
+<td>GitHub の更新を、自分の PC に取り込むこと</td>
+</tr>
+<tr>
+<td>merge</td>
+<td>マージ</td>
+<td>別の branch の変更を、今の branch に取り込んで合流させること</td>
+</tr>
+<tr>
+<td>conflict</td>
+<td>コンフリクト</td>
+<td>同じ場所を別々に変えたため、Git が自動で合流できない状態</td>
+</tr>
+<tr>
+<td>Pull Request(PR)</td>
+<td>プルリクエスト</td>
+<td>「この変更を取り込んでください」と頼んで、確認してもらう仕組み</td>
+</tr>
+</tbody>
+</table>
+<p>図の中では、自分の PC を <strong>Local(ローカル)</strong>、GitHub などネット上を <strong>Remote(リモート)</strong> と書いています。</p>
+<details class="more">
+<summary>もっと知りたい人へ:出てきたら確認する言葉</summary>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>repository(リポジトリ)</td>
+<td>ファイルと、その記録をまとめて保存する置き場所</td>
+</tr>
+<tr>
+<td>clone(クローン)</td>
+<td>GitHub の repository を、記録ごと自分の PC にコピーすること(最初の1回だけ)</td>
+</tr>
+<tr>
+<td>origin(オリジン)</td>
+<td>clone した元の場所につく名前。ふつうは GitHub の repository</td>
+</tr>
+<tr>
+<td>add(アド)</td>
+<td>変更を stage に載せること(commit に入れるものとして選ぶ)</td>
+</tr>
+<tr>
+<td>fetch(フェッチ)</td>
+<td>GitHub の更新を見に行くだけで、作業中の branch には取り込まないこと</td>
+</tr>
+<tr>
+<td>hash(ハッシュ)</td>
 <td>commit ごとに自動で付く英数字の ID(背番号のようなもの)</td>
 </tr>
 <tr>
-<td>branch ★</td>
-<td>履歴の流れを枝分かれさせて、別々に作業を進めるための仕組み</td>
-</tr>
-<tr>
-<td>HEAD</td>
+<td>HEAD(ヘッド)</td>
 <td>今自分がいる branch(や commit)を示す目印</td>
-</tr>
-<tr>
-<td>stage ★</td>
-<td>次の commit に含める変更を、いったん置いておく場所</td>
-</tr>
-<tr>
-<td>local / remote</td>
-<td>local は手元の PC、remote は GitHub など、ネット上の置き場所</td>
-</tr>
-<tr>
-<td>push ★</td>
-<td>手元の commit を remote に送ること</td>
-</tr>
-<tr>
-<td>fetch</td>
-<td>remote の更新情報を取得するだけで、手元の作業には取り込まないこと</td>
-</tr>
-<tr>
-<td>pull ★</td>
-<td>remote の更新を取得して、今の branch に取り込むこと(fetch + merge)</td>
-</tr>
-<tr>
-<td>merge ★</td>
-<td>別の branch の変更を、今の branch に取り込んで合流させること</td>
 </tr>
 <tr>
 <td>逆 merge</td>
 <td>最新の main を、自分が作業中の branch に取り込むこと(この資料での呼び方)</td>
 </tr>
 <tr>
-<td>conflict ★</td>
-<td>同じ場所を別々に変更したため、Git が自動で merge できない状態</td>
+<td>reset(リセット)</td>
+<td>記録を過去の commit まで巻き戻すこと</td>
 </tr>
 <tr>
-<td>Pull Request(PR) ★</td>
-<td>「この変更を取り込んでください」と GitHub 上で依頼し、確認してもらう仕組み</td>
-</tr>
-<tr>
-<td>reset</td>
-<td>履歴を過去の commit まで巻き戻すこと</td>
-</tr>
-<tr>
-<td>revert</td>
+<td>revert(リバート)</td>
 <td>過去の commit を打ち消す、新しい commit を作ること</td>
+</tr>
+<tr>
+<td>staged / unstaged</td>
+<td>staged は stage に載っている状態、unstaged は変更はあるがまだ載っていない状態</td>
+</tr>
+<tr>
+<td>untracked / tracked</td>
+<td>untracked は Git がまだ一度も記録していない新しいファイル、tracked は記録の対象になっているファイル</td>
+</tr>
+<tr>
+<td>switch / checkout</td>
+<td>branch を切り替えること(checkout は古い呼び方)</td>
+</tr>
+<tr>
+<td>stash(スタッシュ)</td>
+<td>commit していない変更を、一時的によけておくこと。あとで元に戻せる</td>
+</tr>
+<tr>
+<td>review(レビュー)</td>
+<td>ほかの人に、変更内容を確認してもらうこと</td>
+</tr>
+<tr>
+<td>snapshot(スナップショット)</td>
+<td>その時点の、フォルダ全体の状態(写真に撮ったようなもの)</td>
+</tr>
+<tr>
+<td>diff(ディフ・差分)</td>
+<td>2つの時点を比べて、変わったところを表示したもの</td>
+</tr>
+<tr>
+<td>.git</td>
+<td>記録が保存されているフォルダ(ふだんは隠れている)。消すと記録もすべて消える</td>
 </tr>
 </tbody>
 </table>
+</details>
 <hr />
 <h2 id="sec2">2. commit とは</h2>
-<p>commit は、作業の途中経過を「セーブ」して、履歴に残すことです。ゲームのセーブのように、あとからその時点の状態に戻せます。commit を重ねると、変更の記録が順番に並んだ「履歴」になります。</p>
-<p>各 commit には、見分けるための ID(hash)※ が自動で付きます。</p>
-<p class="footnote">※ hash とは、commit ごとに自動で付く、英数字の文字列です(例: <code>a1b2c3d</code>)。「背番号」のようなもので、巻き戻したいときに「この commit に戻す」と指定するのに使います。History(履歴の一覧)の画面で確認できます。</p>
-<p>変更は次の4つの場所を通ります。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>commit は「今の状態をセーブする」こと。変更は <strong>作業中のフォルダ → stage → 自分の PC の記録 → GitHub</strong> の順に進みます。</p>
+</div>
+<p>commit を重ねると、変更の記録が順番に並んだ「履歴」になります。ゲームのセーブのように、あとからその時点の状態に戻せます。</p>
+<h3>Animationで分かる commit の流れ</h3>
+<p>「次へ ▶」を押すと、1コマずつ進みます。</p>
+<div class="anim" data-anim="commit-flow">
 <div class="figure"><img alt="Gitの流れ" src="images/git_flow.svg" /></div>
-<ul>
-<li><strong>working directory</strong>: 実際にファイルを編集している場所(フォルダ)</li>
-<li><strong>stage</strong>(図では Staging Area): 次の commit に含める変更を、いったん置いておく場所</li>
-<li><strong>local repository</strong>: 手元の PC にある、commit の履歴</li>
-<li><strong>remote repository</strong>: GitHub など、ネット上にある履歴</li>
-</ul>
-<p>手元の PC 側を local、GitHub など外側を remote と呼びます。</p>
-<p>この流れで出てくる名前は、次の意味です。</p>
-<ul>
-<li><strong>status</strong> という名前が出てきたら、今の状態(どのファイルが変更されているか、stage に載っているか)を確認するということです。</li>
-<li><strong>add</strong>(Stage)という名前が出てきたら、変更を stage に載せる(commit の対象に選ぶ)ということです。</li>
-<li><strong>commit</strong> という名前が出てきたら、stage にある変更を、手元の履歴に記録するということです。</li>
-<li><strong>message</strong> という名前が出てきたら、その commit で何をしたかを書く説明文ということです。</li>
-<li><strong>push</strong> という名前が出てきたら、手元の commit を remote へ送るということです。</li>
-<li><strong>log</strong> や <strong>History</strong> という名前が出てきたら、commit の履歴の一覧ということです。</li>
-</ul>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>message は、あとから History を見たときに「何をしたか」が分かるように書きます。</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>場所</th>
+<th>図での名前</th>
+<th>何をする場所か</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作業中のフォルダ</td>
+<td>Working Directory</td>
+<td>実際にファイルを編集する場所</td>
+</tr>
+<tr>
+<td>stage</td>
+<td>Staging Area</td>
+<td>次の commit に入れる変更を、いったん置いておく場所</td>
+</tr>
+<tr>
+<td>自分の PC の記録</td>
+<td>Local Repository</td>
+<td>手元の PC にある、commit の履歴</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Remote Repository</td>
+<td>ネット上にある履歴</td>
+</tr>
+</tbody>
+</table>
+<p>commit するときは、<strong>message(何をしたかの説明文)</strong> を書きます。あとから履歴を見たときに、何をしたかが分かるように書きます。</p>
 <table>
 <thead>
 <tr>
@@ -149,60 +241,152 @@
 </tr>
 </tbody>
 </table>
-</div>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<ul>
-<li><strong>fetch</strong> という名前が出てきたら、remote の更新を取得する(まだ手元には取り込まない)ということです。</li>
-<li><strong>merge</strong> という名前が出てきたら、取得した変更を手元に取り込むということです。</li>
-<li><strong>pull</strong>(プル)という名前が出てきたら、fetch と merge をまとめて行うということです。</li>
-</ul>
-<p>取り込む前に内容を確認したいときは、先に fetch だけを行います。</p>
-</div>
+<details class="more">
+<summary>もっと知りたい人へ:画面に出てくる名前</summary>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>status</td>
+<td>今の状態(どのファイルが変わったか、stage に載っているか)の確認</td>
+</tr>
+<tr>
+<td>add(Stage)</td>
+<td>変更を stage に載せる(commit に入れるものとして選ぶ)</td>
+</tr>
+<tr>
+<td>commit</td>
+<td>stage にある変更を、自分の PC の記録にセーブする</td>
+</tr>
+<tr>
+<td>message</td>
+<td>その commit で何をしたかを書く説明文</td>
+</tr>
+<tr>
+<td>push</td>
+<td>自分の PC の commit を GitHub に送る</td>
+</tr>
+<tr>
+<td>log / History</td>
+<td>commit の履歴の一覧</td>
+</tr>
+</tbody>
+</table>
+<p>各 commit には、見分けるための <strong>hash</strong> が自動で付きます(例: <code>a1b2c3d</code>)。「背番号」のようなもので、巻き戻したいときに「この commit に戻す」と指定するのに使います。History の画面で確認できます。</p>
+</details>
 <hr />
 <h2 id="sec3">3. branch とは</h2>
-<p>branch は、履歴の流れを枝分かれさせて、別々に作業を進めるための仕組みです。元の流れ(基本となる branch の <code>main</code>)に影響を与えずに、新機能の試作や修正を進められます。<code>HEAD</code> は「今自分がいる branch」を示す目印です。</p>
-<p>使い方の基本は、<code>main</code> を安定版として保ち、作業は別の branch で行い、完成したら <code>main</code> に merge(変更を取り込んで合流)することです。</p>
-<div class="figure"><img alt="branchとmerge" src="images/git_branch.svg" /></div>
-<ul>
-<li><strong>branch</strong> という名前が出てきたら、枝分かれした作業の流れのことです。「branch を切る」は、新しい branch を作るということです。</li>
-<li><strong>main</strong> という名前が出てきたら、基本となる、安定版の branch のことです。古い repository では <strong>master</strong> という名前のこともありますが、同じ役割です。</li>
-<li><strong>feature</strong> という名前が出てきたら、新しい機能を作るための、作業用の branch ということです(例: <code>feature/timer</code>)。</li>
-<li><strong>switch</strong> や <strong>checkout</strong> という名前が出てきたら、branch を切り替える(移動する)ということです。</li>
-<li><strong>merge</strong> という名前が出てきたら、別の branch の変更を、今いる branch に取り込むということです。</li>
-<li><strong>delete branch</strong> という名前が出てきたら、使い終わった branch を削除するということです。merge 済みなら、消しても変更は main に残っています。</li>
-</ul>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>仕組みとしては、branch は commit に付けた名前(しおりのようなもの)です。ファイルを丸ごとコピーするわけではないので、作成は一瞬で軽く済みます。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>branch は「記録の流れを分ける」仕組みです。main を安定版のまま残して、作業は別の branch で行います。</p>
 </div>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p><strong>checkout</strong> は、branch の移動に使われていた古い呼び方です。現在の Git では、branch の移動は <strong>switch</strong>、ファイルの復元は <strong>restore</strong> と、役割が分かれた名前になっています。Sourcetree や TortoiseGit では、今も Checkout という名前が使われています。どちらが出てきても「branch を切り替える」と読みかえてください。</p>
-</div>
+<p>ゲームでいえば、本編のセーブとは別のセーブ枠を作って、そこで寄り道をするようなものです。完成したら、main に merge(合流)します。</p>
+<div class="figure figure-fit"><picture><source media="(max-width: 640px)" srcset="images/git_branch_sp.svg"><img alt="branchとmerge" src="images/git_branch.svg" /></picture></div>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>branch</td>
+<td>枝分かれした作業の流れ。「branch を切る」は、新しい branch を作ること</td>
+</tr>
+<tr>
+<td>main</td>
+<td>基本となる、安定版の branch。古い repository では <strong>master</strong> という名前のこともある</td>
+</tr>
+<tr>
+<td>feature</td>
+<td>新しい機能を作るための、作業用の branch(例: <code>feature/timer</code>)</td>
+</tr>
+<tr>
+<td>HEAD</td>
+<td>今自分がいる branch を示す目印</td>
+</tr>
+<tr>
+<td>switch / checkout</td>
+<td>branch を切り替える(移動する)</td>
+</tr>
+<tr>
+<td>merge</td>
+<td>別の branch の変更を、今いる branch に取り込む</td>
+</tr>
+<tr>
+<td>delete branch</td>
+<td>使い終わった branch を削除する。merge 済みなら、消しても変更は main に残る</td>
+</tr>
+</tbody>
+</table>
+<details class="more">
+<summary>もっと知りたい人へ:branch の仕組みと checkout</summary>
+<p>branch は、commit に付けた名前(しおりのようなもの)です。ファイルを丸ごとコピーするわけではないので、作成は一瞬で軽く済みます。</p>
+<p><strong>checkout</strong> は、branch の移動に使われていた古い呼び方です。今の Git では、branch の移動は <strong>switch</strong>、ファイルの復元は <strong>restore</strong> と、役割が分かれた名前になっています。Sourcetree や TortoiseGit では、今も Checkout という名前が使われています。どちらが出てきても「branch を切り替える」と読みかえてください。</p>
+</details>
 <hr />
 <h2 id="sec4">4. push とは</h2>
-<p>push は、手元(local)の commit を remote(GitHub など)に送ることです。送られるのは commit 済みの内容だけで、commit していない変更は送られません。送る単位は branch です。</p>
-<div class="figure"><img alt="pushの流れ" src="images/git_push.svg" /></div>
-<ul>
-<li><strong>origin</strong> という名前が出てきたら、remote(送り先)につけられた標準の名前のことです。ふつうは GitHub 上の repository を指します。</li>
-<li><strong>Publish branch</strong> という名前が出てきたら、作った branch を、初めて remote に送るということです(GitHub Desktop の表示)。</li>
-<li><strong>upstream</strong>(追跡先)という名前が出てきたら、「この branch はいつも、remote のこの branch に送る」という、覚えておいた送り先のことです。一度設定すると、2回目からは送り先を指定しなくても push できます。</li>
-<li><strong>Push origin</strong> という名前が出てきたら、origin に push するということです。</li>
-</ul>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>「<strong>up to date with 'origin/...'</strong>」という表示が出てきたら、手元と remote が同じ状態ということです。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>push は「自分の PC の commit を GitHub に送る」こと。送られるのは <strong>commit 済みの内容だけ</strong>です。</p>
 </div>
+<p>commit していない変更は送られません。送る単位は branch です。</p>
+<h3>Animationで分かる push</h3>
+<div class="anim" data-anim="push">
+<div class="figure"><img alt="pushの流れ" src="images/git_push.svg" /></div>
+</div>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>origin</td>
+<td>送り先(GitHub の repository)につく、標準の名前</td>
+</tr>
+<tr>
+<td>Push origin</td>
+<td>origin に push する(GitHub Desktop の表示)</td>
+</tr>
+<tr>
+<td>Publish branch</td>
+<td>作った branch を、初めて GitHub に送る(GitHub Desktop の表示)</td>
+</tr>
+<tr>
+<td>up to date with 'origin/...'</td>
+<td>手元と GitHub が同じ状態</td>
+</tr>
+</tbody>
+</table>
 <div class="note note-warn">
 <p class="note-title">注意</p>
-<p>「<strong>rejected</strong>(拒否)」という表示が出てきたら、remote のほうが先に進んでいる(他の人が先に push した)ため、push できなかったということです。その場合は、先に pull で remote の変更を取り込んでから、もう一度 push します。<strong>force push</strong>(強制的に上書きする push)はしないでください。</p>
+<p>「<strong>rejected</strong>(拒否)」と出たら、ほかの人が先に push していて、GitHub のほうが先に進んでいます。先に <strong>pull</strong> で取り込んでから、もう一度 push します。<strong>force push</strong>(強制的に上書きする push)はしないでください。</p>
 </div>
+<details class="more">
+<summary>もっと知りたい人へ:upstream(追跡先)</summary>
+<p><strong>upstream</strong> は、「この branch はいつも、GitHub のこの branch に送る」という、覚えておいた送り先のことです。一度設定すると、2回目からは送り先を指定しなくても push できます。</p>
+</details>
 <hr />
 <h2 id="sec5">5. merge とは</h2>
-<p>merge は、別の branch で進めた作業を、今いる branch に取り込んで合流させることです。ふつうは、feature で作業が終わったら、<code>main</code> に取り込むために使います。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>merge は「別の branch を、今いる branch に取り込む」こと。<strong>取り込まれる側(main)に移動してから</strong>行います。</p>
+</div>
+<p>ふつうは、feature での作業が終わったら、main に取り込むために使います。</p>
+<h3>Animationで分かる merge</h3>
+<div class="anim" data-anim="merge">
 <div class="figure"><img alt="mergeの流れ" src="images/git_merge.svg" /></div>
-<p>取り込む側ではなく、<strong>取り込まれる側(merge 先)に移動してから</strong>行うのがポイントです。</p>
+</div>
+<p>手順は2つです。</p>
 <ol>
 <li>merge 先の branch(<code>main</code>)に切り替える</li>
 <li><code>feature</code> を、今の branch(<code>main</code>)に merge する</li>
@@ -210,7 +394,7 @@
 <table>
 <thead>
 <tr>
-<th>意味</th>
+<th>すること</th>
 <th>Git の用語</th>
 <th>GitHub Desktop</th>
 <th>Sourcetree</th>
@@ -234,28 +418,20 @@
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>Merge into Current Branch</strong> という名前が出てきたら、選んだ branch を、今いる branch に取り込むということです。</li>
-<li><strong>merge commit</strong> という名前が出てきたら、2つの branch の変更をまとめた、合流のための commit ということです。</li>
-<li><strong>fast-forward</strong> という名前が出てきたら、merge commit を作らずに、main を feature の位置まで進めるだけで済んだということです。</li>
-</ul>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>merge すると、両方の変更をまとめた commit(merge commit)が1つ増えることがあります。main 側に新しい commit がなく、一直線につなげられるときは、merge commit は作られず、main が feature の位置まで進むだけです(fast-forward)。</p>
-</div>
+<p>merge のしかたは、main 側に新しい commit があるかどうかで変わります。</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>main 側に新しい commit がない</th>
-<th>main 側にも新しい commit がある</th>
+<th>main に新しい commit がない</th>
+<th>main にも新しい commit がある</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>merge のしかた</td>
-<td>fast-forward(main の目印を、feature の先頭まで進めるだけ)</td>
-<td>merge commit を作って、2本の流れを合流させる</td>
+<td><strong>fast-forward</strong>(main の名札を進めるだけ)</td>
+<td><strong>merge commit</strong> を作って、2本の流れを合流させる</td>
 </tr>
 <tr>
 <td>History の見た目</td>
@@ -271,13 +447,45 @@
 </table>
 <div class="note note-warn">
 <p class="note-title">注意</p>
-<p>merge で変わるのは、今いる branch(merge 先)だけです。取り込んだ側の feature は変わりません。同じ場所を別々に変更していると conflict が起きます(「8. conflict とは」)。</p>
+<p>merge で変わるのは、今いる branch(merge 先)だけです。取り込んだ側の feature は変わりません。同じ場所を別々に変えていると conflict が起きます(「8. conflict とは」)。</p>
 </div>
+<details class="more">
+<summary>もっと知りたい人へ:画面に出てくる名前</summary>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Merge into Current Branch</td>
+<td>選んだ branch を、今いる branch に取り込む</td>
+</tr>
+<tr>
+<td>merge commit</td>
+<td>2つの branch の変更をまとめた、合流のための commit</td>
+</tr>
+<tr>
+<td>fast-forward</td>
+<td>merge commit を作らずに、main を feature の位置まで進めるだけで済んだ</td>
+</tr>
+</tbody>
+</table>
+</details>
 <hr />
 <h2 id="sec6">6. fetch と pull とは</h2>
-<p>他の人が remote に push すると、remote のほうが手元より先に進みます。その更新を手元に持ってくる方法が fetch と pull です。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>fetch は「GitHub の更新を<strong>見に行くだけ</strong>」、pull は「見に行って、<strong>作業中の branch に取り込む</strong>」です。pull = fetch + merge。</p>
+</div>
+<p>ほかの人が GitHub に push すると、GitHub のほうが手元より先に進みます。その更新を持ってくる方法が fetch と pull です。</p>
+<h3>Animationで分かる fetch と pull</h3>
+<div class="anim" data-anim="fetch-pull">
 <div class="figure"><img alt="fetchとpullの違い" src="images/git_fetch_pull.svg" /></div>
-<p>先に、よく似た3つの名前の違いを整理しておきます。</p>
+</div>
+<p>よく似た3つの名前があります。</p>
 <table>
 <thead>
 <tr>
@@ -290,36 +498,29 @@
 <tbody>
 <tr>
 <td><code>origin</code></td>
-<td>remote(GitHub 上の repository)につけた名前</td>
+<td>GitHub の repository につけた名前</td>
 <td>-(名前だけ)</td>
 <td>-</td>
 </tr>
 <tr>
 <td><code>main</code></td>
 <td>自分が作業する main</td>
-<td>手元の PC</td>
+<td>自分の PC</td>
 <td>自分が commit・merge・pull したとき</td>
 </tr>
 <tr>
 <td><code>origin/main</code></td>
-<td>GitHub 上の main を、最後に確認したときの控え</td>
-<td>手元の PC</td>
+<td>GitHub の main を、最後に確認したときの控え</td>
+<td>自分の PC</td>
 <td>fetch・pull・push したとき</td>
 </tr>
 </tbody>
 </table>
-<p>手元には <code>main</code> と <code>origin/main</code> の2つがありますが、<code>origin/main</code> は「GitHub 上の main がこうだった」というメモのようなものです。自分で編集するのは <code>main</code> だけです。</p>
-<ul>
-<li><strong>fetch</strong> という名前が出てきたら、remote の更新情報を取得するだけということです。手元の <code>origin/main</code>(remote の main のコピー)は更新されますが、作業中の branch やファイルは変わりません。</li>
-<li><strong>pull</strong> という名前が出てきたら、fetch に加えて、取得した内容を作業中の branch に merge するということです。つまり pull は「fetch + merge」です。</li>
-<li><strong>origin/main</strong> という名前が出てきたら、「remote の main を、手元に控えておいたもの」ということです。自分の <code>main</code> とは別のものです。</li>
-<li>「<strong>behind 'origin/main' by 2 commits</strong>」という表示が出てきたら、remote のほうが2つ先に進んでいて、手元に取り込んでいない commit があるということです。pull すると追いつきます。</li>
-<li>「<strong>ahead of 'origin/main' by 1 commit</strong>」という表示が出てきたら、手元のほうが1つ先に進んでいて、まだ push していない commit があるということです。</li>
-</ul>
+<p><code>origin/main</code> は「GitHub の main はこうだった」というメモのようなものです。自分で編集するのは <code>main</code> だけです。</p>
 <table>
 <thead>
 <tr>
-<th>意味</th>
+<th>すること</th>
 <th>Git の用語</th>
 <th>GitHub Desktop</th>
 <th>Sourcetree</th>
@@ -328,14 +529,14 @@
 </thead>
 <tbody>
 <tr>
-<td>更新情報だけ取得する</td>
+<td>更新を見に行くだけ</td>
 <td>fetch</td>
 <td>Fetch origin</td>
 <td>Fetch</td>
 <td>Git Fetch</td>
 </tr>
 <tr>
-<td>取得して取り込む</td>
+<td>見に行って取り込む</td>
 <td>pull</td>
 <td>Pull origin</td>
 <td>Pull</td>
@@ -343,41 +544,84 @@
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>表示</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>behind 'origin/main' by 2 commits</td>
+<td>GitHub のほうが2つ先に進んでいる。pull すると追いつく</td>
+</tr>
+<tr>
+<td>ahead of 'origin/main' by 1 commit</td>
+<td>手元のほうが1つ先に進んでいる。まだ push していない commit がある</td>
+</tr>
+</tbody>
+</table>
 <div class="note note-info">
 <p class="note-title">補足</p>
-<p>迷ったら、まず fetch で確認してから取り込むのが安全です。fetch のあとは、次のところで確認できます。</p>
+<p>迷ったら、まず fetch で確かめてから取り込むのが安全です。pull では、取り込み中に conflict が起きることがあります(「8. conflict とは」)。</p>
+</div>
+<details class="more">
+<summary>もっと知りたい人へ:fetch のあとの確認と、pull の merge commit</summary>
+<p>fetch のあとは、次のところで確認できます。</p>
 <ul>
-<li>GitHub Desktop:ボタンが <strong>Pull origin</strong> に変わり、取り込んでいない commit の数が表示されます</li>
-<li>Sourcetree・Fork:History(グラフ)に <code>origin/main</code> が、自分の <code>main</code> より先に表示されます。その commit をクリックすると、変更内容が見られます</li>
+<li>GitHub Desktop:ボタンが <strong>Pull origin</strong> に変わり、取り込んでいない commit の数が出ます</li>
+<li>Sourcetree・Fork:History(グラフ)に <code>origin/main</code> が、自分の <code>main</code> より先に出ます。その commit をクリックすると、変更内容が見られます</li>
 </ul>
-<p>pull は、取り込み中に conflict が起きることがあります(「8. conflict とは」)。</p>
-</div>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>pull しても、手元に push していない commit がなければ fast-forward になるので、merge commit は増えません。手元と remote の両方に新しい commit があるときだけ、merge commit が作られます。</p>
-</div>
+<p>pull しても、手元に push していない commit がなければ fast-forward になるので、merge commit は増えません。手元と GitHub の両方に新しい commit があるときだけ、merge commit が作られます。</p>
+</details>
 <hr />
 <h2 id="sec7">7. 逆 merge とは(相手の branch を取り込む)</h2>
-<p>ふつうの merge は、作業した feature を main に取り込みます。<strong>逆 merge</strong> はその反対で、最新の main(相手の branch)を、自分が作業中の branch に取り込むことです。正式な Git 用語ではなく、この資料での呼び方です。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>逆 merge は、<strong>最新の main を、自分の branch に取り込む</strong>こと。conflict を、自分の branch の上で早めに直せます。</p>
+</div>
+<p>正式な Git 用語ではなく、この資料での呼び方です。</p>
+<h3>Animationで分かる逆 merge</h3>
+<div class="anim" data-anim="reverse-merge">
 <div class="figure"><img alt="逆mergeの流れ" src="images/git_reverse_merge.svg" /></div>
-<ul>
-<li><strong>ふつうの merge</strong>: 自分の branch → main(作業の完成を main に渡す)</li>
-<li><strong>逆 merge</strong>: main → 自分の branch(main の最新を自分の branch に受け取る)</li>
-</ul>
-<p>自分が作業している間に、ほかの人が main を更新していることがあります。そのまま作業を続けて Pull Request を出すと、最後に conflict が見つかって困ります。逆 merge で先に最新を取り込んでおけば、conflict を自分の branch の上で、早めに直せます。</p>
-<ol>
-<li><code>main</code> に切り替えて、pull で最新にする</li>
-<li>自分の branch(<code>feature</code>)に戻る</li>
-<li><code>main</code> を、今の branch(<code>feature</code>)に merge する(逆 merge)</li>
-</ol>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>fetch したあとなら、<code>main</code> に切り替えずに、<code>origin/main</code> を自分の branch に直接 merge することもできます(GitHub Desktop の Merge into Current Branch では、一覧に <code>origin/main</code> も出てきます)。ただし、手元の <code>main</code> は古いまま残るので、慣れるまでは上の手順のほうが分かりやすいです。</p>
 </div>
 <table>
 <thead>
 <tr>
-<th>意味</th>
+<th></th>
+<th>ふつうの merge</th>
+<th>逆 merge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>向き</td>
+<td>自分の branch → main</td>
+<td>main → 自分の branch</td>
+</tr>
+<tr>
+<td>目的</td>
+<td>完成した作業を main に渡す</td>
+<td>main の最新を、自分の branch に受け取る</td>
+</tr>
+<tr>
+<td>実行する場所</td>
+<td>main の上</td>
+<td>自分の branch の上</td>
+</tr>
+</tbody>
+</table>
+<p>作業している間に、ほかの人が main を更新していることがあります。そのまま Pull Request を出すと、最後に conflict が見つかって困ります。先に逆 merge しておけば安心です。</p>
+<ol>
+<li><code>main</code> に切り替えて、pull で最新にする</li>
+<li>自分の branch(<code>feature</code>)に戻る</li>
+<li><code>main</code> を、今の branch(<code>feature</code>)に merge する</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>すること</th>
 <th>Git の用語</th>
 <th>GitHub Desktop</th>
 <th>Sourcetree</th>
@@ -401,34 +645,79 @@
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>update from main</strong> や <strong>Merge main into ...</strong> という名前が出てきたら、main の最新を、自分の branch に取り込む(この資料でいう逆 merge)ということです。</li>
-<li><strong>rebase</strong> という名前が出てきたら、main の最新を取り込む、merge とは別の方法ということです(<strong>今は覚えなくて大丈夫です</strong>)。merge commit を作らないので History が一直線になりますが、commit を作り直すため、push 済みの branch で行うと force push が必要になります。初めのうちは、逆 merge(merge)を使ってください。</li>
-</ul>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>取り込み先は、いま選んでいる(作業中の)branch です。merge する前に、必ず自分の branch に切り替わっていることを確認します。main に切り替えたまま実行すると、向きが逆になります。</p>
-</div>
 <div class="note note-warn">
 <p class="note-title">注意</p>
-<p>同じ場所を変更していると、逆 merge でも conflict が起きます。その場合は、「8. conflict とは」の手順で解消します。逆 merge の後は、自分の branch に merge commit が1つ増えます。</p>
+<p>merge する前に、<strong>自分の branch に切り替わっていること</strong>を必ず確認します。main にいるまま実行すると、向きが逆になります。同じ場所を変えていると、逆 merge でも conflict が起きます(「8. conflict とは」)。</p>
 </div>
+<details class="more">
+<summary>もっと知りたい人へ:origin/main を直接取り込む・rebase</summary>
+<p>fetch したあとなら、<code>main</code> に切り替えずに、<code>origin/main</code> を自分の branch に直接 merge することもできます(GitHub Desktop の Merge into Current Branch では、一覧に <code>origin/main</code> も出てきます)。ただし、手元の <code>main</code> は古いまま残るので、慣れるまでは上の手順のほうが分かりやすいです。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>update from main / Merge main into ...</td>
+<td>main の最新を、自分の branch に取り込む(この資料でいう逆 merge)</td>
+</tr>
+<tr>
+<td>rebase</td>
+<td>main の最新を取り込む、merge とは別の方法。History が一直線になるが、commit を作り直すため、push 済みの branch では force push が必要になる。<strong>今は覚えなくて大丈夫です</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
 <hr />
 <h2 id="sec8">8. conflict とは</h2>
-<p>conflict(コンフリクト)は、同じファイルの同じ場所を別々に変更したため、Git が「どちらを採用するか」を自動では決められない状態です。2人が同じ文章の同じ行を、別々に書き換えたときのようなものです。</p>
-<div class="figure"><img alt="conflictが起きる場面" src="images/git_conflict.svg" /></div>
-<ul>
-<li><strong>起きるとき</strong>: merge で別の branch を取り込むときや、pull で remote の変更を取り込むときに起きます</li>
-<li><strong>起きないとき</strong>: 別のファイルや、同じファイルの別の場所を変更していた場合は、Git が自動で merge します</li>
-</ul>
-<p>conflict はエラーではなく、「ここは人が決めてください」という Git からの確認です。</p>
-<ul>
-<li>「<strong>CONFLICT</strong>」という表示が出てきたら、自動で merge できない場所があったということです。</li>
-<li>「<strong>both modified</strong>」や「<strong>conflicted files</strong>」という名前が出てきたら、そのファイルが両方の branch で変更されていて、conflict しているということです。</li>
-</ul>
-<h3>conflict の解消方法</h3>
-<p>conflict が発生すると、Git は該当のファイルに、conflict の発生を示す行を書き込みます。この行を手がかりに、残す内容を決めます。</p>
-<pre><code class="language-text">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>conflict は、エラーではなく「<strong>ここは人が決めてください</strong>」という Git からの確認です。</p>
+</div>
+<p>同じファイルの同じ場所を別々に変えると、Git は「どちらを残すか」を自動では決められません。2人が同じ文章の同じ行を、別々に書き換えたときのようなものです。</p>
+<div class="figure figure-fit"><picture><source media="(max-width: 640px)" srcset="images/git_conflict_sp.svg"><img alt="conflictが起きる場面" src="images/git_conflict.svg" /></picture></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起きるとき</td>
+<td>同じファイルの同じ場所を変えていて、merge や pull で取り込んだとき</td>
+</tr>
+<tr>
+<td>起きないとき</td>
+<td>別のファイルや、同じファイルの別の場所を変えていたとき(Git が自動で合流する)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>表示</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CONFLICT</td>
+<td>自動で merge できない場所があった</td>
+</tr>
+<tr>
+<td>both modified / conflicted files</td>
+<td>そのファイルが両方の branch で変更されていて、conflict している</td>
+</tr>
+</tbody>
+</table>
+<h3>conflict の直し方</h3>
+<p>conflict が起きると、Git はファイルに目印の行を書き込みます。</p>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
 title: Git入門
 =======
 title: 学習メモ
@@ -437,7 +726,7 @@ title: 学習メモ
 <table>
 <thead>
 <tr>
-<th>conflict の発生を示す行</th>
+<th>目印の行</th>
 <th>意味</th>
 </tr>
 </thead>
@@ -448,28 +737,18 @@ title: 学習メモ
 </tr>
 <tr>
 <td><code>=======</code> 〜 <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</code></td>
-<td>merge で取り込む branch(<code>feature</code>)の内容</td>
+<td>取り込もうとしている branch(<code>feature</code>)の内容</td>
 </tr>
 </tbody>
 </table>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p><code>HEAD</code> 側は、いつも「今いる branch」です。</p>
-<ul>
-<li>ふつうの merge(main にいて feature を取り込む)→ HEAD は <code>main</code></li>
-<li>逆 merge(feature にいて main を取り込む)→ HEAD は <code>feature</code></li>
-</ul>
-</div>
-<p>解消は、conflict の発生を示す行を消して、残す内容を決めることです。</p>
-<div class="figure"><img alt="conflictの解消の流れ" src="images/git_conflict_fix.svg" /></div>
+<div class="figure figure-fit"><picture><source media="(max-width: 640px)" srcset="images/git_conflict_fix_sp.svg"><img alt="conflictの解消の流れ" src="images/git_conflict_fix.svg" /></picture></div>
 <ol>
 <li>conflict が出たファイルを開く</li>
 <li>残す内容を決める(<code>main</code> の内容、<code>feature</code> の内容、または両方を合わせた内容)</li>
-<li>conflict の発生を示す行(<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>、<code>=======</code>、<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> の3種類)を消す</li>
-<li>保存して、stage に載せる(解消したと伝える)</li>
+<li>目印の行(<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>、<code>=======</code>、<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> の3種類)を消す</li>
+<li>保存して、stage に載せる(直したと伝える)</li>
 <li>commit して、merge を完了する</li>
 </ol>
-<p>GUIツールでは、次のように操作します。</p>
 <table>
 <thead>
 <tr>
@@ -493,7 +772,7 @@ title: 学習メモ
 <td>Edit Conflicts</td>
 </tr>
 <tr>
-<td>③ 解消したと伝える</td>
+<td>③ 直したと伝える</td>
 <td>自動で stage される</td>
 <td>Mark Resolved</td>
 <td>TortoiseGit → Resolved</td>
@@ -506,59 +785,119 @@ title: 学習メモ
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>Resolve</strong> / <strong>Resolved</strong> / <strong>Mark Resolved</strong> という名前が出てきたら、conflict を解消した(解消したと Git に伝える)ということです。</li>
-<li><strong>Mine</strong>(ours)という名前が出てきたら、今いる branch 側の内容ということです。</li>
-<li><strong>Theirs</strong> という名前が出てきたら、merge で取り込もうとしている相手の branch 側の内容ということです。</li>
-</ul>
 <div class="note note-info">
 <p class="note-title">補足</p>
-<p><strong>Abort merge</strong>(merge の中止)という名前が出てきたら、merge を取り消して、merge する前の状態に戻すということです。途中でやめたいときに使います。</p>
+<p><code>HEAD</code> 側は、いつも「今いる branch」です。ふつうの merge(main にいて feature を取り込む)なら HEAD は <code>main</code>、逆 merge(feature にいて main を取り込む)なら HEAD は <code>feature</code> です。</p>
 </div>
+<details class="more">
+<summary>もっと知りたい人へ:途中でやめる・片方を丸ごと選ぶ</summary>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resolve / Resolved / Mark Resolved</td>
+<td>conflict を直した(直したと Git に伝える)</td>
+</tr>
+<tr>
+<td>Mine(ours)</td>
+<td>今いる branch 側の内容</td>
+</tr>
+<tr>
+<td>Theirs</td>
+<td>取り込もうとしている相手の branch 側の内容</td>
+</tr>
+<tr>
+<td>Abort merge</td>
+<td>merge を取り消して、merge する前の状態に戻す。途中でやめたいときに使う</td>
+</tr>
+</tbody>
+</table>
 <div class="note note-warn">
 <p class="note-title">注意</p>
-<p>Sourcetree の <code>Resolve Using 'Mine'</code> / <code>Resolve Using 'Theirs'</code> は、ファイル全体をどちらか片方に置き換えます。conflict していない部分の変更も消えるので、画像などのバイナリファイルや、片方を丸ごと捨てるときだけ使ってください。</p>
+<p>Sourcetree の <code>Resolve Using 'Mine'</code> / <code>Resolve Using 'Theirs'</code> は、ファイル全体をどちらか片方に置き換えます。conflict していない部分の変更も消えるので、画像などのファイルや、片方を丸ごと捨てるときだけ使ってください。</p>
 </div>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>conflict を減らすには、作業を始める前に pull で最新の状態にして、同じファイルを同時に別々の人が編集しないようにします。</p>
-</div>
+<p>conflict を減らすには、作業を始める前に pull で最新にして、同じファイルを同時に別々の人が編集しないようにします。</p>
+</details>
 <hr />
 <h2 id="sec9">9. branch 汚染とは</h2>
-<p>branch 汚染は、本来入れたくないものが branch に混ざった状態です。よくある例は次のとおりです。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>branch 汚染は、入れたくないものが branch に混ざった状態です。<strong>Pull Request で、merge する前に中身を確認</strong>すれば防げます。</p>
+</div>
+<p>よくある例は次のとおりです。</p>
 <ul>
 <li><code>main</code> に直接、作りかけの変更を commit してしまった</li>
 <li><code>.vs/</code> や <code>Library/</code> など、ツールが自動で作る不要なファイルを commit した</li>
-<li>パスワードやAPIキーなどの秘密情報を commit した</li>
+<li>パスワードや API キーなどの秘密情報を commit した</li>
 <li>別の作業の commit が混ざったまま merge した</li>
 </ul>
-<p><strong>予防策</strong></p>
-<ul>
-<li>作業は必ず branch を切って行う</li>
-<li><code>.gitignore</code> を最初に用意する</li>
-<li>commit 前に、status と diff で中身を確認する</li>
-<li><strong>Pull Request(推奨)</strong>: <code>main</code> へ直接 push せず、作業 branch を push して Pull Request(PR)を作り、差分を確認してから merge します。不要ファイルや秘密情報、別作業の commit の混入を、merge の前に見つけられます</li>
-</ul>
-<p>Pull Request の流れは次の図のとおりです。</p>
-<div class="figure"><img alt="Pull Requestの流れ" src="images/git_pr.svg" /></div>
-<ul>
-<li><strong>.gitignore</strong> という名前が出てきたら、「このファイルは commit しない」と指定する設定ファイルのことです。</li>
-<li><strong>diff</strong>(差分)という名前が出てきたら、変更前と変更後で、どこが変わったかを表示したものということです。</li>
-<li><strong>Pull Request</strong> という名前が出てきたら、GitHub 上で「この branch を <code>main</code> に merge してください」と依頼する仕組みのことです。</li>
-<li><strong>branch protection</strong>(branch 保護)という名前が出てきたら、<code>main</code> などへの直接 push を禁止して、Pull Request を必ず通すようにする GitHub の設定のことです。</li>
-</ul>
-<div class="note note-info">
-<p class="note-title">補足</p>
+<table>
+<thead>
+<tr>
+<th>防ぎ方</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>branch を切る</td>
+<td>作業は必ず、main ではない branch で行う</td>
+</tr>
+<tr>
+<td>.gitignore</td>
+<td>commit しないファイルを、最初に設定しておく</td>
+</tr>
+<tr>
+<td>commit 前の確認</td>
+<td>status と diff で、入れるものを確認する</td>
+</tr>
+<tr>
+<td><strong>Pull Request(おすすめ)</strong></td>
+<td>main へ直接 push せず、作業 branch を push して PR を作り、差分を確認してから merge する</td>
+</tr>
+</tbody>
+</table>
+<div class="figure figure-fit"><picture><source media="(max-width: 640px)" srcset="images/git_pr_sp.svg"><img alt="Pull Requestの流れ" src="images/git_pr.svg" /></picture></div>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.gitignore</td>
+<td>「このファイルは commit しない」と指定する設定ファイル</td>
+</tr>
+<tr>
+<td>diff(差分)</td>
+<td>変更前と変更後で、どこが変わったかを表示したもの</td>
+</tr>
+<tr>
+<td>Pull Request</td>
+<td>GitHub で「この branch を main に merge してください」と頼む仕組み</td>
+</tr>
+<tr>
+<td>branch protection(branch 保護)</td>
+<td>main などへの直接 push を禁止して、PR を必ず通すようにする GitHub の設定</td>
+</tr>
+</tbody>
+</table>
+<details class="more">
+<summary>もっと知りたい人へ:Pull Request の名前と branch 保護</summary>
 <p>Pull Request は、「私の branch を pull(取り込み)してください」とお願いする、という意味の名前です。操作の pull とは別のもので、実際に行われるのは merge です。GitLab では、同じ仕組みを <strong>Merge Request</strong> と呼びます。</p>
-</div>
-<div class="note note-info">
-<p class="note-title">補足</p>
 <p>branch 保護を設定すると、うっかり <code>main</code> に push してしまう事故を、仕組みで防げます。無料プランでは public の repository でだけ使えます(private の repository で使うには、有料プランが必要です)。</p>
-</div>
-<div class="note note-info">
-<p class="note-title">補足</p>
+</details>
+<details class="more">
+<summary>もっと知りたい人へ:.gitignore の書き方と untrack</summary>
 <p><code>.gitignore</code> は、repository のいちばん上のフォルダ(<code>.git</code> と同じ場所)に置きます。1行に1つ、commit しないフォルダやファイルを書きます。</p>
-<pre><code class="language-text"># Unity が自動で作るフォルダ
+<pre><code># Unity が自動で作るフォルダ
 Library/
 Temp/
 Logs/
@@ -568,10 +907,7 @@ Logs/
 .env
 </code></pre>
 <p>GitHub で repository を作るときに、<strong>Add .gitignore</strong> で「Unity」などのテンプレートを選ぶと、最初から用意されます。</p>
-</div>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p><code>.gitignore</code> に書いたファイルは、まだ Git の管理に入っていない場合だけ無視されます。すでに commit してしまったファイルは、Git の管理から外して(<strong>untrack</strong>。ファイル自体は消えません)、commit し直します。<strong>untrack</strong> という名前が出てきたら、ファイルは残したまま、Git の記録の対象から外すということです。</p>
+<p><code>.gitignore</code> に書いたファイルは、まだ Git の記録に入っていない場合だけ無視されます。すでに commit してしまったファイルは、<strong>untrack</strong>(ファイルは残したまま、記録の対象から外す)してから commit し直します。</p>
 <table>
 <thead>
 <tr>
@@ -594,40 +930,91 @@ Logs/
 </tr>
 </tbody>
 </table>
-<p>GitHub Desktop には untrack のメニューがないので、コマンドを使います。untrack したあと、commit して push すると、remote からも外れます(手元のファイルは残ります)。</p>
-</div>
+<p>GitHub Desktop には untrack のメニューがないので、コマンドを使います。untrack したあと、commit して push すると、GitHub からも外れます(手元のファイルは残ります)。</p>
+</details>
 <hr />
 <h2 id="sec10">10. 安全に試すコツ</h2>
-<p>巻き戻しの前に、今の状態にバックアップ用の branch(例: <code>backup-before-reset</code>)を作っておくと安心です。巻き戻しに失敗しても、その branch の状態まで reset すれば、元に戻せます。</p>
-<ul>
-<li><strong>backup</strong>(バックアップ用の branch)という名前が出てきたら、作業前の状態を残しておくための、一時的な branch ということです。</li>
-</ul>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>バックアップ用の branch は、巻き戻しがうまくいったことを確認してから削除します。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>巻き戻しの前に、<strong>バックアップ用の branch</strong> を作っておきます。失敗しても、その branch の状態に戻せます。</p>
 </div>
+<p>たとえば <code>backup-before-reset</code> という名前で branch を作ってから、巻き戻しを試します。うまくいかなかったら、その branch の状態まで reset すれば元どおりです。</p>
+<p>バックアップ用の branch は、巻き戻しがうまくいったことを確かめてから削除します。</p>
 <hr />
 <h2 id="sec11">11. 過去の commit に巻き戻す方法</h2>
-<p><strong>基本は、作業内容を過去の commit まで戻す(Hard Reset)か、打ち消す commit を作る(revert)のどちらかです。</strong>
-まだ push していなければ Hard Reset、push 済みなら revert が目安です。</p>
-<p>状況によって、使う操作の名前が変わります。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p><strong>まだ push していなければ reset、push 済みなら revert</strong> が目安です。</p>
+</div>
+<p>まず、やりたいことから使う名前を選びます。</p>
+<table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>使う名前</th>
+<th>くわしくは</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>commit 前の変更を捨てたい</td>
+<td>Discard / restore</td>
+<td>A</td>
+</tr>
+<tr>
+<td>まだ push していない commit をやり直したい</td>
+<td>reset</td>
+<td>B</td>
+</tr>
+<tr>
+<td>push 済みの変更を取り消したい</td>
+<td>revert</td>
+<td>C</td>
+</tr>
+<tr>
+<td>消してしまった履歴を探したい</td>
+<td>reflog</td>
+<td>D</td>
+</tr>
+</tbody>
+</table>
+<h3>Animationで分かる reset と revert</h3>
+<div class="anim" data-anim="reset-revert">
+<div class="figure"><img alt="resetとrevertの違い" src="images/git_reset_revert.svg" /></div>
+</div>
 <h3>A. まだ commit していない変更を捨てる</h3>
-<ul>
-<li><strong>Discard</strong>(Discard Changes)や <strong>restore</strong> という名前が出てきたら、commit していないファイルの変更を捨てて、最後の commit の状態に戻すということです。</li>
-<li><strong>unstage</strong> という名前が出てきたら、stage から外す(add を取り消す)ということです。ファイルの変更は残ります。</li>
-<li><strong>clean</strong> という名前が出てきたら、Git の管理に入っていない(untracked の)新しいファイルを削除するということです。</li>
-</ul>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discard(Discard Changes)/ restore</td>
+<td>commit していない変更を捨てて、最後の commit の状態に戻す</td>
+</tr>
+<tr>
+<td>unstage</td>
+<td>stage から外す(add を取り消す)。ファイルの変更は残る</td>
+</tr>
+<tr>
+<td>clean</td>
+<td>Git の記録に入っていない(untracked の)新しいファイルを削除する</td>
+</tr>
+</tbody>
+</table>
 <div class="note note-warn">
 <p class="note-title">注意</p>
 <p>Discard や clean で消えた変更は戻せません。実行する前に、消える対象を確認してください。</p>
 </div>
 <h3>B. commit 済みだが、まだ push していない</h3>
-<p>reset で、今の branch を過去の commit の状態まで戻します。reset には3つの種類があり、戻したあとに変更が残るかどうかが変わります。</p>
+<p>reset で、今の branch を過去の commit まで戻します。reset には3つの種類があり、戻したあとに変更が残るかどうかが違います。</p>
 <table>
 <thead>
 <tr>
 <th>種類</th>
-<th>commit</th>
 <th>取り消した commit の変更</th>
 <th>使う場面</th>
 </tr>
@@ -635,100 +1022,87 @@ Logs/
 <tbody>
 <tr>
 <td>Soft</td>
-<td>取り消す</td>
-<td>stage に載った状態で残る(すぐ commit し直せる)</td>
+<td>stage に載ったまま残る(すぐ commit し直せる)</td>
 <td>message を書き直したい、commit をまとめたい</td>
 </tr>
 <tr>
-<td>Mixed(既定)</td>
-<td>取り消す</td>
-<td>working directory に残る(stage には載っていない)</td>
+<td>Mixed(標準)</td>
+<td>作業中のフォルダに残る(stage には載っていない)</td>
 <td>入れるファイルを選び直したい</td>
 </tr>
 <tr>
 <td>Hard</td>
-<td>取り消す</td>
 <td>消える</td>
 <td>変更ごと、なかったことにしたい</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>reset</strong> という名前が出てきたら、今の branch を、指定した過去の commit の状態まで戻すということです。</li>
-<li><strong>Soft</strong> という名前が出てきたら、commit だけを取り消して、変更は stage に残すということです。</li>
-<li><strong>Mixed</strong> という名前が出てきたら、commit と stage を取り消して、変更は working directory に残すということです。</li>
-<li><strong>Hard</strong> という名前が出てきたら、commit も変更もすべて消して、指定した commit の状態にするということです。</li>
-</ul>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p><strong>HEAD~1</strong>(または <strong>HEAD^</strong>)という名前が出てきたら、「今の commit の1つ前」ということです。<strong>HEAD~2</strong> なら2つ前を指します。GUI クライアントでは、戻したい commit を History でクリックして選ぶので、自分で打つことはありません。ネットの解説やエラーメッセージで見かけたときに、意味が分かれば十分です。</p>
-</div>
 <div class="note note-warn">
 <p class="note-title">注意</p>
-<p>Hard は、working directory の変更も消します。迷ったときは、先に Soft か Mixed を使うか、バックアップ用の branch を作ってから実行してください。</p>
+<p>Hard は、作業中のフォルダの変更も消します。迷ったときは、先に Soft か Mixed を使うか、バックアップ用の branch を作ってから実行してください。</p>
 </div>
+<details class="more">
+<summary>もっと知りたい人へ:HEAD~1</summary>
+<p><strong>HEAD~1</strong>(または <strong>HEAD^</strong>)は、「今の commit の1つ前」という意味です。<strong>HEAD~2</strong> なら2つ前です。GUI ツールでは、戻したい commit を History でクリックして選ぶので、自分で打つことはありません。ネットの解説やエラーメッセージで見かけたときに、意味が分かれば十分です。</p>
+</details>
 <h3>C. すでに push 済み(共同作業中)</h3>
-<p>履歴を書き換えずに、「打ち消す commit」を新しく作る revert を使います。打ち消す commit を作ったら、push します。</p>
-<ul>
-<li><strong>revert</strong> という名前が出てきたら、指定した commit の変更を打ち消す、新しい commit を作るということです。元の commit は履歴に残ります。</li>
-</ul>
-<p>reset と revert の違いは次の図のとおりです。</p>
-<div class="figure"><img alt="resetとrevertの違い" src="images/git_reset_revert.svg" /></div>
-<div class="note note-warn">
-<p class="note-title">注意</p>
-<ul>
-<li><strong>force push</strong> という名前が出てきたら、remote の履歴を、手元の履歴で強制的に上書きするということです。push 済みの commit を reset で消し、force push で remote にも反映する方法もありますが、他の人の履歴と食い違って混乱を招くので、共有 branch では避けるのが基本です。</li>
-<li><strong>force with lease</strong> という名前が出てきたら、「自分が知らない変更が remote に増えていたら、上書きしない」という安全装置つきの force push ということです。自分専用の branch でやむを得ない場合は、こちらを使います。</li>
-<li>たとえば、自分だけが使っている <code>feature</code> branch を push したあとで、秘密情報を commit していたことに気づき、reset で履歴から消したい場合です。<code>main</code> など、ほかの人も使う branch では使いません。</li>
-</ul>
-</div>
-<h3>D. 間違えて Hard Reset してしまった</h3>
-<ul>
-<li><strong>reflog</strong> という名前が出てきたら、HEAD が動いた記録(操作の履歴)のことです。消えたように見える commit も、多くの場合ここから見つけて、その時点に戻せます。</li>
-<li><strong>HEAD@{2}</strong> という名前が出てきたら、reflog の中で「2回前に HEAD があった場所」ということです。</li>
-</ul>
-<div class="note note-warn">
-<p class="note-title">注意</p>
-<p>reflog の記録は一定期間(既定では約90日)で消えます。復元は早めに行ってください。</p>
-</div>
-<h3>迷ったときの選び方</h3>
+<p>履歴を書き換えずに、打ち消す commit を新しく作る <strong>revert</strong> を使います。元の commit は履歴に残ります。打ち消す commit を作ったら、push します。</p>
+<details class="more">
+<summary>もっと知りたい人へ:force push</summary>
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>覚える名前</th>
+<th>名前</th>
+<th>意味</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>commit 前の変更を捨てたい</td>
-<td>Discard / restore</td>
+<td>force push</td>
+<td>GitHub の履歴を、手元の履歴で強制的に上書きする</td>
 </tr>
 <tr>
-<td>まだ push していない commit をやり直したい</td>
-<td>reset</td>
-</tr>
-<tr>
-<td>push 済みの変更を取り消したい</td>
-<td>revert</td>
-</tr>
-<tr>
-<td>消してしまった履歴を探したい</td>
-<td>reflog</td>
+<td>force with lease</td>
+<td>「知らない変更が GitHub に増えていたら、上書きしない」という安全装置つきの force push</td>
 </tr>
 </tbody>
 </table>
+<p>push 済みの commit を reset で消し、force push で GitHub にも反映する方法もありますが、ほかの人の履歴と食い違って混乱を招くので、共有の branch では使いません。</p>
+<p>たとえば、自分だけが使っている <code>feature</code> branch を push したあとで、秘密情報を commit していたことに気づいたときは、やむを得ず force with lease を使います。</p>
+</details>
+<h3>D. 間違えて Hard Reset してしまった</h3>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reflog</td>
+<td>HEAD が動いた記録(操作の履歴)。消えたように見える commit も、多くの場合ここから見つけて戻せる</td>
+</tr>
+<tr>
+<td>HEAD@{2}</td>
+<td>reflog の中で「2回前に HEAD があった場所」</td>
+</tr>
+</tbody>
+</table>
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>reflog の記録は一定期間(標準では約90日)で消えます。戻すなら早めに行ってください。</p>
+</div>
 <hr />
 <h2 id="sec12">12. GUIツールの用語集</h2>
-<p>GUIツールのボタンやメニューは、名前が違っても、Git の同じ操作をしています。左の「Git の用語」を覚えておけば、どのツールでも何をするボタンか分かります。</p>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>Fork を使っている場合も、ボタンの名前は Sourcetree とほぼ同じです(Fetch、Pull、Push、Stash、Commit など)。見つからないときは、commit やファイルを右クリックしたメニューを確認してください。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>ボタンの名前はツールごとに違っても、中でしていることは同じです。左の「Git の用語」が分かれば、どのツールでも迷いません。</p>
 </div>
 <table>
 <thead>
 <tr>
-<th>意味</th>
+<th>すること</th>
 <th>Git の用語</th>
 <th>GitHub Desktop</th>
 <th>Sourcetree</th>
@@ -737,7 +1111,7 @@ Logs/
 </thead>
 <tbody>
 <tr>
-<td>commit 対象に選ぶ</td>
+<td>commit に入れるものを選ぶ</td>
 <td>add</td>
 <td>変更ファイルのチェック</td>
 <td>Stage</td>
@@ -751,21 +1125,21 @@ Logs/
 <td>Git Commit</td>
 </tr>
 <tr>
-<td>remote へ送る</td>
+<td>GitHub へ送る</td>
 <td>push</td>
 <td>Push origin</td>
 <td>Push</td>
 <td>Git Push</td>
 </tr>
 <tr>
-<td>更新情報だけ取得する</td>
+<td>更新を見に行くだけ</td>
 <td>fetch</td>
 <td>Fetch origin</td>
 <td>Fetch</td>
 <td>Git Fetch</td>
 </tr>
 <tr>
-<td>取得して取り込む</td>
+<td>見に行って取り込む</td>
 <td>pull</td>
 <td>Pull origin</td>
 <td>Pull</td>
@@ -786,14 +1160,14 @@ Logs/
 <td>Switch/Checkout</td>
 </tr>
 <tr>
-<td>branch を統合する</td>
+<td>branch を合流させる</td>
 <td>merge</td>
 <td>Merge into Current Branch</td>
 <td>Merge</td>
 <td>Merge</td>
 </tr>
 <tr>
-<td>commit 前の変更を破棄する</td>
+<td>commit 前の変更を捨てる</td>
 <td>restore(discard)</td>
 <td>Discard Changes</td>
 <td>Discard</td>
@@ -817,44 +1191,39 @@ Logs/
 </table>
 <div class="note note-warn">
 <p class="note-title">注意</p>
-<p>⚠ の2つは、名前が似ていますが別の操作です。</p>
-<p>TortoiseGit の <strong>Revert</strong> は、「commit 前の変更を破棄する」(restore / discard)という意味で、Git の用語の revert(打ち消しの commit を作る)とは別の操作です。TortoiseGit で打ち消しの commit を作るのは <strong>Revert change by this commit</strong> です。</p>
+<p>⚠ の2つは、名前が似ていますが別の操作です。TortoiseGit の <strong>Revert</strong> は「commit 前の変更を捨てる」という意味で、Git の revert(打ち消しの commit を作る)とは違います。TortoiseGit で打ち消しの commit を作るのは <strong>Revert change by this commit</strong> です。</p>
 </div>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>GitHub Desktop でも reset できます。<strong>History</strong> タブで戻したい commit を右クリックし、<strong>Reset to commit</strong> を選びます。</p>
+<p>Fork を使っている場合も、ボタンの名前は Sourcetree とほぼ同じです(Fetch、Pull、Push、Stash、Commit など)。見つからないときは、commit やファイルを右クリックしたメニューを確認してください。メニュー名は、バージョンや表示言語で変わることがあります。</p>
+<details class="more">
+<summary>もっと知りたい人へ:GitHub Desktop で reset する</summary>
+<p><strong>History</strong> タブで戻したい commit を右クリックし、<strong>Reset to commit</strong> を選びます。</p>
 <ul>
-<li>戻した後の変更は、working directory に未 commit の状態で残ります(Mixed に近い動き)</li>
-<li>変更もいらない場合は、そのあと <strong>Discard Changes</strong> で破棄します(Hard と同じ結果)</li>
+<li>戻したあとの変更は、作業中のフォルダに、commit していない状態で残ります(Mixed に近い動き)</li>
+<li>変更もいらない場合は、そのあと <strong>Discard Changes</strong> で捨てます(Hard と同じ結果)</li>
 <li>戻せるのは、まだ push していない commit の範囲だけです。たとえば、A・B を push 済みで、C・D をまだ push していないとき、B・C には戻せますが、A には戻せません</li>
 <li>push 済みの commit を取り消したいときは、reset ではなく <strong>Revert Changes in Commit</strong> を使います</li>
 </ul>
 <p>参考: <a href="https://docs.github.com/en/desktop/managing-commits/resetting-to-a-commit-in-github-desktop">Resetting to a commit in GitHub Desktop</a></p>
-</div>
-<div class="note note-warn">
-<p class="note-title">注意</p>
-<p>メニュー名は、バージョンや表示言語で変わることがあります。</p>
-</div>
+</details>
 <hr />
 <h2 id="sec13">13. 練習問題(reset と revert を GUI で試す)</h2>
-<p>GitHub Desktop・Sourcetree・TortoiseGit のどれでも、同じ流れで試せます。手順は、図と同じ言葉(History、commit、reset、revert)で書いています。</p>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>練習用の repository で、reset と revert を実際に試してみます。GitHub Desktop・Sourcetree・TortoiseGit のどれでも、同じ流れでできます。</p>
+</div>
 <div class="note note-warn">
 <p class="note-title">注意</p>
 <p>練習用の新しい repository で試してください。本物のプロジェクトでは行わないでください。</p>
 </div>
 <h3>準備:練習用の履歴を作る</h3>
-<div class="figure"><img alt="準備:3回 commit して履歴を作る" src="images/git_practice_setup.svg" /></div>
+<div class="figure figure-fit"><picture><source media="(max-width: 640px)" srcset="images/git_practice_setup_sp.svg"><img alt="準備:3回 commit して履歴を作る" src="images/git_practice_setup.svg" /></picture></div>
 <ol>
-<li>練習用の新しい repository(履歴を保存する専用のフォルダ)を作る</li>
+<li>練習用の新しい repository を作る</li>
 <li>その中に <code>a.txt</code> を作って commit する(message は <code>A</code>)</li>
 <li><code>b.txt</code> を作って commit する(message は <code>B</code>)</li>
 <li><code>c.txt</code> を作って commit する(message は <code>C(間違い)</code>)</li>
-<li>History(ログ)に、A・B・C の3つが並んでいれば準備完了です</li>
+<li>History に、A・B・C の3つが並んでいれば準備完了です</li>
 </ol>
-<div class="note note-info">
-<p class="note-title">補足</p>
-<p>message は、commit の説明文です。何でもかまいませんが、ここでは図と同じ A・B・C にします。</p>
-</div>
 <table>
 <thead>
 <tr>
@@ -887,7 +1256,7 @@ Logs/
 </table>
 <h3>問題1:reset で B まで戻す</h3>
 <p>C(間違い)の commit を、なかったことにします。目標は、a.txt と b.txt だけが残る状態(Hard Reset)です。</p>
-<div class="figure"><img alt="問題1:reset で B まで戻す" src="images/git_practice_reset.svg" /></div>
+<div class="figure figure-fit"><picture><source media="(max-width: 640px)" srcset="images/git_practice_reset_sp.svg"><img alt="問題1:reset で B まで戻す" src="images/git_practice_reset.svg" /></picture></div>
 <table>
 <thead>
 <tr>
@@ -919,20 +1288,20 @@ Logs/
 <tr>
 <td>④ 変更を捨てる</td>
 <td>Changes タブで Discard All Changes</td>
-<td>不要(Hard で消える)</td>
-<td>不要(Hard で消える)</td>
+<td>いらない(Hard で消える)</td>
+<td>いらない(Hard で消える)</td>
 </tr>
 </tbody>
 </table>
 <p><strong>確認すること</strong>:History から C が消え、フォルダから c.txt もなくなっています。</p>
 <div class="note note-info">
 <p class="note-title">補足</p>
-<p>GitHub Desktop の Reset to commit は、戻した後の変更を working directory に残す動きです。そのため、c.txt を消すには④で変更を捨てます。</p>
+<p>GitHub Desktop の Reset to commit は、戻したあとの変更を作業中のフォルダに残す動きです。そのため、c.txt を消すには④で変更を捨てます。</p>
 </div>
 <h3>問題2:revert で C を打ち消す</h3>
 <p>履歴を消さずに、C の内容を打ち消す commit(C')を作ります。目標は、History に A・B・C・C' が残り、c.txt だけがフォルダから消える状態です。</p>
 <p>問題1のあとは C が消えているので、新しい repository で準備をやり直してから始めます。</p>
-<div class="figure"><img alt="問題2:revert で C を打ち消す" src="images/git_practice_revert.svg" /></div>
+<div class="figure figure-fit"><picture><source media="(max-width: 640px)" srcset="images/git_practice_revert_sp.svg"><img alt="問題2:revert で C を打ち消す" src="images/git_practice_revert.svg" /></picture></div>
 <table>
 <thead>
 <tr>
@@ -974,10 +1343,6 @@ Logs/
 <p class="note-title">補足</p>
 <p>ツールによっては、revert の途中で commit の確認画面が開きます。その場合は、そのまま commit まで進めてください。</p>
 </div>
-<div class="note note-warn">
-<p class="note-title">注意</p>
-<p>メニュー名は、バージョンや表示言語で変わることがあります。見つからないときは、commit を右クリックしたメニューを確認してください。</p>
-</div>
 <h3>2つの違い</h3>
 <table>
 <thead>
@@ -1003,5 +1368,7 @@ Logs/
 </main>
 <footer>資料置き場</footer>
 <script src="../../assets/js/doc.js"></script>
+<script src="../../assets/js/anim-scenes.js"></script>
+<script src="../../assets/js/anim.js"></script>
 </body>
 </html>
