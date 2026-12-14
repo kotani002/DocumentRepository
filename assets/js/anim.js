@@ -66,7 +66,8 @@
     scene.steps.forEach(function () { dots.appendChild(el("span", { "class": "anim-dot" })); });
     bar.append(prev, next, reset, auto, count, dots);
 
-    box.append(stage, caption, bar);
+    // 並び:説明 → 図 → ボタン
+    box.append(caption, stage, bar);
 
     // SVG に書いたクラスのうち、状態のクラス(is-〇〇)は「最初の状態」として扱い、
     // コマの set で上書きできるようにする。それ以外(anim-pop など)はずっと残す。
@@ -133,7 +134,27 @@
       timer = setInterval(function () { show(cur + 1, true); }, AUTO_MS);
     });
 
+    // 説明の欄の高さを、いちばん長い説明に合わせて固定する(コマを進めても図が上下に動かないように)
+    function fitCaption() {
+      var keep = caption.innerHTML, max = 0;
+      caption.style.minHeight = "";
+      scene.steps.forEach(function (s, i) {
+        caption.innerHTML = '<span class="anim-step">' + (i + 1) + "</span>" + s.text;
+        max = Math.max(max, caption.offsetHeight);
+      });
+      caption.innerHTML = keep;
+      caption.style.minHeight = max + "px";
+    }
+    var lastW = 0;
+    function onResize() {
+      if (box.offsetWidth === lastW) return;
+      lastW = box.offsetWidth;
+      fitCaption();
+    }
+
     show(0, false);
+    onResize();
+    window.addEventListener("resize", onResize);
   }
 
   // 図ごとの追加スタイルを1回だけ入れる
