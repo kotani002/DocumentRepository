@@ -322,20 +322,18 @@
   .ct-terms b { margin-right: 8px; }
   .ct-desc { display: block; font-size: 0.94rem; line-height: 1.65; }
 
-  /* ---- 章ごとの目次(:::toc) ---- */
-  .toc-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; }
-  .toc-step { border: 2px solid var(--blue-light); border-radius: 8px; padding: 10px 14px; }
-  .toc-step a { display: block; padding: 3px 0; line-height: 1.6; text-decoration: none; }
-  .toc-step a:hover { text-decoration: underline; }
-  .toc-step .toc-head { font-weight: bold; color: var(--blue-dark); }
-  .toc-step ul { margin: 0; padding-left: 0.6em; list-style: none; }
-  .toc-step li { margin: 0; }
+  /* ---- 章だけの目次(:::toc) ---- */
+  .toc-steps { margin: 0; padding: 12px 16px; list-style: none; background: var(--surface); border: 2px solid var(--blue-light); border-radius: 8px; }
+  .toc-steps li { margin: 0; }
+  .toc-steps a { display: block; padding: 4px 0; line-height: 1.6; }
   @media (max-width: 640px) {
     .code-term pre { padding: 12px 10px; }
     .code-term pre code { font-size: 0.82rem; }
     .ct-mark { padding: 2px 3px; }
     .ct-mark::before { margin-right: 2px; }
     .code-term .ct-title, .ct-result, .ct-terms { padding-left: 10px; padding-right: 10px; }
+    .toc-steps { padding: 10px 14px; }
+    .toc-steps a { padding: 3px 0; text-decoration: none; }
   }
 
   /* ---- 3択問題(:::quiz) ---- */
