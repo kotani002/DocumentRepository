@@ -12,21 +12,21 @@
 <nav class="breadcrumb"><a href="../../">資料トップ</a> / 2.Git入門</nav>
 <main>
 <h2 id="toc">目次</h2>
-<ol>
-<li><a href="#sec1">用語集</a></li>
-<li><a href="#sec2">commit とは</a></li>
-<li><a href="#sec3">branch とは</a></li>
-<li><a href="#sec4">push とは</a></li>
-<li><a href="#sec5">merge とは</a></li>
-<li><a href="#sec6">fetch と pull とは</a></li>
-<li><a href="#sec7">逆 merge とは(相手の branch を取り込む)</a></li>
-<li><a href="#sec8">conflict とは</a></li>
-<li><a href="#sec9">branch 汚染とは</a></li>
-<li><a href="#sec10">安全に試すコツ</a></li>
-<li><a href="#sec11">過去の commit に巻き戻す方法</a></li>
-<li><a href="#sec12">GUIツール(GitHub Desktop・Sourcetree・TortoiseGit)の用語集</a></li>
-<li><a href="#sec13">練習問題(reset と revert を GUI で試す)</a></li>
-</ol>
+<ul class="toc-steps">
+<li><a href="#sec1">STEP 1：用語集</a></li>
+<li><a href="#sec2">STEP 2：commit とは</a></li>
+<li><a href="#sec3">STEP 3：branch とは</a></li>
+<li><a href="#sec4">STEP 4：push とは</a></li>
+<li><a href="#sec5">STEP 5：merge とは</a></li>
+<li><a href="#sec6">STEP 6：fetch と pull とは</a></li>
+<li><a href="#sec7">STEP 7：逆 merge とは(相手の branch を取り込む)</a></li>
+<li><a href="#sec8">STEP 8：conflict とは</a></li>
+<li><a href="#sec9">STEP 9：branch 汚染とは</a></li>
+<li><a href="#sec10">STEP 10：安全に試すコツ</a></li>
+<li><a href="#sec11">STEP 11：過去の commit に巻き戻す方法</a></li>
+<li><a href="#sec12">STEP 12：GUIツールの用語集</a></li>
+<li><a href="#sec13">STEP 13：練習問題(reset と revert を GUI で試す)</a></li>
+</ul>
 <p>このページでは、コマンドの打ち方ではなく、<strong>画面に出てくる名前の意味</strong>が分かることを目指します。ボタンやメッセージに出てくる名前を見て、「何をするものか」が分かるようになりましょう。</p>
 <p>Git の基本がまだの人は、先に <a href="../naze-nani-git/index.html">1.Gitの概念</a> を読んでください。</p>
 <div class="note note-info">
@@ -34,7 +34,7 @@
 <p>「▶ もっと知りたい人へ」は、クリックすると開きます。最初は読まなくても大丈夫です。</p>
 </div>
 <hr />
-<h2 id="sec1">1. 用語集</h2>
+<h2 id="sec1">STEP 1：用語集</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>まずは、下の8個を覚えれば大丈夫です。ほかの言葉は、出てきたときに確認します。</p>
@@ -177,7 +177,7 @@
 </table>
 </details>
 <hr />
-<h2 id="sec2">2. commit とは</h2>
+<h2 id="sec2">STEP 2：commit とは</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>commit は「今の状態をセーブする」こと。変更は <strong>作業中のフォルダ → stage → 自分の PC の記録 → GitHub</strong> の順に進みます。</p>
@@ -281,7 +281,7 @@
 <p>各 commit には、見分けるための <strong>hash</strong> が自動で付きます(例: <code>a1b2c3d</code>)。「背番号」のようなもので、巻き戻したいときに「この commit に戻す」と指定するのに使います。History の画面で確認できます。</p>
 </details>
 <hr />
-<h2 id="sec3">3. branch とは</h2>
+<h2 id="sec3">STEP 3：branch とは</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>branch は「記録の流れを分ける」仕組みです。main を安定版のまま残して、作業は別の branch で行います。</p>
@@ -332,7 +332,7 @@
 <p><strong>checkout</strong> は、branch の移動に使われていた古い呼び方です。今の Git では、branch の移動は <strong>switch</strong>、ファイルの復元は <strong>restore</strong> と、役割が分かれた名前になっています。Sourcetree や TortoiseGit では、今も Checkout という名前が使われています。どちらが出てきても「branch を切り替える」と読みかえてください。</p>
 </details>
 <hr />
-<h2 id="sec4">4. push とは</h2>
+<h2 id="sec4">STEP 4：push とは</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>push は「自分の PC の commit を GitHub に送る」こと。送られるのは <strong>commit 済みの内容だけ</strong>です。</p>
@@ -377,7 +377,7 @@
 <p><strong>upstream</strong> は、「この branch はいつも、GitHub のこの branch に送る」という、覚えておいた送り先のことです。一度設定すると、2回目からは送り先を指定しなくても push できます。</p>
 </details>
 <hr />
-<h2 id="sec5">5. merge とは</h2>
+<h2 id="sec5">STEP 5：merge とは</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>merge は「別の branch を、今いる branch に取り込む」こと。<strong>取り込まれる側(main)に移動してから</strong>行います。</p>
@@ -448,7 +448,7 @@
 </table>
 <div class="note note-warn">
 <p class="note-title">注意</p>
-<p>merge で変わるのは、今いる branch(merge 先)だけです。取り込んだ側の feature は変わりません。同じ場所を別々に変えていると conflict が起きます(「8. conflict とは」)。</p>
+<p>merge で変わるのは、今いる branch(merge 先)だけです。取り込んだ側の feature は変わりません。同じ場所を別々に変えていると conflict が起きます(「STEP 8：conflict とは」)。</p>
 </div>
 <details class="more">
 <summary>もっと知りたい人へ:画面に出てくる名前</summary>
@@ -476,7 +476,7 @@
 </table>
 </details>
 <hr />
-<h2 id="sec6">6. fetch と pull とは</h2>
+<h2 id="sec6">STEP 6：fetch と pull とは</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>fetch は「GitHub の更新を<strong>見に行くだけ</strong>」、pull は「見に行って、<strong>作業中の branch に取り込む</strong>」です。pull = fetch + merge。</p>
@@ -565,7 +565,7 @@
 </table>
 <div class="note note-info">
 <p class="note-title">補足</p>
-<p>迷ったら、まず fetch で確かめてから取り込むのが安全です。pull では、取り込み中に conflict が起きることがあります(「8. conflict とは」)。</p>
+<p>迷ったら、まず fetch で確かめてから取り込むのが安全です。pull では、取り込み中に conflict が起きることがあります(「STEP 8：conflict とは」)。</p>
 </div>
 <details class="more">
 <summary>もっと知りたい人へ:fetch のあとの確認と、pull の merge commit</summary>
@@ -577,7 +577,7 @@
 <p>pull しても、手元に push していない commit がなければ fast-forward になるので、merge commit は増えません。手元と GitHub の両方に新しい commit があるときだけ、merge commit が作られます。</p>
 </details>
 <hr />
-<h2 id="sec7">7. 逆 merge とは(相手の branch を取り込む)</h2>
+<h2 id="sec7">STEP 7：逆 merge とは(相手の branch を取り込む)</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>逆 merge は、<strong>最新の main を、自分の branch に取り込む</strong>こと。conflict を、自分の branch の上で早めに直せます。</p>
@@ -648,7 +648,7 @@
 </table>
 <div class="note note-warn">
 <p class="note-title">注意</p>
-<p>merge する前に、<strong>自分の branch に切り替わっていること</strong>を必ず確認します。main にいるまま実行すると、向きが逆になります。同じ場所を変えていると、逆 merge でも conflict が起きます(「8. conflict とは」)。</p>
+<p>merge する前に、<strong>自分の branch に切り替わっていること</strong>を必ず確認します。main にいるまま実行すると、向きが逆になります。同じ場所を変えていると、逆 merge でも conflict が起きます(「STEP 8：conflict とは」)。</p>
 </div>
 <details class="more">
 <summary>もっと知りたい人へ:origin/main を直接取り込む・rebase</summary>
@@ -673,7 +673,7 @@
 </table>
 </details>
 <hr />
-<h2 id="sec8">8. conflict とは</h2>
+<h2 id="sec8">STEP 8：conflict とは</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>conflict は、エラーではなく「<strong>ここは人が決めてください</strong>」という Git からの確認です。</p>
@@ -825,7 +825,7 @@ title: 学習メモ
 <p>conflict を減らすには、作業を始める前に pull で最新にして、同じファイルを同時に別々の人が編集しないようにします。</p>
 </details>
 <hr />
-<h2 id="sec9">9. branch 汚染とは</h2>
+<h2 id="sec9">STEP 9：branch 汚染とは</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>branch 汚染は、入れたくないものが branch に混ざった状態です。<strong>Pull Request で、merge する前に中身を確認</strong>すれば防げます。</p>
@@ -934,7 +934,7 @@ Logs/
 <p>GitHub Desktop には untrack のメニューがないので、コマンドを使います。untrack したあと、commit して push すると、GitHub からも外れます(手元のファイルは残ります)。</p>
 </details>
 <hr />
-<h2 id="sec10">10. 安全に試すコツ</h2>
+<h2 id="sec10">STEP 10：安全に試すコツ</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>巻き戻しの前に、<strong>バックアップ用の branch</strong> を作っておきます。失敗しても、その branch の状態に戻せます。</p>
@@ -942,7 +942,7 @@ Logs/
 <p>たとえば <code>backup-before-reset</code> という名前で branch を作ってから、巻き戻しを試します。うまくいかなかったら、その branch の状態まで reset すれば元どおりです。</p>
 <p>バックアップ用の branch は、巻き戻しがうまくいったことを確かめてから削除します。</p>
 <hr />
-<h2 id="sec11">11. 過去の commit に巻き戻す方法</h2>
+<h2 id="sec11">STEP 11：過去の commit に巻き戻す方法</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p><strong>まだ push していなければ reset、push 済みなら revert</strong> が目安です。</p>
@@ -1095,7 +1095,7 @@ Logs/
 <p>reflog の記録は一定期間(標準では約90日)で消えます。戻すなら早めに行ってください。</p>
 </div>
 <hr />
-<h2 id="sec12">12. GUIツールの用語集</h2>
+<h2 id="sec12">STEP 12：GUIツールの用語集</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>ボタンの名前はツールごとに違っても、中でしていることは同じです。左の「Git の用語」が分かれば、どのツールでも迷いません。</p>
@@ -1207,7 +1207,7 @@ Logs/
 <p>参考: <a href="https://docs.github.com/en/desktop/managing-commits/resetting-to-a-commit-in-github-desktop">Resetting to a commit in GitHub Desktop</a></p>
 </details>
 <hr />
-<h2 id="sec13">13. 練習問題(reset と revert を GUI で試す)</h2>
+<h2 id="sec13">STEP 13：練習問題(reset と revert を GUI で試す)</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>練習用の repository で、reset と revert を実際に試してみます。GitHub Desktop・Sourcetree・TortoiseGit のどれでも、同じ流れでできます。</p>
