@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Markdown(:::note / :::more / :::anim / :::code / :::toc 記法つき)を、共通スタイルのHTMLに変換する。
+"""Markdown(:::note / :::more / :::anim / :::code / :::quiz / :::toc 記法つき)を、共通スタイルのHTMLに変換する。
 
 使い方(リポジトリのルートで実行):
     python tools/md2html.py docs/git/git-study.md docs/git/index.html
@@ -121,14 +121,50 @@ def convert_code(src: str, store: list) -> str:
     return pattern.sub(repl, src)
 
 
+def render_quiz(no: int, inner: str) -> str:
+    """選択問題を作る。正解の選択肢には [x] を付けておく。"""
+    parts = re.split(r"^--- (コード|選択肢|解説)[ \t]*$", inner, flags=re.M)
+    sec = {parts[i]: parts[i + 1].strip("\n") for i in range(1, len(parts), 2)}
+    choices = re.findall(r"^- \[([ x])\] (.+)$", sec.get("選択肢", ""), re.M)
+    right = [i for i, (mark, _) in enumerate(choices) if mark == "x"]
+    if len(right) != 1 or not sec.get("解説"):
+        sys.exit(f"問題の書き方が違います(正解は1つ、解説は必須): {parts[0].strip()}")
+    out = [f'<div class="quiz" data-answer="{right[0] + 1}">',
+           f'<p class="quiz-q"><span class="quiz-no">問{no}</span>{inline_md(parts[0])}</p>']
+    if sec.get("コード"):
+        out.append(f'<pre tabindex="0"><code>{html_lib.escape(sec["コード"], quote=False)}\n</code></pre>')
+    out.append('<ol class="quiz-choices">')
+    out += [f"<li><span>{inline_md(text)}</span></li>" for _, text in choices]
+    out.append(f'</ol>\n<details class="more quiz-answer"><summary>答えを見る</summary>'
+               f'<p><b>正解:{chr(65 + right[0])}</b></p><p>{inline_md(sec["解説"])}</p></details>\n</div>')
+    return "\n".join(out)
+
+
+def convert_quiz(src: str, store: list) -> str:
+    """:::quiz ... ::: を目印に置き換える。問題の番号は、章(##)ごとに 1 から付ける。"""
+    pattern = re.compile(r"^:::quiz[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
+
+    def repl(m):
+        chapter = src[:m.start()].rpartition("\n## ")[2]
+        store.append(render_quiz(len(re.findall(r"^:::quiz", chapter, re.M)) + 1, m.group(1)))
+        return f'<div data-code-block="{len(store) - 1}"></div>'
+
+    return pattern.sub(repl, src)
+
+
 def build_toc(body: str) -> str:
-    """:::toc を、h2(章)と「番号. 見出し」の h3 を並べた目次に置き換える。"""
+    """:::toc を、h2(章)と「番号. 見出し」の h3 を並べた目次に置き換える。
+
+    「### まとめ問題」も、章ごとに目次へ入れる。
+    """
     body = re.sub(r"<h3>(\d+)\. ", r'<h3 id="item\1">\1. ', body)
+    n = iter(range(1, 1000))
+    body = re.sub(r"<h3>まとめ問題</h3>", lambda m: f'<h3 id="quiz{next(n)}">まとめ問題</h3>', body)
     out = ['<nav class="toc-steps" aria-label="目次">']
     for sec in re.split(r'(?=<h2 id="sec\d+">)', body)[1:]:
         sid, head = re.match(r'<h2 id="(sec\d+)">(.*?)</h2>', sec).groups()
         out.append(f'<div class="toc-step"><a class="toc-head" href="#{sid}">{head}</a>\n<ul>')
-        for iid, name in re.findall(r'<h3 id="(item\d+)">(.*?)</h3>', sec):
+        for iid, name in re.findall(r'<h3 id="((?:item|quiz)\d+)">(.*?)</h3>', sec):
             out.append(f'<li><a href="#{iid}">{name}</a></li>')
         out.append("</ul></div>")
     out.append("</nav>")
@@ -175,7 +211,7 @@ def main(md_path: str, out_path: str) -> None:
 
     codes = []
     body = markdown.markdown(
-        convert_more(convert_anim(convert_notes(convert_code(src, codes)))),
+        convert_more(convert_anim(convert_notes(convert_quiz(convert_code(src, codes), codes)))),
         extensions=["tables", "fenced_code", "sane_lists", "md_in_html"],
     )
 
@@ -239,6 +275,9 @@ def main(md_path: str, out_path: str) -> None:
         js_dir = os.path.relpath(os.path.join(ROOT, "assets", "js"), out_dir).replace(os.sep, "/")
         anim = (f'<script src="{js_dir}/anim-scenes.js"></script>\n'
                 f'<script src="{js_dir}/anim.js"></script>\n')
+    if 'class="quiz"' in body:
+        quiz_js = os.path.relpath(os.path.join(ROOT, "assets", "js", "quiz.js"), out_dir).replace(os.sep, "/")
+        anim += f'<script src="{quiz_js}"></script>\n'
     top = os.path.relpath(ROOT, out_dir).replace(os.sep, "/") + "/"
 
     html = f"""<!DOCTYPE html>
