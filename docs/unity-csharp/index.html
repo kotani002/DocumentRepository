@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity用のC#基礎</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header><div class="inner"><h1>Unity用のC#基礎</h1></div></header>
+<nav class="breadcrumb"><a href="../../">資料トップ</a> / Unity用のC#基礎</nav>
+<main>
+<h2 id="toc">目次</h2>
+<nav class="toc-steps" aria-label="目次">
+<div class="toc-step"><a class="toc-head" href="#sec1">STEP 1：プログラミングの基本</a>
+<ul>
+<li><a href="#item1">1. C#とは？</a></li>
+<li><a href="#item2">2. プログラムとは？</a></li>
+<li><a href="#item3">3. UnityとC#の関係</a></li>
+<li><a href="#item4">4. スクリプトの作成方法</a></li>
+</ul></div>
+<div class="toc-step"><a class="toc-head" href="#sec2">STEP 2：データを扱う</a>
+<ul>
+<li><a href="#item5">5. 変数とは？</a></li>
+<li><a href="#item6">6. データ型とは？</a></li>
+<li><a href="#item7">7. 代入とは？</a></li>
+</ul></div>
+<div class="toc-step"><a class="toc-head" href="#sec3">STEP 3：四則演算</a>
+<ul>
+<li><a href="#item8">8. 足し算（+）</a></li>
+<li><a href="#item9">9. 引き算（-）</a></li>
+<li><a href="#item10">10. 掛け算（*）</a></li>
+<li><a href="#item11">11. 割り算（/）</a></li>
+<li><a href="#item12">12. 余り（%）</a></li>
+</ul></div>
+<div class="toc-step"><a class="toc-head" href="#sec4">STEP 4：処理を制御する</a>
+<ul>
+<li><a href="#item13">13. 条件分岐（if）</a></li>
+<li><a href="#item14">14. 条件分岐（switch）</a></li>
+<li><a href="#item15">15. 繰り返し（for）</a></li>
+<li><a href="#item16">16. 繰り返し（while）</a></li>
+</ul></div>
+<div class="toc-step"><a class="toc-head" href="#sec5">STEP 5：データをまとめる</a>
+<ul>
+<li><a href="#item17">17. 配列</a></li>
+<li><a href="#item18">18. List</a></li>
+<li><a href="#item19">19. クラス</a></li>
+<li><a href="#item20">20. インスタンス</a></li>
+</ul></div>
+<div class="toc-step"><a class="toc-head" href="#sec6">STEP 6：処理をまとめる</a>
+<ul>
+<li><a href="#item21">21. メソッド</a></li>
+<li><a href="#item22">22. 引数</a></li>
+<li><a href="#item23">23. 戻り値</a></li>
+<li><a href="#item24">24. アクセス修飾子</a></li>
+</ul></div>
+<div class="toc-step"><a class="toc-head" href="#sec7">STEP 7：Unityで使うC#</a>
+<ul>
+<li><a href="#item25">25. MonoBehaviour</a></li>
+<li><a href="#item26">26. StartとUpdate</a></li>
+<li><a href="#item27">27. GameObject</a></li>
+<li><a href="#item28">28. Component</a></li>
+<li><a href="#item29">29. Transform</a></li>
+<li><a href="#item30">30. GetComponent</a></li>
+</ul></div>
+</nav>
+<p>はじめて Unity でプログラムを書く人のためのページです。C# の基本を、HP・ダメージ・スコアなど、<strong>ゲームでよく使う例</strong>で説明します。</p>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>STEP 2 からは、コードの中の用語に<strong>番号と色</strong>が付いています。コードのすぐ下にある、同じ番号の説明を見てください。</p>
+</div>
+<hr />
+<h2 id="sec1">STEP 1：プログラミングの基本</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>C# は、Unity に「何を・いつするか」を伝えるための言葉です。</p>
+</div>
+<h3 id="item1">1. C#とは？</h3>
+<p><strong>プログラムを書くための言葉(プログラミング言語)の1つ</strong>です。「シーシャープ」と読みます。</p>
+<p>Unity では、ゲームの動きを C# で書きます。</p>
+<h3 id="item2">2. プログラムとは？</h3>
+<p><strong>コンピューターへの指示を、順番に書いたもの</strong>です。</p>
+<p>コンピューターは、書かれた指示を<strong>上から順番に</strong>実行します。たとえば「敵に当たった」ときの指示は、次のようになります。</p>
+<ol>
+<li>HP を 10 減らす</li>
+<li>画面の HP の表示を変える</li>
+<li>HP が 0 なら、ゲームオーバーにする</li>
+</ol>
+<p>書いていないことは実行されません。順番を間違えると、結果も変わります。</p>
+<h3 id="item3">3. UnityとC#の関係</h3>
+<p><strong>Unity はゲームを作る道具、C# はその中の物を動かす指示</strong>です。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>担当すること</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unity</td>
+<td>物を置く、絵や音を出す、重力や当たり判定を計算する</td>
+<td>床とプレイヤーを画面に置く</td>
+</tr>
+<tr>
+<td>C#</td>
+<td>いつ・何が・どうなるかを決める</td>
+<td>敵に当たったら HP を減らす</td>
+</tr>
+</tbody>
+</table>
+<p>C# を書いたファイルを<strong>スクリプト</strong>と呼びます。スクリプトは、Unity に置いた物に付けると動きます。</p>
+<h3 id="item4">4. スクリプトの作成方法</h3>
+<p><strong>スクリプトは「作る → 書く → 物に付ける → 再生する」の順で動かします。</strong></p>
+<ol>
+<li>Project ウィンドウの何もない所を右クリックする</li>
+<li>下の表のメニューを選び、名前を <code>Player</code> にする</li>
+<li>できたファイルをダブルクリックして開き、コードを書いて保存する</li>
+<li>Hierarchy ウィンドウの物(例: Cube)に、スクリプトをドラッグして付ける</li>
+<li>画面上の ▶(再生)ボタンを押す</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Unity のバージョン</th>
+<th>メニュー</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unity 6</td>
+<td>Create → Scripting → MonoBehaviour Script</td>
+</tr>
+<tr>
+<td>Unity 2022 以前</td>
+<td>Create → C# Script</td>
+</tr>
+</tbody>
+</table>
+<div class="code-term">
+<p class="ct-title">Player.cs(スクリプトの全体)</p>
+<pre tabindex="0"><code>using UnityEngine;
+
+public class <mark class="ct-mark ct-1" data-n="1">Player</mark> : MonoBehaviour
+{
+    void Start()
+    {
+        <span class="ct-comment">// ここにコードを書く</span>
+        <mark class="ct-mark ct-2" data-n="2">Debug.Log</mark>("こんにちは")<mark class="ct-mark ct-3" data-n="3">;</mark>
+    }
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>こんにちは
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>クラス名</b><code>Player</code><span class="ct-desc">スクリプトの名前。<strong>ファイル名と同じ</strong>にする</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Debug.Log</b><code>Debug.Log</code><span class="ct-desc">( ) の中身を Console ウィンドウに表示する。動きを確かめるときに使う</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>セミコロン</b><code>;</code><span class="ct-desc">「1つの指示はここまで」の印。文の終わりに付ける</span></div></li>
+</ul>
+</div>
+
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>STEP 2〜5 の短いコードは、上の「ここにコードを書く」の場所(<code>Start</code> の <code>{ }</code> の中)に書くと試せます。<code>using</code> や <code>class</code> から始まるコードは、書く場所をその項目で説明します。</p>
+</div>
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>記号や英字は<strong>半角</strong>で書きます。大文字と小文字は別の文字として扱われます(<code>debug.log</code> と書くとエラーになります)。</p>
+</div>
+<hr />
+<h2 id="sec2">STEP 2：データを扱う</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>変数は「名前を付けた箱」、データ型は「箱に入る物の種類」、代入は「箱に入れること」です。</p>
+</div>
+<h3 id="item5">5. 変数とは？</h3>
+<p><strong>数や文字を入れておく、名前付きの箱</strong>です。HP のように、ゲーム中に変わる値を覚えておくために使います。</p>
+<div class="code-term">
+<p class="ct-title">HP を覚えておく</p>
+<pre tabindex="0"><code>int <mark class="ct-mark ct-1" data-n="1">hp</mark> = 100;
+Debug.Log(<mark class="ct-mark ct-1" data-n="1">hp</mark>);
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>100
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>変数</b><code>hp</code><span class="ct-desc"><code>hp</code> という名前の箱。名前を書くと、中に入っている <code>100</code> を使える</span></div></li>
+</ul>
+</div>
+
+<p>箱の名前は自分で決めます。<code>a</code> よりも <code>hp</code> や <code>score</code> のように、<strong>中身が分かる名前</strong>にします。</p>
+<h3 id="item6">6. データ型とは？</h3>
+<p><strong>箱に入れる物の種類</strong>です。変数を作るときは、名前の前に必ずデータ型を書きます。</p>
+<div class="code-term">
+<p class="ct-title">よく使う4つのデータ型</p>
+<pre tabindex="0"><code><mark class="ct-mark ct-1" data-n="1">int</mark> hp = 100;
+<mark class="ct-mark ct-2" data-n="2">float</mark> speed = 5.5f;
+<mark class="ct-mark ct-3" data-n="3">string</mark> playerName = "ゆうしゃ";
+<mark class="ct-mark ct-4" data-n="4">bool</mark> isDead = false;
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>整数</b><code>int</code><span class="ct-desc">小数点のない数。HP、スコア、個数など</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>小数</b><code>float</code><span class="ct-desc">小数点のある数。速さ、時間など。数の後ろに <code>f</code> を付ける</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>文字列</b><code>string</code><span class="ct-desc">文字の並び。名前、セリフなど。<code>" "</code> で囲む</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>真偽値</b><code>bool</code><span class="ct-desc"><code>true</code>(はい)か <code>false</code>(いいえ)のどちらか。死んだかどうかなど</span></div></li>
+</ul>
+</div>
+
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>種類が違う物は入りません。<code>int hp = "100";</code> は、<code>"100"</code> が文字列なのでエラーになります。</p>
+</div>
+<h3 id="item7">7. 代入とは？</h3>
+<p><strong>箱に値を入れること</strong>です。<code>=</code> は「等しい」ではなく、「<strong>右の値を左の箱に入れる</strong>」という意味です。</p>
+<div class="code-term">
+<p class="ct-title">スコアを入れ直す</p>
+<pre tabindex="0"><code>int score = 0;
+score <mark class="ct-mark ct-1" data-n="1">=</mark> <mark class="ct-mark ct-2" data-n="2">50</mark>;
+Debug.Log(score);
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>50
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>代入</b><code>=</code><span class="ct-desc">右の値を、左の変数に入れる記号</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>入れる値</b><code>50</code><span class="ct-desc">前に入っていた <code>0</code> は消えて、<code>50</code> に置き換わる</span></div></li>
+</ul>
+</div>
+
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p><code>int</code> を書くのは、箱を作る最初の1回だけです。2回目からは <code>score = 50;</code> のように、名前だけを書きます。</p>
+</div>
+<hr />
+<h2 id="sec3">STEP 3：四則演算</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>計算は記号で書きます。掛け算は <code>*</code>、割り算は <code>/</code>、余りは <code>%</code> です。</p>
+</div>
+<h3 id="item8">8. 足し算（+）</h3>
+<p><strong>数を増やす計算</strong>です。回復やスコアの加算に使います。</p>
+<div class="code-term">
+<p class="ct-title">HP を回復する</p>
+<pre tabindex="0"><code>int hp = 50;
+hp = hp <mark class="ct-mark ct-1" data-n="1">+</mark> 20;
+Debug.Log(hp);
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>70
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>足し算</b><code>+</code><span class="ct-desc">今の <code>hp</code>(50)に 20 を足す。その結果を <code>hp</code> に入れ直している</span></div></li>
+</ul>
+</div>
+
+<h3 id="item9">9. 引き算（-）</h3>
+<p><strong>数を減らす計算</strong>です。ダメージや、アイテムの消費に使います。</p>
+<div class="code-term">
+<p class="ct-title">ダメージを受ける</p>
+<pre tabindex="0"><code>int hp = 100;
+int damage = 30;
+hp = hp <mark class="ct-mark ct-1" data-n="1">-</mark> damage;
+Debug.Log(hp);
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>70
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>引き算</b><code>-</code><span class="ct-desc">今の <code>hp</code>(100)から <code>damage</code>(30)を引く</span></div></li>
+</ul>
+</div>
+
+<h3 id="item10">10. 掛け算（*）</h3>
+<p><strong>何倍かにする計算</strong>です。クリティカルや、スコアの倍率に使います。</p>
+<div class="code-term">
+<p class="ct-title">クリティカルで2倍にする</p>
+<pre tabindex="0"><code>int attack = 15;
+int damage = attack <mark class="ct-mark ct-1" data-n="1">*</mark> 2;
+Debug.Log(damage);
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>30
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>掛け算</b><code>*</code><span class="ct-desc"><code>attack</code>(15)を2倍にする。<code>×</code> ではなく <code>*</code> と書く</span></div></li>
+</ul>
+</div>
+
+<h3 id="item11">11. 割り算（/）</h3>
+<p><strong>数を分ける計算</strong>です。防御でダメージを半分にするときや、HP の割合を出すときに使います。</p>
+<div class="code-term">
+<p class="ct-title">整数と小数の割り算</p>
+<pre tabindex="0"><code>int a = 7 <mark class="ct-mark ct-1" data-n="1">/</mark> 2;
+float b = 7<mark class="ct-mark ct-2" data-n="2">f</mark> / 2;
+Debug.Log(a);
+Debug.Log(b);
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>3
+3.5
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>割り算</b><code>/</code><span class="ct-desc"><code>÷</code> ではなく <code>/</code> と書く。整数どうしで割ると、<strong>小数点以下は消える</strong></span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>小数の印</b><code>f</code><span class="ct-desc">どちらかの数を小数にすると、答えも小数になる</span></div></li>
+</ul>
+</div>
+
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>HP の割合を <code>hp / maxHp</code> で出すと、どちらも <code>int</code> なら答えが <code>0</code> になりがちです。<code>(float)hp / maxHp</code> のように、片方を小数に変えてから割ります。また、整数を <code>0</code> で割るとエラーになります。</p>
+</div>
+<h3 id="item12">12. 余り（%）</h3>
+<p><strong>割ったときの余りを出す計算</strong>です。「3回に1回」のような、くり返しの判定に使います。</p>
+<div class="code-term">
+<p class="ct-title">余りを出す</p>
+<pre tabindex="0"><code>int count = 7;
+int rest = count <mark class="ct-mark ct-1" data-n="1">%</mark> 3;
+Debug.Log(rest);
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>1
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>余り</b><code>%</code><span class="ct-desc">7 ÷ 3 = 2 余り 1 なので、<code>1</code> になる。ちょうど割り切れると <code>0</code> になる</span></div></li>
+</ul>
+</div>
+
+<h3>ゲーム制作での使用例</h3>
+<p>ここまでの計算を組み合わせると、HP・ダメージ・スコアの計算ができます。</p>
+<div class="code-term">
+<p class="ct-title">HP・ダメージ・スコアの計算</p>
+<pre tabindex="0"><code>int hp = 100;
+int attack = 20;
+int defense = 15;
+int combo = 3;
+
+int damage = <mark class="ct-mark ct-1" data-n="1">attack * 2 - defense</mark>;
+hp = <mark class="ct-mark ct-2" data-n="2">hp - damage</mark>;
+int score = <mark class="ct-mark ct-3" data-n="3">100 * combo</mark>;
+
+Debug.Log(damage);
+Debug.Log(hp);
+Debug.Log(score);
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>25
+75
+300
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>ダメージ計算</b><code>attack * 2 - defense</code><span class="ct-desc">攻撃力の2倍から、防御力を引く。算数と同じで、掛け算が先に計算される</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>HP計算</b><code>hp - damage</code><span class="ct-desc">今の HP から、ダメージを引く</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>スコア計算</b><code>100 * combo</code><span class="ct-desc">100点に、コンボの数を掛ける</span></div></li>
+</ul>
+</div>
+
+<details class="more">
+<summary>もっと知りたい人へ:短い書き方</summary>
+<p>同じ変数に計算結果を入れ直すときは、短く書けます。</p>
+<table>
+<thead>
+<tr>
+<th>短い書き方</th>
+<th>同じ意味</th>
+<th>使用例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hp += 20;</code></td>
+<td><code>hp = hp + 20;</code></td>
+<td>回復</td>
+</tr>
+<tr>
+<td><code>hp -= 30;</code></td>
+<td><code>hp = hp - 30;</code></td>
+<td>ダメージ</td>
+</tr>
+<tr>
+<td><code>score *= 2;</code></td>
+<td><code>score = score * 2;</code></td>
+<td>スコア2倍</td>
+</tr>
+<tr>
+<td><code>count++;</code></td>
+<td><code>count = count + 1;</code></td>
+<td>1つ増やす</td>
+</tr>
+</tbody>
+</table>
+</details>
+<hr />
+<h2 id="sec4">STEP 4：処理を制御する</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>「もし〜なら」は if と switch、「くり返す」は for と while です。</p>
+</div>
+<h3 id="item13">13. 条件分岐（if）</h3>
+<p><strong>「もし〜なら」で、することを変える</strong>書き方です。</p>
+<div class="code-term">
+<p class="ct-title">HP が 0 以下ならゲームオーバー</p>
+<pre tabindex="0"><code>int hp = 0;
+
+<mark class="ct-mark ct-1" data-n="1">if</mark> (<mark class="ct-mark ct-2" data-n="2">hp &lt;= 0</mark>)
+{
+    Debug.Log("ゲームオーバー");
+}
+<mark class="ct-mark ct-3" data-n="3">else</mark>
+{
+    Debug.Log("まだ戦える");
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>ゲームオーバー
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>if</b><code>if</code><span class="ct-desc">「もし〜なら」。条件が正しいときだけ、すぐ下の <code>{ }</code> の中を実行する</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>条件</b><code>hp &lt;= 0</code><span class="ct-desc">正しいかどうかを調べる式。ここでは「<code>hp</code> が 0 以下」</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>else</b><code>else</code><span class="ct-desc">「そうでなければ」。条件が正しくないときに実行する。いらなければ書かなくてよい</span></div></li>
+</ul>
+</div>
+
+<p>条件には、次の記号を使います。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>意味</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>等しい</td>
+<td><code>hp == 100</code></td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>等しくない</td>
+<td><code>hp != 0</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code> / <code>&lt;</code></td>
+<td>より大きい / より小さい</td>
+<td><code>score &gt; 500</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code> / <code>&lt;=</code></td>
+<td>以上 / 以下</td>
+<td><code>hp &lt;= 0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>「等しい」は <code>==</code>(2つ)です。<code>=</code>(1つ)は代入なので、間違えやすい所です。</p>
+</div>
+<h3 id="item14">14. 条件分岐（switch）</h3>
+<p><strong>1つの値を見て、いくつかの中から選ぶ</strong>書き方です。武器の種類やメニューのように、選ぶ物がはっきり決まっているときに向いています。</p>
+<div class="code-term">
+<p class="ct-title">武器によって表示を変える</p>
+<pre tabindex="0"><code>string weapon = "弓";
+
+<mark class="ct-mark ct-1" data-n="1">switch</mark> (<mark class="ct-mark ct-2" data-n="2">weapon</mark>)
+{
+    <mark class="ct-mark ct-3" data-n="3">case</mark> "剣":
+        Debug.Log("近くを攻撃");
+        <mark class="ct-mark ct-4" data-n="4">break</mark>;
+    case "弓":
+        Debug.Log("遠くを攻撃");
+        break;
+    <mark class="ct-mark ct-5" data-n="5">default</mark>:
+        Debug.Log("素手で攻撃");
+        break;
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>遠くを攻撃
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>switch</b><code>switch</code><span class="ct-desc">1つの値を見て、合う所へ進む</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>調べる値</b><code>weapon</code><span class="ct-desc">この変数の中身で行き先が決まる</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>case</b><code>case</code><span class="ct-desc">「この値のとき」。合った所が実行される</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>break</b><code>break</code><span class="ct-desc">「ここで終わり」。switch から抜ける。書き忘れるとエラーになる</span></div></li>
+<li><span class="ct-num ct-5">5</span><div><b>default</b><code>default</code><span class="ct-desc">どの case にも合わないときに実行する</span></div></li>
+</ul>
+</div>
+
+<h3 id="item15">15. 繰り返し（for）</h3>
+<p><strong>決まった回数だけくり返す</strong>書き方です。敵を3体出すときなどに使います。</p>
+<div class="code-term">
+<p class="ct-title">敵を3体出す</p>
+<pre tabindex="0"><code><mark class="ct-mark ct-1" data-n="1">for</mark> (<mark class="ct-mark ct-2" data-n="2">int i = 0</mark>; <mark class="ct-mark ct-3" data-n="3">i &lt; 3</mark>; <mark class="ct-mark ct-4" data-n="4">i++</mark>)
+{
+    Debug.Log("敵 " + i);
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>敵 0
+敵 1
+敵 2
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>for</b><code>for</code><span class="ct-desc"><code>{ }</code> の中を、決まった回数くり返す</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>はじめ</b><code>int i = 0</code><span class="ct-desc">数える変数 <code>i</code> を作り、0 から始める</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>続ける条件</b><code>i &lt; 3</code><span class="ct-desc"><code>i</code> が 3 より小さい間だけ続ける</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>1回ごとの変化</b><code>i++</code><span class="ct-desc"><code>{ }</code> の中が終わるたびに、<code>i</code> を 1 増やす</span></div></li>
+</ul>
+</div>
+
+<p>プログラムでは、<strong>0 から数える</strong>ことが多いです。上の例は 0・1・2 の3回です。</p>
+<h3 id="item16">16. 繰り返し（while）</h3>
+<p><strong>条件が正しい間、ずっとくり返す</strong>書き方です。何回くり返すか、先に決まっていないときに使います。</p>
+<div class="code-term">
+<p class="ct-title">敵を倒すまで攻撃する</p>
+<pre tabindex="0"><code>int enemyHp = 50;
+
+<mark class="ct-mark ct-1" data-n="1">while</mark> (<mark class="ct-mark ct-2" data-n="2">enemyHp &gt; 0</mark>)
+{
+    <mark class="ct-mark ct-3" data-n="3">enemyHp = enemyHp - 20;</mark>
+    Debug.Log("残り " + enemyHp);
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>残り 30
+残り 10
+残り -10
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>while</b><code>while</code><span class="ct-desc">条件が正しい間、<code>{ }</code> の中をくり返す</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>続ける条件</b><code>enemyHp &gt; 0</code><span class="ct-desc">敵の HP が 0 より大きい間、続ける</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>条件を変える処理</b><code>enemyHp = enemyHp - 20;</code><span class="ct-desc">毎回 HP を減らす。これがあるので、いつか終わる</span></div></li>
+</ul>
+</div>
+
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>条件がずっと正しいままだと、くり返しが終わらず、<strong>Unity が固まります</strong>(無限ループ)。while を書くときは、必ず終わるかを確かめ、再生する前にシーンを保存してください。</p>
+</div>
+<hr />
+<h2 id="sec5">STEP 5：データをまとめる</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>同じ種類をまとめるのが配列と List、違う種類をまとめるのがクラスです。</p>
+</div>
+<h3 id="item17">17. 配列</h3>
+<p><strong>同じ種類のデータを、番号順に並べた物</strong>です。最初に決めた<strong>数は変えられません</strong>。</p>
+<div class="code-term">
+<p class="ct-title">3人分のスコア</p>
+<pre tabindex="0"><code>int<mark class="ct-mark ct-1" data-n="1">[]</mark> scores = { <mark class="ct-mark ct-2" data-n="2">80, 65, 90</mark> };
+
+Debug.Log(scores<mark class="ct-mark ct-3" data-n="3">[0]</mark>);
+Debug.Log(scores.<mark class="ct-mark ct-4" data-n="4">Length</mark>);
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>80
+3
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>配列の印</b><code>[]</code><span class="ct-desc">データ型の後ろに <code>[]</code> を付けると、「その型をいくつも並べた物」になる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>要素</b><code>80, 65, 90</code><span class="ct-desc">中に入っている、1つ1つのデータ</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>番号(添え字)</b><code>[0]</code><span class="ct-desc">何番目かを指定する。<strong>0 から始まる</strong>ので、最初の1つは <code>[0]</code></span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>Length</b><code>Length</code><span class="ct-desc">入っている数</span></div></li>
+</ul>
+</div>
+
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>3つ入っている配列の番号は 0・1・2 です。<code>scores[3]</code> と書くと、「IndexOutOfRangeException」というエラーになります。</p>
+</div>
+<h3 id="item18">18. List</h3>
+<p><strong>あとから増やしたり減らしたりできる、データの並び</strong>です。アイテムや、画面にいる敵の一覧に向いています。</p>
+<p>次のコードは、スクリプトの全体です。</p>
+<div class="code-term">
+<p class="ct-title">持ち物を増やす・減らす</p>
+<pre tabindex="0"><code><mark class="ct-mark ct-1" data-n="1">using System.Collections.Generic;</mark>
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    void Start()
+    {
+        <mark class="ct-mark ct-2" data-n="2">List&lt;string&gt;</mark> items =
+            new List&lt;string&gt;();
+
+        items.<mark class="ct-mark ct-3" data-n="3">Add</mark>("薬草");
+        items.Add("剣");
+        items.<mark class="ct-mark ct-4" data-n="4">Remove</mark>("薬草");
+
+        Debug.Log(items[0]);
+        Debug.Log(items.<mark class="ct-mark ct-5" data-n="5">Count</mark>);
+    }
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>剣
+1
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>using</b><code>using System.Collections.Generic;</code><span class="ct-desc">List を使うための準備。ファイルのいちばん上に書く</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>List</b><code>List&lt;string&gt;</code><span class="ct-desc"><code>&lt; &gt;</code> の中に、入れるデータの型を書く</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Add</b><code>Add</code><span class="ct-desc">いちばん後ろに追加する</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>Remove</b><code>Remove</code><span class="ct-desc">指定した物を取り除く</span></div></li>
+<li><span class="ct-num ct-5">5</span><div><b>Count</b><code>Count</code><span class="ct-desc">入っている数。配列の <code>Length</code> と名前が違う</span></div></li>
+</ul>
+</div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>配列</th>
+<th>List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数を変えられる?</td>
+<td>変えられない</td>
+<td>変えられる</td>
+</tr>
+<tr>
+<td>入っている数</td>
+<td><code>Length</code></td>
+<td><code>Count</code></td>
+</tr>
+<tr>
+<td>向いている物</td>
+<td>数が決まっている物(曜日、ステージの一覧)</td>
+<td>数が変わる物(持ち物、敵の一覧)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="item19">19. クラス</h3>
+<p><strong>関係のあるデータと処理をまとめた「設計図」</strong>です。敵の名前と HP のように、種類の違うデータも1つにまとめられます。</p>
+<p>次のコードは、<code>Start</code> の中ではなく、スクリプトのいちばん下(<code>Player</code> クラスの <code>}</code> の後ろ)に書きます。</p>
+<div class="code-term">
+<p class="ct-title">敵の設計図</p>
+<pre tabindex="0"><code>public <mark class="ct-mark ct-1" data-n="1">class</mark> <mark class="ct-mark ct-2" data-n="2">Enemy</mark>
+{
+    <mark class="ct-mark ct-3" data-n="3">public string name;</mark>
+    public int hp;
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>class</b><code>class</code><span class="ct-desc">「これから設計図を書く」という印</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>クラス名</b><code>Enemy</code><span class="ct-desc">設計図の名前。大文字で始めるのが決まりごと</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>フィールド</b><code>public string name;</code><span class="ct-desc">クラスの中に作る変数。この敵が持つデータになる</span></div></li>
+</ul>
+</div>
+
+<p>設計図を書いただけでは、まだ敵はいません。次の「インスタンス」で実際に作ります。</p>
+<h3 id="item20">20. インスタンス</h3>
+<p><strong>クラス(設計図)から作った、実際の物</strong>です。1つの設計図から、いくつでも作れます。</p>
+<p>19 の <code>Enemy</code> クラスを書いたうえで、次のコードを <code>Start</code> の中に書きます。</p>
+<div class="code-term">
+<p class="ct-title">設計図から敵を2体作る</p>
+<pre tabindex="0"><code>Enemy <mark class="ct-mark ct-1" data-n="1">slime</mark> = <mark class="ct-mark ct-2" data-n="2">new</mark> Enemy();
+slime<mark class="ct-mark ct-3" data-n="3">.</mark>name = "スライム";
+slime.hp = 30;
+
+Enemy dragon = new Enemy();
+dragon.name = "ドラゴン";
+dragon.hp = 500;
+
+Debug.Log(slime.hp);
+Debug.Log(dragon.hp);
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>30
+500
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>インスタンス</b><code>slime</code><span class="ct-desc"><code>Enemy</code> の設計図から作った1体目。<code>dragon</code> は別の1体なので、HP も別々に持つ</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>new</b><code>new</code><span class="ct-desc">設計図から、新しい物を作る</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>ドット</b><code>.</code><span class="ct-desc">「〜の」という意味。<code>slime.name</code> は「slime の name」</span></div></li>
+</ul>
+</div>
+
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>STEP 7 で出てくる <code>MonoBehaviour</code> が付いたクラスは、<code>new</code> では作りません。物に付けると、Unity がインスタンスを作ってくれます。</p>
+</div>
+<hr />
+<h2 id="sec6">STEP 6：処理をまとめる</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>メソッドは「名前を付けた処理」、引数は「渡す物」、戻り値は「返ってくる物」です。</p>
+</div>
+<p>STEP 6 のコードは、スクリプトのクラスの <code>{ }</code> の中に書きます。<code>Start</code> がすでにあるときは、書き足さずに置き換えます(同じ名前のメソッドを2つ書くとエラーになります)。</p>
+<h3 id="item21">21. メソッド</h3>
+<p><strong>いくつかの処理をまとめて、名前を付けた物</strong>です。同じ処理を何度も書かずに、名前を書くだけで使えます。</p>
+<div class="code-term">
+<p class="ct-title">ジャンプの処理をまとめる</p>
+<pre tabindex="0"><code>void Start()
+{
+    <mark class="ct-mark ct-1" data-n="1">Jump();</mark>
+    Jump();
+}
+
+void <mark class="ct-mark ct-2" data-n="2">Jump</mark>()
+{
+    <mark class="ct-mark ct-3" data-n="3">Debug.Log("ジャンプ!");</mark>
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>ジャンプ!
+ジャンプ!
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>呼び出し</b><code>Jump();</code><span class="ct-desc">名前と <code>()</code> を書くと、そのメソッドが実行される。2回書いたので、2回実行される</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>メソッド名</b><code>Jump</code><span class="ct-desc">処理に付けた名前。何をするかが分かる動詞にする</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>処理の中身</b><code>Debug.Log("ジャンプ!");</code><span class="ct-desc">呼び出されたときに実行される</span></div></li>
+</ul>
+</div>
+
+<h3 id="item22">22. 引数</h3>
+<p><strong>メソッドに渡す値</strong>です。「ひきすう」と読みます。渡す値を変えると、同じメソッドで違う結果にできます。</p>
+<div class="code-term">
+<p class="ct-title">受けるダメージの量を渡す</p>
+<pre tabindex="0"><code>int hp = 100;
+
+void Start()
+{
+    TakeDamage(<mark class="ct-mark ct-1" data-n="1">10</mark>);
+    TakeDamage(30);
+}
+
+void TakeDamage(<mark class="ct-mark ct-2" data-n="2">int damage</mark>)
+{
+    hp = hp - <mark class="ct-mark ct-3" data-n="3">damage</mark>;
+    Debug.Log(hp);
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>90
+60
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>渡す値(実引数)</b><code>10</code><span class="ct-desc">メソッドを呼ぶときに、<code>( )</code> の中に書く</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>受け取る変数(仮引数)</b><code>int damage</code><span class="ct-desc">渡された値が入る箱。データ型と名前を書く</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>引数を使う</b><code>damage</code><span class="ct-desc">1回目は <code>10</code>、2回目は <code>30</code> が入っている</span></div></li>
+</ul>
+</div>
+
+<p>2つ以上渡すときは、<code>Attack(10, 2)</code> のように <code>,</code> で区切ります。</p>
+<h3 id="item23">23. 戻り値</h3>
+<p><strong>メソッドが返してくる結果</strong>です。計算をまかせて、答えを受け取るときに使います。</p>
+<div class="code-term">
+<p class="ct-title">ダメージを計算して返す</p>
+<pre tabindex="0"><code>void Start()
+{
+    int damage = <mark class="ct-mark ct-1" data-n="1">CalcDamage(20, 5)</mark>;
+    Debug.Log(damage);
+}
+
+<mark class="ct-mark ct-2" data-n="2">int</mark> CalcDamage(int attack, int defense)
+{
+    <mark class="ct-mark ct-3" data-n="3">return</mark> attack - defense;
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>15
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>戻り値を受け取る</b><code>CalcDamage(20, 5)</code><span class="ct-desc">呼び出した所が、返ってきた値(15)に置き換わる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>戻り値の型</b><code>int</code><span class="ct-desc">何を返すかを、メソッド名の前に書く。返す物がないときは <code>void</code> と書く</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>return</b><code>return</code><span class="ct-desc">値を返して、メソッドを終わる</span></div></li>
+</ul>
+</div>
+
+<h3 id="item24">24. アクセス修飾子</h3>
+<p><strong>ほかのクラスから使えるかどうかを決める印</strong>です。大事なデータを、うっかり変えられないようにします。</p>
+<div class="code-term">
+<p class="ct-title">公開する物と、隠す物</p>
+<pre tabindex="0"><code><mark class="ct-mark ct-1" data-n="1">public</mark> int score = 0;
+<mark class="ct-mark ct-2" data-n="2">private</mark> int hp = 100;
+<mark class="ct-mark ct-3" data-n="3">[SerializeField]</mark>
+private float speed = 5f;
+
+public void Heal()
+{
+    hp = hp + 10;
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>public</b><code>public</code><span class="ct-desc">ほかのクラスからも使える。変数は Inspector ウィンドウにも表示される</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>private</b><code>private</code><span class="ct-desc">このクラスの中だけで使える。何も書かないと private になる</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>SerializeField</b><code>[SerializeField]</code><span class="ct-desc">private のまま、Inspector には表示する。数値を画面で調整したいときに使う</span></div></li>
+</ul>
+</div>
+
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>迷ったら <code>private</code> にします。Inspector で数値を変えたいときは <code>[SerializeField] private</code>、ほかのスクリプトから呼びたいメソッドは <code>public</code> にします。</p>
+</div>
+<hr />
+<h2 id="sec7">STEP 7：Unityで使うC#</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>ゲームの物は GameObject、その機能は Component です。自分で書いたスクリプトも Component の1つです。</p>
+</div>
+<p>STEP 7 のコードは、どれもスクリプトの全体です。クラス名は、自分のファイル名に合わせてください。</p>
+<h3 id="item25">25. MonoBehaviour</h3>
+<p><strong>スクリプトを、Unity の物に付けて動かせるようにする土台</strong>です。「モノビヘイビア」と読みます。</p>
+<div class="code-term">
+<p class="ct-title">Unity で動くスクリプトの形</p>
+<pre tabindex="0"><code>using <mark class="ct-mark ct-1" data-n="1">UnityEngine</mark>;
+
+public class Player <mark class="ct-mark ct-2" data-n="2">: MonoBehaviour</mark>
+{
+    void <mark class="ct-mark ct-3" data-n="3">Start</mark>()
+    {
+        Debug.Log("ゲーム開始");
+    }
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>ゲーム開始
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>UnityEngine</b><code>UnityEngine</code><span class="ct-desc">Unity の機能を使うための準備</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>MonoBehaviour を受け継ぐ</b><code>: MonoBehaviour</code><span class="ct-desc"><code>:</code> は「〜の機能を受け継ぐ」という意味(継承)。これがあると、物に付けられる</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Unity が呼ぶメソッド</b><code>Start</code><span class="ct-desc"><code>Start</code> などの決まった名前のメソッドを、Unity が自動で呼んでくれる</span></div></li>
+</ul>
+</div>
+
+<h3 id="item26">26. StartとUpdate</h3>
+<p><strong>Start は最初に1回だけ、Update は毎フレーム実行されます。</strong> フレームは、画面を描き直す1回分のことです。1秒に60回なら、Update も1秒に60回実行されます。</p>
+<div class="code-term">
+<p class="ct-title">最初の1回と、毎フレーム</p>
+<pre tabindex="0"><code>using UnityEngine;
+
+public class Timer : MonoBehaviour
+{
+    float time;
+
+    void <mark class="ct-mark ct-1" data-n="1">Start</mark>()
+    {
+        time = 0f;
+    }
+
+    void <mark class="ct-mark ct-2" data-n="2">Update</mark>()
+    {
+        time = time + <mark class="ct-mark ct-3" data-n="3">Time.deltaTime</mark>;
+    }
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Start</b><code>Start</code><span class="ct-desc">最初に1回だけ。HP を満タンにするなどの準備を書く</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Update</b><code>Update</code><span class="ct-desc">毎フレーム。移動や時間の計測など、ずっと続く処理を書く</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Time.deltaTime</b><code>Time.deltaTime</code><span class="ct-desc">前のフレームからたった時間(秒)。足していくと、経過した時間になる</span></div></li>
+</ul>
+</div>
+
+<h3 id="item27">27. GameObject</h3>
+<p><strong>ゲームの中に置く「物」</strong>です。プレイヤー、敵、カメラ、ライトなど、Hierarchy ウィンドウに並んでいる物はすべて GameObject です。</p>
+<div class="code-term">
+<p class="ct-title">自分の名前を表示して、消える</p>
+<pre tabindex="0"><code>using UnityEngine;
+
+public class Item : MonoBehaviour
+{
+    void Start()
+    {
+        Debug.Log(<mark class="ct-mark ct-1" data-n="1">gameObject</mark>.<mark class="ct-mark ct-2" data-n="2">name</mark>);
+        gameObject.<mark class="ct-mark ct-3" data-n="3">SetActive(false)</mark>;
+    }
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>gameObject</b><code>gameObject</code><span class="ct-desc">このスクリプトが付いている物。<strong>小文字</strong>で始まる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>name</b><code>name</code><span class="ct-desc">Hierarchy に表示されている名前</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>SetActive</b><code>SetActive(false)</code><span class="ct-desc"><code>false</code> で消し、<code>true</code> で表示する</span></div></li>
+</ul>
+</div>
+
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>大文字の <code>GameObject</code> は「物」という種類(クラス)の名前、小文字の <code>gameObject</code> は「このスクリプトが付いている物」です。</p>
+</div>
+<h3 id="item28">28. Component</h3>
+<p><strong>GameObject に付ける「機能」</strong>です。GameObject は、付けた Component によって役割が決まります。</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>できること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transform</td>
+<td>位置・向き・大きさを決める</td>
+</tr>
+<tr>
+<td>Mesh Renderer</td>
+<td>形を画面に表示する</td>
+</tr>
+<tr>
+<td>Box Collider</td>
+<td>箱の形の当たり判定を付ける</td>
+</tr>
+<tr>
+<td>Rigidbody</td>
+<td>重力で落ちたり、ぶつかって動いたりする</td>
+</tr>
+<tr>
+<td>自分で書いたスクリプト</td>
+<td>自分で決めた動きをする</td>
+</tr>
+</tbody>
+</table>
+<p>ふだんは Inspector ウィンドウの <strong>Add Component</strong> ボタンで付けます。C# で付けることもできます。</p>
+<div class="code-term">
+<p class="ct-title">C# で Component を付ける</p>
+<pre tabindex="0"><code>using UnityEngine;
+
+public class <mark class="ct-mark ct-1" data-n="1">Ball</mark> : MonoBehaviour
+{
+    void Start()
+    {
+        gameObject
+            .<mark class="ct-mark ct-2" data-n="2">AddComponent</mark>&lt;<mark class="ct-mark ct-3" data-n="3">Rigidbody</mark>&gt;();
+    }
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>自分で書いた Component</b><code>Ball</code><span class="ct-desc">スクリプトも、物に付ける Component の1つ</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>AddComponent</b><code>AddComponent</code><span class="ct-desc">この物に Component を付ける</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Component の種類</b><code>Rigidbody</code><span class="ct-desc"><code>&lt; &gt;</code> の中に書く。Rigidbody を付けると、物が重力で落ちるようになる</span></div></li>
+</ul>
+</div>
+
+<h3 id="item29">29. Transform</h3>
+<p><strong>位置・向き・大きさを持つ Component</strong> です。すべての GameObject に、最初から付いています。</p>
+<div class="code-term">
+<p class="ct-title">右へ動かし続ける</p>
+<pre tabindex="0"><code>using UnityEngine;
+
+public class Mover : MonoBehaviour
+{
+    [SerializeField]
+    private float speed = 3f;
+
+    void Start()
+    {
+        <mark class="ct-mark ct-1" data-n="1">transform</mark>.<mark class="ct-mark ct-2" data-n="2">position</mark> =
+            new <mark class="ct-mark ct-3" data-n="3">Vector3</mark>(0f, 1f, 0f);
+    }
+
+    void Update()
+    {
+        float x = speed * Time.deltaTime;
+        transform.<mark class="ct-mark ct-4" data-n="4">Translate</mark>(x, 0f, 0f);
+    }
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>transform</b><code>transform</code><span class="ct-desc">この物の Transform。小文字で始まる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>position</b><code>position</code><span class="ct-desc">位置</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Vector3</b><code>Vector3</code><span class="ct-desc">x(左右)・y(上下)・z(奥行き)の3つの数をまとめた型</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>Translate</b><code>Translate</code><span class="ct-desc">今の位置から、指定した分だけ動かす</span></div></li>
+</ul>
+</div>
+
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>速さに <code>Time.deltaTime</code> を掛けると、「1秒に進む距離」になります。掛けないと、性能のよい PC ほど速く動いてしまいます。</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>書き方</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transform.position</code></td>
+<td>位置</td>
+</tr>
+<tr>
+<td><code>transform.rotation</code></td>
+<td>向き</td>
+</tr>
+<tr>
+<td><code>transform.localScale</code></td>
+<td>大きさ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="item30">30. GetComponent</h3>
+<p><strong>物に付いている Component を取ってくる命令</strong>です。取ってきた Component は、変数に入れて使います。</p>
+<p>このコードを試すときは、先に Add Component で <strong>Rigidbody</strong> を付けておきます。</p>
+<div class="code-term">
+<p class="ct-title">Rigidbody を取ってきて、上に飛ばす</p>
+<pre tabindex="0"><code>using UnityEngine;
+
+public class Jumper : MonoBehaviour
+{
+    private <mark class="ct-mark ct-1" data-n="1">Rigidbody rb</mark>;
+
+    void Start()
+    {
+        rb = <mark class="ct-mark ct-2" data-n="2">GetComponent</mark>&lt;<mark class="ct-mark ct-3" data-n="3">Rigidbody</mark>&gt;();
+        rb.<mark class="ct-mark ct-4" data-n="4">AddForce</mark>(
+            Vector3.up * 5f,
+            ForceMode.Impulse);
+    }
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>入れておく変数</b><code>Rigidbody rb</code><span class="ct-desc">取ってきた Rigidbody を入れる箱</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>GetComponent</b><code>GetComponent</code><span class="ct-desc">この物に付いている Component を探して、取ってくる</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>取ってくる種類</b><code>Rigidbody</code><span class="ct-desc"><code>&lt; &gt;</code> の中に、ほしい Component の名前を書く</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>取ってきた物を使う</b><code>AddForce</code><span class="ct-desc">Rigidbody の機能で、上向きの力を加える</span></div></li>
+</ul>
+</div>
+
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>その Component が付いていないと、何も取れません。空のまま使うと、「MissingComponentException」や「NullReferenceException」というエラーになります。まず Inspector で、Component が付いているかを確かめてください。</p>
+</div>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p><code>GetComponent</code> は <code>Start</code> で1回だけ呼び、変数に入れて使い回します。<code>Update</code> で毎回呼ぶと、むだな処理が増えます。</p>
+</div>
+</main>
+<footer>資料置き場</footer>
+<script src="../../assets/js/doc.js"></script>
+</body>
+</html>

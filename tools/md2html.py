@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Markdown(:::note / :::more / :::anim 記法つき)を、共通スタイルのHTMLに変換する。
+"""Markdown(:::note / :::more / :::anim / :::code / :::toc 記法つき)を、共通スタイルのHTMLに変換する。
 
 使い方(リポジトリのルートで実行):
     python tools/md2html.py docs/git/git-study.md docs/git/index.html
 
 必要なもの: pip install markdown
 """
+import html as html_lib
 import os
 import re
 import sys
@@ -56,6 +57,84 @@ def convert_anim(src: str) -> str:
                                   f'{m.group(2)}\n\n</div>'), src)
 
 
+# コードの中の用語の印: [[1:int]] (]] の直後が ] のときは、その ] までを中身に含める)
+CODE_MARK = re.compile(r"\[\[(\d):(.+?)\]\](?!\])")
+
+
+def inline_md(text: str) -> str:
+    """1行の Markdown を HTML にする(外側の <p> は外す)。"""
+    return re.sub(r"^<p>(.*)</p>$", r"\1", markdown.markdown(text.strip()), flags=re.S)
+
+
+def split_code_block(inner: str):
+    """:::code の中身を、コード / 結果 / 用語 に分ける。"""
+    parts = re.split(r"^--- (結果|用語)[ \t]*$", inner, flags=re.M)
+    sections = {parts[i]: parts[i + 1].strip("\n") for i in range(1, len(parts), 2)}
+    return parts[0].strip("\n"), sections.get("結果", ""), sections.get("用語", "")
+
+
+def render_code(title: str, inner: str) -> str:
+    """用語に番号と色を付けたコードと、その説明の一覧を作る。"""
+    code, result, terms = split_code_block(inner)
+    first = {}
+    for m in CODE_MARK.finditer(code):
+        first.setdefault(m.group(1), m.group(2))
+
+    body = html_lib.escape(CODE_MARK.sub("\x01\\1\x02\\2\x03", code), quote=False)
+    body = re.sub(r"//[^\n]*", lambda m: f'<span class="ct-comment">{m.group(0)}</span>', body)
+    body = re.sub("\x01(\\d)\x02(.*?)\x03", r'<mark class="ct-mark ct-\1" data-n="\1">\2</mark>', body)
+
+    out = [f'<div class="code-term">\n<p class="ct-title">{html_lib.escape(title or "コード")}</p>',
+           f'<pre tabindex="0"><code>{body}\n</code></pre>']
+    if result:
+        out.append('<div class="ct-result"><p>Console の表示</p>'
+                   f'<pre><code>{html_lib.escape(result, quote=False)}\n</code></pre></div>')
+    defined = []
+    if terms:
+        out.append('<ul class="ct-terms">')
+        for row in terms.splitlines():
+            m = re.match(r"(\d) (.+?) \| (.+)$", row)
+            if not m:
+                sys.exit(f"用語の行の書き方が違います: {row}")
+            n, name, desc = m.groups()
+            if n not in first:
+                sys.exit(f"用語 {n}({name})の印が、コード「{title}」にありません")
+            defined.append(n)
+            out.append(f'<li><span class="ct-num ct-{n}">{n}</span><div><b>{inline_md(name)}</b>'
+                       f'<code>{html_lib.escape(first[n], quote=False)}</code>'
+                       f'<span class="ct-desc">{inline_md(desc)}</span></div></li>')
+        out.append("</ul>")
+    if set(first) != set(defined):
+        sys.exit(f"コード「{title}」の印と、用語の番号が合っていません")
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def convert_code(src: str, store: list) -> str:
+    """:::code 題名 ... ::: を目印に置き換える(中身は store に入れ、最後に戻す)。"""
+    pattern = re.compile(r"^:::code(?:[ \t]+(.+?))?[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
+
+    def repl(m):
+        store.append(render_code(m.group(1) or "", m.group(2)))
+        return f'<div data-code-block="{len(store) - 1}"></div>'
+
+    return pattern.sub(repl, src)
+
+
+def build_toc(body: str) -> str:
+    """:::toc を、h2(章)と「番号. 見出し」の h3 を並べた目次に置き換える。"""
+    body = re.sub(r"<h3>(\d+)\. ", r'<h3 id="item\1">\1. ', body)
+    out = ['<nav class="toc-steps" aria-label="目次">']
+    for sec in re.split(r'(?=<h2 id="sec\d+">)', body)[1:]:
+        sid, head = re.match(r'<h2 id="(sec\d+)">(.*?)</h2>', sec).groups()
+        out.append(f'<div class="toc-step"><a class="toc-head" href="#{sid}">{head}</a>\n<ul>')
+        for iid, name in re.findall(r'<h3 id="(item\d+)">(.*?)</h3>', sec):
+            out.append(f'<li><a href="#{iid}">{name}</a></li>')
+        out.append("</ul></div>")
+    out.append("</nav>")
+    return body.replace("<p>:::toc</p>", "\n".join(out))
+
+
 def image_size(path: str):
     """PNG / JPEG / WebP の幅と高さを返す(読めないときは None)。標準ライブラリだけで読む。"""
     try:
@@ -94,8 +173,9 @@ def main(md_path: str, out_path: str) -> None:
     title = re.search(r"^# (.+)$", src, re.M).group(1).strip()
     src = re.sub(r"^# .+\n", "", src, count=1, flags=re.M)
 
+    codes = []
     body = markdown.markdown(
-        convert_more(convert_anim(convert_notes(src))),
+        convert_more(convert_anim(convert_notes(convert_code(src, codes)))),
         extensions=["tables", "fenced_code", "sane_lists", "md_in_html"],
     )
 
@@ -146,6 +226,10 @@ def main(md_path: str, out_path: str) -> None:
         return f"<ol>\n{lis}\n</ol>"
 
     body = re.sub(r'(?<=<h2 id="toc">目次</h2>\n)<ol>.*?</ol>', link_toc, body, count=1, flags=re.S)
+
+    if "<p>:::toc</p>" in body:
+        body = build_toc(body)
+    body = re.sub(r'<div data-code-block="(\d+)"></div>', lambda m: codes[int(m.group(1))], body)
 
     out_dir = os.path.dirname(os.path.abspath(out_path))
     css = os.path.relpath(os.path.join(ROOT, "assets", "css", "style.css"), out_dir).replace(os.sep, "/")
