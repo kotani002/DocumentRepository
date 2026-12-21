@@ -231,6 +231,12 @@
     .figure-photo::before { content: none; }
   }
 
+  /* 素材のダウンロード(画像とボタン) */
+  .download { display: block; width: fit-content; margin: 1.4em auto; padding: 16px; text-align: center; text-decoration: none; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); }
+  .download img { display: block; width: 180px; height: auto; margin: 0 auto 12px; border: 0; }
+  .download span { display: block; padding: 10px 16px; border-radius: 8px; font-weight: bold; color: #ffffff; background: #1565c0; }
+  .download:hover span, .download:focus-visible span { background: #0d47a1; }
+
   /* ---- スマホ向けの追加UI ---- */
   .to-toc { position: fixed; right: 12px; bottom: 14px; z-index: 50; padding: 10px 16px; font-size: 0.9rem; font-weight: bold; text-decoration: none; color: #0d47a1; background: #ffd54f; border-radius: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; }
   .to-toc.show { opacity: 1; pointer-events: auto; }
