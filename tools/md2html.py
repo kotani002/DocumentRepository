@@ -305,6 +305,7 @@ def main(md_path: str, out_path: str) -> None:
     out_dir = os.path.dirname(os.path.abspath(out_path))
     css = os.path.relpath(os.path.join(ROOT, "assets", "css", "style.css"), out_dir).replace(os.sep, "/")
     js = os.path.relpath(os.path.join(ROOT, "assets", "js", "doc.js"), out_dir).replace(os.sep, "/")
+    theme = os.path.relpath(os.path.join(ROOT, "assets", "js", "theme.js"), out_dir).replace(os.sep, "/")
     anim = ""
     if 'class="anim"' in body:
         js_dir = os.path.relpath(os.path.join(ROOT, "assets", "js"), out_dir).replace(os.sep, "/")
@@ -322,6 +323,7 @@ def main(md_path: str, out_path: str) -> None:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <link rel="stylesheet" href="{css}">
+<script src="{theme}"></script>
 </head>
 <body>
 <header><div class="inner"><h1>{title}</h1></div></header>
