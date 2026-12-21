@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.クッキークリッカーを作ってみよう</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/theme.js"></script>
+</head>
+<body>
+<header><div class="inner"><h1>3.クッキークリッカーを作ってみよう</h1></div></header>
+<nav class="breadcrumb"><a href="../../">資料トップ</a> / 3.クッキークリッカーを作ってみよう</nav>
+<main>
+<h2 id="toc">目次</h2>
+<ul class="toc-steps">
+<li><a href="#sec1">STEP 1：1つのスクリプトで作る</a></li>
+<li><a href="#sec2">STEP 2：ゴッドクラスの問題点</a></li>
+<li><a href="#sec3">STEP 3：1つのスクリプトの中で分ける</a></li>
+<li><a href="#sec4">STEP 4：別々のファイルに分ける</a></li>
+</ul>
+<p>クッキーを押すと枚数が増えるゲームを、<strong>2D プロジェクト</strong>で作ります。まず1つのスクリプトで動かし、そのあと、同じ動きのままコードを<strong>役割ごとに分けて</strong>いきます。</p>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>画面は Unity 6.3(英語表示)です。先に <a href="../unity-csharp/">1.Unity用のC#基礎</a> と <a href="../unity-terms/">2.Unityの基礎用語</a> を読んでおくと、進めやすくなります。</p>
+</div>
+<hr />
+<h2 id="sec1">STEP 1：1つのスクリプトで作る</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>まずは、きれいに書くことより「動くこと」を目指します。</p>
+</div>
+<h3 id="item1">1. 完成イメージ</h3>
+<div class="figure figure-photo"><img alt="完成したクッキークリッカーの画面。クッキーが15枚、1回のクリックで3枚増える" src="images/play.png" loading="lazy" decoding="async" width="900" height="506" /></div>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>起きること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>クッキーを押す</td>
+<td>クッキーが増える(最初は1枚ずつ)</td>
+</tr>
+<tr>
+<td>Upgrade(強化)を押す</td>
+<td>1回で増える量が <strong>+1</strong> される</td>
+</tr>
+</tbody>
+</table>
+<h3 id="item2">2. 2Dプロジェクトを作る</h3>
+<ol>
+<li>Unity Hub で <strong>New project</strong> を押す</li>
+<li>テンプレートから <strong>Universal 2D</strong> を選ぶ</li>
+<li>名前を <code>CookieClicker</code> にして作成する</li>
+</ol>
+<h3 id="item3">3. クッキーの画像を入れる</h3>
+<ol>
+<li><a href="images/cookie.png" download>クッキーの画像(cookie.png)をダウンロード</a>する</li>
+<li>Unity の Project ウィンドウにドラッグして入れる</li>
+<li>入れた画像を選び、Inspector を下のように設定する</li>
+<li>Inspector の下のほうにある <strong>Apply</strong> を押す</li>
+</ol>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:440px"><img src="images/sprite_mode.png" alt="cookie.png を選んだときの Inspector" loading="lazy" decoding="async" width="440" height="92"><span class="shot-box ct-1 shot-l" style="left:4.55%;top:6.52%;width:94.09%;height:26.09%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:4.55%;top:71.74%;width:94.09%;height:26.09%"><i>2</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Texture Type</b><span class="ct-desc"><code>Sprite (2D and UI)</code> にする。2D の絵として使う設定</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Sprite Mode</b><span class="ct-desc"><code>Single</code> にする。1枚の画像を、1つの絵として使う設定</span></div></li>
+</ul>
+</div>
+
+<h3 id="item4">4. 画面を作る</h3>
+<p><strong>Hierarchy の「+」→ UI (Canvas)</strong> から、次の4つを作って名前を変えます。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>作る物</th>
+<th>Pos Y</th>
+<th>Width</th>
+<th>Height</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CookieButton</code></td>
+<td>Button - TextMeshPro</td>
+<td>50</td>
+<td>440</td>
+<td>440</td>
+</tr>
+<tr>
+<td><code>UpgradeButton</code></td>
+<td>Button - TextMeshPro</td>
+<td>-430</td>
+<td>440</td>
+<td>120</td>
+</tr>
+<tr>
+<td><code>CookieText</code></td>
+<td>Text - TextMeshPro</td>
+<td>420</td>
+<td>1000</td>
+<td>120</td>
+</tr>
+<tr>
+<td><code>PowerText</code></td>
+<td>Text - TextMeshPro</td>
+<td>-260</td>
+<td>1000</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>Pos X は、どれも 0 にします。</p>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>はじめて作るときに「TMP Importer」という画面が出たら、<strong>Import TMP Essentials</strong> を押して閉じます。文字を表示するための準備です。</p>
+</div>
+<p>最後に、空の物を1つ作ります。Hierarchy の「+」→ <strong>Create Empty</strong> で、名前は <code>CookieGame</code> にします。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:362px"><img src="images/hierarchy.png" alt="完成した Hierarchy" loading="lazy" decoding="async" width="362" height="285"><span class="shot-box ct-1 shot-l" style="left:16.02%;top:40.35%;width:81.77%;height:7.02%"><i>1</i></span><span class="shot-box ct-2 shot-r" style="left:21.55%;top:47.37%;width:76.24%;height:35.09%"><i>2</i></span><span class="shot-box ct-3 shot-l" style="left:19.89%;top:89.47%;width:77.90%;height:7.02%"><i>3</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Canvas</b><span class="ct-desc">ボタンや文字を置く場所。最初のボタンと一緒に自動で作られる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>ボタンと文字</b><span class="ct-desc">4つとも Canvas の中に入れる</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>CookieGame</b><span class="ct-desc">あとでスクリプトを付ける物。Canvas の外に置く</span></div></li>
+</ul>
+</div>
+
+<p>続けて、見た目を整えます。</p>
+<table>
+<thead>
+<tr>
+<th>選ぶ物</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canvas</td>
+<td>Canvas Scaler を下の画面のようにする</td>
+</tr>
+<tr>
+<td>CookieButton</td>
+<td>Image の <strong>Source Image</strong> に cookie.png をドラッグし、<strong>Image Type</strong> を <code>Simple</code> にする。中の Text (TMP) は消す</td>
+</tr>
+<tr>
+<td>UpgradeButton</td>
+<td>中の Text (TMP) の文字を <code>Upgrade</code>、Font Size を 60 にする</td>
+</tr>
+<tr>
+<td>CookieText</td>
+<td>文字を <code>Cookies: 0</code>、Font Size を 100、文字の位置を中央にする</td>
+</tr>
+<tr>
+<td>PowerText</td>
+<td>文字を <code>+1 / click</code>、Font Size を 64、文字の位置を中央にする</td>
+</tr>
+</tbody>
+</table>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:440px"><img src="images/canvas_scaler.png" alt="Canvas の Canvas Scaler" loading="lazy" decoding="async" width="440" height="190"><span class="shot-box ct-1 shot-l" style="left:4.55%;top:16.32%;width:94.09%;height:12.63%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:4.55%;top:34.74%;width:94.09%;height:12.63%"><i>2</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>UI Scale Mode</b><span class="ct-desc"><code>Scale With Screen Size</code> にする。画面の大きさに合わせて、ボタンや文字も大きさが変わる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Reference Resolution</b><span class="ct-desc">X を 1920、Y を 1080 にする。大きさを決めるときの基準</span></div></li>
+</ul>
+</div>
+
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>最初から入っている文字の素材(フォント)では、<strong>日本語は表示できません</strong>。そのため、この資料では画面の文字を英語にしています。</p>
+</div>
+<h3 id="item5">5. スクリプトを書く</h3>
+<p><code>CookieGame</code> という名前でスクリプトを作り、次のコードを書きます。</p>
+<div class="code-term">
+<p class="ct-title">CookieGame.cs(全体)</p>
+<pre tabindex="0"><code>using TMPro;
+using UnityEngine;
+
+public class CookieGame : MonoBehaviour
+{
+    [SerializeField]
+    private TMP_Text cookieText;
+    [SerializeField]
+    private TMP_Text powerText;
+
+    private int <mark class="ct-mark ct-1" data-n="1">cookies</mark> = 0;
+    private int <mark class="ct-mark ct-2" data-n="2">power</mark> = 1;
+
+    void Start()
+    {
+        cookieText.text = "Cookies: " + cookies;
+        powerText.text = "+" + power + " / click";
+    }
+
+    public void <mark class="ct-mark ct-3" data-n="3">OnCookieClick</mark>()
+    {
+        cookies = cookies + power;
+        cookieText.<mark class="ct-mark ct-5" data-n="5">text</mark> = "Cookies: " + cookies;
+    }
+
+    public void <mark class="ct-mark ct-4" data-n="4">OnUpgradeClick</mark>()
+    {
+        power = power + 1;
+        powerText.text = "+" + power + " / click";
+    }
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>cookies</b><code>cookies</code><span class="ct-desc">今のクッキーの枚数</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>power</b><code>power</code><span class="ct-desc">1回のクリックで増える量</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>OnCookieClick</b><code>OnCookieClick</code><span class="ct-desc">クッキーを押したときの処理</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>OnUpgradeClick</b><code>OnUpgradeClick</code><span class="ct-desc">強化ボタンを押したときの処理</span></div></li>
+<li><span class="ct-num ct-5">5</span><div><b>text</b><code>text</code><span class="ct-desc">画面に出す文字。書き換えると、表示が変わる</span></div></li>
+</ul>
+</div>
+
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p><code>TMP_Text</code> は、TextMeshPro の文字を入れるデータ型です。使うには、1行目の <code>using TMPro;</code> が必要です。</p>
+</div>
+<h3 id="item6">6. ボタンと文字をつなぐ</h3>
+<p>書いたスクリプトを、Hierarchy の <code>CookieGame</code> にドラッグして付けます。次に、使う文字を Inspector に入れます。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:455px"><img src="images/cookie_game.png" alt="CookieGame の Inspector" loading="lazy" decoding="async" width="455" height="110"><span class="shot-box ct-1 shot-l" style="left:4.40%;top:50.91%;width:94.51%;height:21.82%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:4.40%;top:73.64%;width:94.51%;height:21.82%"><i>2</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Cookie Text</b><span class="ct-desc">Hierarchy の <code>CookieText</code> をドラッグして入れる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Power Text</b><span class="ct-desc">Hierarchy の <code>PowerText</code> をドラッグして入れる</span></div></li>
+</ul>
+</div>
+
+<p>最後に、ボタンを押したときに動く処理を選びます。<code>CookieButton</code> を選び、Button の <strong>On Click ()</strong> を設定します。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:440px"><img src="images/on_click.png" alt="CookieButton の On Click" loading="lazy" decoding="async" width="440" height="126"><span class="shot-box ct-1" style="left:80.23%;top:77.78%;width:7.27%;height:19.05%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:10.91%;top:48.41%;width:26.36%;height:19.84%"><i>2</i></span><span class="shot-box ct-3 shot-r" style="left:38.18%;top:28.57%;width:58.64%;height:19.05%"><i>3</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>+</b><span class="ct-desc">最初に押す。設定する行が増える</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>物を入れる欄</b><span class="ct-desc">Hierarchy の <code>CookieGame</code> をドラッグして入れる</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>動かす処理</b><span class="ct-desc"><strong>CookieGame → OnCookieClick ()</strong> を選ぶ</span></div></li>
+</ul>
+</div>
+
+<p><code>UpgradeButton</code> も同じようにして、<strong>CookieGame → OnUpgradeClick ()</strong> を選びます。</p>
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>一覧に <code>OnCookieClick</code> が出ないときは、メソッドに <code>public</code> が付いているか、欄に入れたのがスクリプトのファイルではなく <strong>Hierarchy の CookieGame</strong> かを確かめてください。</p>
+</div>
+<h3 id="item7">7. 遊んでみる</h3>
+<p>Ctrl + S(Mac は Command + S)で保存し、▶(再生)を押します。</p>
+<table>
+<thead>
+<tr>
+<th>順番</th>
+<th>操作</th>
+<th>表示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>クッキーを3回押す</td>
+<td><code>Cookies: 3</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Upgrade を2回押す</td>
+<td><code>+3 / click</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>クッキーを4回押す</td>
+<td><code>Cookies: 15</code></td>
+</tr>
+</tbody>
+</table>
+<p>3 + (3 × 4) = 15 枚になれば成功です。<strong>この動きは、最後まで変わりません。</strong> 次の STEP からは、中のコードだけを整理します。</p>
+<h3 id="quiz1">まとめ問題</h3>
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問1</span><code>power</code> が 3 のとき、クッキーを2回押すと何枚増えますか？</p>
+<ol class="quiz-choices">
+<li><span>2枚</span></li>
+<li><span>3枚</span></li>
+<li><span>6枚</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p>1回のクリックで <code>power</code> の数だけ増えます。3枚が2回なので、6枚です。</p></details>
+</div>
+
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問2</span>ボタンを押したときに動かす処理を選ぶのは、どこですか？</p>
+<ol class="quiz-choices">
+<li><span>Rect Transform</span></li>
+<li><span>Button の On Click ()</span></li>
+<li><span>Canvas Scaler</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p>On Click () に物を入れて、その物が持つメソッドを選びます。選べるのは <code>public</code> のメソッドです。</p></details>
+</div>
+
+<hr />
+<h2 id="sec2">STEP 2：ゴッドクラスの問題点</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>ゴッドクラスは、1つで何でもやってしまうクラスです。</p>
+</div>
+<h3 id="item8">8. ゴッドクラスとは？</h3>
+<p><strong>たくさんの役割を1つに詰め込んだクラス</strong>のことです。英語の God Class から、「神クラス」とも呼ばれます。</p>
+<p>STEP 1 の <code>CookieGame</code> を、役割ごとに色分けしてみます。</p>
+<div class="code-term">
+<p class="ct-title">CookieGame.cs(一部)</p>
+<pre tabindex="0"><code>private int <mark class="ct-mark ct-1" data-n="1">cookies</mark> = 0;
+private int <mark class="ct-mark ct-1" data-n="1">power</mark> = 1;
+
+public void OnCookieClick()
+{
+    <mark class="ct-mark ct-2" data-n="2">cookies = cookies + power;</mark>
+    <mark class="ct-mark ct-3" data-n="3">cookieText.text = "Cookies: " + cookies;</mark>
+}
+
+public void OnUpgradeClick()
+{
+    <mark class="ct-mark ct-2" data-n="2">power = power + 1;</mark>
+    <mark class="ct-mark ct-3" data-n="3">powerText.text = "+" + power + " / click";</mark>
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>データ</b><code>cookies</code><span class="ct-desc">覚えておく数値</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>内部処理</b><code>cookies = cookies + power;</code><span class="ct-desc">数値の計算</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>見た目処理</b><code>cookieText.text = "Cookies: " + cookies;</code><span class="ct-desc">画面の表示</span></div></li>
+</ul>
+</div>
+
+<p>短いコードの中に、もう<strong>3つの役割</strong>が混ざっています。</p>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>この大きさなら、まだ困りません。困るのは、お店・音・セーブなどを<strong>同じクラスに足し続けたとき</strong>です。小さいうちに、分け方を練習しておきます。</p>
+</div>
+<h3 id="item9">9. 3つの問題点</h3>
+<p><strong>問題1：何をしているクラスか、追いづらい</strong></p>
+<ul>
+<li>1つの処理を探すために、長いコードを全部読むことになる</li>
+<li>計算だけを試したくても、画面の文字まで用意しないと動かせない(<strong>テストが難しい</strong>)</li>
+<li>計算だけを別のゲームで使いたくても、取り出せない(<strong>再利用が難しい</strong>)</li>
+</ul>
+<p><strong>問題2：直したときの影響が見えにくい</strong></p>
+<ul>
+<li>表示を直したつもりが、計算まで変えてしまうことがある</li>
+<li>どこまで確かめればよいか分からず、<strong>バグが入り込みやすい</strong></li>
+</ul>
+<p><strong>問題3：チームで編集がぶつかりやすい</strong></p>
+<ul>
+<li>計算を直す人も、見た目を直す人も、同じファイルを編集する</li>
+<li>その結果、<strong>コンフリクト(競合)</strong> が起きやすくなる</li>
+</ul>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>コンフリクトは、同じ所を2人が別々に変えて、Git が自動でまとめられない状態です。直し方は <a href="../git/">2.Git入門</a> で説明しています。</p>
+</div>
+<h3 id="quiz2">まとめ問題</h3>
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問1</span>ゴッドクラスの説明として、正しいのはどれですか？</p>
+<ol class="quiz-choices">
+<li><span>とても速く動くクラス</span></li>
+<li><span>たくさんの役割を1つに詰め込んだクラス</span></li>
+<li><span>Unity に最初から入っているクラス</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p>名前は強そうですが、ほめ言葉ではありません。役割が多すぎて、扱いにくいクラスのことです。</p></details>
+</div>
+
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問2</span>2人が、計算と見た目を同時に直します。ゴッドクラスだと起きやすいのはどれですか？</p>
+<ol class="quiz-choices">
+<li><span>同じファイルを編集して、コンフリクトが起きる</span></li>
+<li><span>ゲームの画面が小さくなる</span></li>
+<li><span>Unity が日本語で表示される</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p>役割ごとにファイルが分かれていれば、別々のファイルを編集できるので、ぶつかりにくくなります。</p></details>
+</div>
+
+<hr />
+<h2 id="sec3">STEP 3：1つのスクリプトの中で分ける</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>ファイルは1つのまま、中身を「データ・内部処理・見た目処理」に分けます。</p>
+</div>
+<h3 id="item10">10. 3つの役割</h3>
+<table>
+<thead>
+<tr>
+<th>役割</th>
+<th>名前</th>
+<th>使う物</th>
+<th>担当</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>データ</td>
+<td><code>CookieModel</code></td>
+<td>struct</td>
+<td>枚数と、増える量を持つ</td>
+</tr>
+<tr>
+<td>内部処理</td>
+<td><code>CookieLogic</code></td>
+<td>class</td>
+<td>計算する</td>
+</tr>
+<tr>
+<td>見た目処理</td>
+<td><code>CookieView</code></td>
+<td>class</td>
+<td>画面に表示する</td>
+</tr>
+</tbody>
+</table>
+<p><code>CookieGame</code> には、クリックを受け取って<strong>3つをつなぐ仕事</strong>だけが残ります。</p>
+<div class="figure figure-fit"><picture><source media="(max-width: 640px)" srcset="images/roles_sp.svg"><img alt="CookieGameが、Logicに計算を頼み、結果をModelに入れ、Viewに表示を頼む流れ" src="images/roles.svg" /></picture></div>
+<p>一度に全部は変えません。<strong>1つ分けたら再生して、同じ動きかを確かめます。</strong></p>
+<h3 id="item11">11. データを分ける(Model)</h3>
+<p><strong>struct</strong> は、関係のある値をひとまとめにする入れ物です。<code>CookieGame</code> の <code>{ }</code> の<strong>外側(ファイルの一番下)</strong> に書きます。</p>
+<div class="code-term">
+<p class="ct-title">CookieGame.cs の一番下に追加</p>
+<pre tabindex="0"><code>public <mark class="ct-mark ct-1" data-n="1">struct</mark> CookieModel
+{
+    public int <mark class="ct-mark ct-2" data-n="2">cookies</mark>;
+    public int <mark class="ct-mark ct-2" data-n="2">power</mark>;
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>struct</b><code>struct</code><span class="ct-desc">値をまとめる入れ物を作る。「構造体」とも呼ぶ</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>まとめる値</b><code>cookies</code><span class="ct-desc">枚数と、1回で増える量</span></div></li>
+</ul>
+</div>
+
+<p><code>CookieGame</code> の中では、2つの変数を <code>model</code> 1つに置きかえます。</p>
+<div class="code-term">
+<p class="ct-title">CookieGame の中(変わる所)</p>
+<pre tabindex="0"><code>private CookieModel <mark class="ct-mark ct-1" data-n="1">model</mark>;
+
+void Start()
+{
+    <mark class="ct-mark ct-2" data-n="2">model.cookies</mark> = 0;
+    <mark class="ct-mark ct-2" data-n="2">model.power</mark> = 1;
+    <span class="ct-comment">// 表示の2行は、下と同じように直す</span>
+}
+
+public void OnCookieClick()
+{
+    model.cookies = model.cookies + model.power;
+    cookieText.text = "Cookies: " + model.cookies;
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>model</b><code>model</code><span class="ct-desc">データをまとめて入れておく変数</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>model.○○</b><code>model.cookies</code><span class="ct-desc">まとめた値の1つを使う書き方</span></div></li>
+</ul>
+</div>
+
+<details class="more">
+<summary>ここまでの全体のコード</summary>
+<pre><code class="language-csharp">using TMPro;
+using UnityEngine;
+
+public class CookieGame : MonoBehaviour
+{
+    [SerializeField]
+    private TMP_Text cookieText;
+    [SerializeField]
+    private TMP_Text powerText;
+
+    private CookieModel model;
+
+    void Start()
+    {
+        model.cookies = 0;
+        model.power = 1;
+        cookieText.text = &quot;Cookies: &quot; + model.cookies;
+        powerText.text = &quot;+&quot; + model.power + &quot; / click&quot;;
+    }
+
+    public void OnCookieClick()
+    {
+        model.cookies = model.cookies + model.power;
+        cookieText.text = &quot;Cookies: &quot; + model.cookies;
+    }
+
+    public void OnUpgradeClick()
+    {
+        model.power = model.power + 1;
+        powerText.text = &quot;+&quot; + model.power + &quot; / click&quot;;
+    }
+}
+
+public struct CookieModel
+{
+    public int cookies;
+    public int power;
+}
+</code></pre>
+</details>
+<h3 id="item12">12. 内部処理を分ける(Logic)</h3>
+<p>計算だけをするクラスを、ファイルの一番下に足します。</p>
+<div class="code-term">
+<p class="ct-title">CookieGame.cs の一番下に追加</p>
+<pre tabindex="0"><code>public class <mark class="ct-mark ct-1" data-n="1">CookieLogic</mark>
+{
+    public CookieModel NewGame()
+    {
+        CookieModel model = new CookieModel();
+        model.cookies = 0;
+        model.power = 1;
+        return model;
+    }
+
+    public CookieModel Click(<mark class="ct-mark ct-2" data-n="2">CookieModel model</mark>)
+    {
+        model.cookies = model.cookies + model.power;
+        <mark class="ct-mark ct-3" data-n="3">return model;</mark>
+    }
+
+    public CookieModel Upgrade(CookieModel model)
+    {
+        model.power = model.power + 1;
+        return model;
+    }
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>CookieLogic</b><code>CookieLogic</code><span class="ct-desc">計算の担当。画面の文字は1つも出てこない</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>引数</b><code>CookieModel model</code><span class="ct-desc">今のデータを受け取る</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>戻り値</b><code>return model;</code><span class="ct-desc">計算したあとのデータを返す</span></div></li>
+</ul>
+</div>
+
+<p><code>CookieGame</code> は、計算を <code>logic</code> に頼みます。</p>
+<div class="code-term">
+<p class="ct-title">CookieGame の中(変わる所)</p>
+<pre tabindex="0"><code>private CookieLogic logic;
+
+void Start()
+{
+    logic = <mark class="ct-mark ct-1" data-n="1">new CookieLogic()</mark>;
+    model = logic.NewGame();
+    <span class="ct-comment">// 表示の2行は、そのまま</span>
+}
+
+public void OnCookieClick()
+{
+    <mark class="ct-mark ct-2" data-n="2">model =</mark> <mark class="ct-mark ct-3" data-n="3">logic.Click(model)</mark>;
+    cookieText.text = "Cookies: " + model.cookies;
+}
+
+public void OnUpgradeClick()
+{
+    model = logic.Upgrade(model);
+    powerText.text = "+" + model.power + " / click";
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>new</b><code>new CookieLogic()</code><span class="ct-desc">クラスから、実際に使う物(インスタンス)を作る</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>受け取る</b><code>model =</code><span class="ct-desc">返ってきたデータで、<code>model</code> を新しくする</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>頼む</b><code>logic.Click(model)</code><span class="ct-desc">今のデータを渡して、計算してもらう</span></div></li>
+</ul>
+</div>
+
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>struct をメソッドに渡すと、<strong>コピー</strong>が渡されます。<code>model =</code> を書き忘れると、コピーだけが増えて、画面の枚数は増えません。</p>
+</div>
+<details class="more">
+<summary>ここまでの全体のコード</summary>
+<pre><code class="language-csharp">using TMPro;
+using UnityEngine;
+
+public class CookieGame : MonoBehaviour
+{
+    [SerializeField]
+    private TMP_Text cookieText;
+    [SerializeField]
+    private TMP_Text powerText;
+
+    private CookieModel model;
+    private CookieLogic logic;
+
+    void Start()
+    {
+        logic = new CookieLogic();
+        model = logic.NewGame();
+        cookieText.text = &quot;Cookies: &quot; + model.cookies;
+        powerText.text = &quot;+&quot; + model.power + &quot; / click&quot;;
+    }
+
+    public void OnCookieClick()
+    {
+        model = logic.Click(model);
+        cookieText.text = &quot;Cookies: &quot; + model.cookies;
+    }
+
+    public void OnUpgradeClick()
+    {
+        model = logic.Upgrade(model);
+        powerText.text = &quot;+&quot; + model.power + &quot; / click&quot;;
+    }
+}
+
+public struct CookieModel
+{
+    public int cookies;
+    public int power;
+}
+
+public class CookieLogic
+{
+    public CookieModel NewGame()
+    {
+        CookieModel model = new CookieModel();
+        model.cookies = 0;
+        model.power = 1;
+        return model;
+    }
+
+    public CookieModel Click(CookieModel model)
+    {
+        model.cookies = model.cookies + model.power;
+        return model;
+    }
+
+    public CookieModel Upgrade(CookieModel model)
+    {
+        model.power = model.power + 1;
+        return model;
+    }
+}
+</code></pre>
+</details>
+<h3 id="item13">13. 見た目処理を分ける(View)</h3>
+<p>表示だけをするクラスを、ファイルの一番下に足します。</p>
+<div class="code-term">
+<p class="ct-title">CookieGame.cs の一番下に追加</p>
+<pre tabindex="0"><code>public class CookieView
+{
+    private TMP_Text cookieText;
+    private TMP_Text powerText;
+
+    public <mark class="ct-mark ct-1" data-n="1">CookieView</mark>(
+        TMP_Text cookie,
+        TMP_Text power)
+    {
+        cookieText = cookie;
+        powerText = power;
+    }
+
+    public void <mark class="ct-mark ct-2" data-n="2">Show</mark>(CookieModel model)
+    {
+        cookieText.text = "Cookies: " + model.cookies;
+        powerText.text = "+" + model.power + " / click";
+    }
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>コンストラクター</b><code>CookieView</code><span class="ct-desc">クラスと同じ名前の処理。<code>new</code> したときに1回だけ動く。ここで、使う文字を受け取る</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Show</b><code>Show</code><span class="ct-desc">受け取ったデータを、画面に表示する</span></div></li>
+</ul>
+</div>
+
+<p>これで <code>CookieGame</code> は、<strong>頼むだけ</strong>のクラスになりました。</p>
+<div class="code-term">
+<p class="ct-title">CookieGame クラス(全体)</p>
+<pre tabindex="0"><code>public class CookieGame : MonoBehaviour
+{
+    [SerializeField]
+    private TMP_Text cookieText;
+    [SerializeField]
+    private TMP_Text powerText;
+
+    private CookieModel model;
+    private CookieLogic logic;
+    private CookieView view;
+
+    void Start()
+    {
+        <mark class="ct-mark ct-1" data-n="1">logic = new CookieLogic();</mark>
+        <mark class="ct-mark ct-1" data-n="1">view = new CookieView(</mark>
+            <mark class="ct-mark ct-1" data-n="1">cookieText, powerText);</mark>
+        <mark class="ct-mark ct-2" data-n="2">model = logic.NewGame();</mark>
+        <mark class="ct-mark ct-3" data-n="3">view.Show(model);</mark>
+    }
+
+    public void OnCookieClick()
+    {
+        <mark class="ct-mark ct-2" data-n="2">model = logic.Click(model);</mark>
+        <mark class="ct-mark ct-3" data-n="3">view.Show(model);</mark>
+    }
+
+    public void OnUpgradeClick()
+    {
+        <mark class="ct-mark ct-2" data-n="2">model = logic.Upgrade(model);</mark>
+        <mark class="ct-mark ct-3" data-n="3">view.Show(model);</mark>
+    }
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>準備</b><code>logic = new CookieLogic();</code><span class="ct-desc">3つの担当を用意する</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>計算を頼む</b><code>model = logic.NewGame();</code><span class="ct-desc">Logic の仕事。結果は Model に入る</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>表示を頼む</b><code>view.Show(model);</code><span class="ct-desc">View の仕事</span></div></li>
+</ul>
+</div>
+
+<details class="more">
+<summary>ここまでの全体のコード</summary>
+<pre><code class="language-csharp">using TMPro;
+using UnityEngine;
+
+public class CookieGame : MonoBehaviour
+{
+    [SerializeField]
+    private TMP_Text cookieText;
+    [SerializeField]
+    private TMP_Text powerText;
+
+    private CookieModel model;
+    private CookieLogic logic;
+    private CookieView view;
+
+    void Start()
+    {
+        logic = new CookieLogic();
+        view = new CookieView(
+            cookieText, powerText);
+        model = logic.NewGame();
+        view.Show(model);
+    }
+
+    public void OnCookieClick()
+    {
+        model = logic.Click(model);
+        view.Show(model);
+    }
+
+    public void OnUpgradeClick()
+    {
+        model = logic.Upgrade(model);
+        view.Show(model);
+    }
+}
+
+public struct CookieModel
+{
+    public int cookies;
+    public int power;
+}
+
+public class CookieLogic
+{
+    public CookieModel NewGame()
+    {
+        CookieModel model = new CookieModel();
+        model.cookies = 0;
+        model.power = 1;
+        return model;
+    }
+
+    public CookieModel Click(CookieModel model)
+    {
+        model.cookies = model.cookies + model.power;
+        return model;
+    }
+
+    public CookieModel Upgrade(CookieModel model)
+    {
+        model.power = model.power + 1;
+        return model;
+    }
+}
+
+public class CookieView
+{
+    private TMP_Text cookieText;
+    private TMP_Text powerText;
+
+    public CookieView(
+        TMP_Text cookie,
+        TMP_Text power)
+    {
+        cookieText = cookie;
+        powerText = power;
+    }
+
+    public void Show(CookieModel model)
+    {
+        cookieText.text = &quot;Cookies: &quot; + model.cookies;
+        powerText.text = &quot;+&quot; + model.power + &quot; / click&quot;;
+    }
+}
+</code></pre>
+</details>
+<h3 id="quiz3">まとめ問題</h3>
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問1</span>「クッキーの枚数を計算する」のは、どの担当ですか？</p>
+<ol class="quiz-choices">
+<li><span>CookieModel</span></li>
+<li><span>CookieLogic</span></li>
+<li><span>CookieView</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p>Model は値を持つだけ、View は表示するだけです。計算は Logic が担当します。</p></details>
+</div>
+
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問2</span><code>model = logic.Click(model);</code> を <code>logic.Click(model);</code> に変えると、どうなりますか？</p>
+<ol class="quiz-choices">
+<li><span>2倍に増える</span></li>
+<li><span>コードの間違いとして、再生できなくなる</span></li>
+<li><span>押しても枚数が増えない</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p>struct はコピーが渡されます。返ってきたデータを <code>model</code> に入れないと、元の枚数は変わりません。エラーも出ないので、気づきにくい間違いです。</p></details>
+</div>
+
+<hr />
+<h2 id="sec4">STEP 4：別々のファイルに分ける</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>役割ごとに分けてあるので、あとは切り取って、新しいファイルに移すだけです。</p>
+</div>
+<h3 id="item14">14. ファイルに切り分ける</h3>
+<ol>
+<li>Project ウィンドウで右クリックし、<strong>Create → Scripting → Empty C# Script</strong> を選ぶ</li>
+<li>名前を <code>CookieModel</code> にする</li>
+<li>最初から書いてあるコードを消し、<code>CookieGame.cs</code> から <code>CookieModel</code> を<strong>切り取って貼り付ける</strong></li>
+<li><code>CookieLogic</code> と <code>CookieView</code> も、同じように移す</li>
+<li>すべてのファイルを保存して、Unity に戻る</li>
+</ol>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:440px"><img src="images/scripts.png" alt="分けたあとの Project ウィンドウ" loading="lazy" decoding="async" width="440" height="146"><span class="shot-box ct-1" style="left:4.55%;top:27.40%;width:18.18%;height:71.23%"><i>1</i></span><span class="shot-box ct-2" style="left:26.14%;top:27.40%;width:18.18%;height:71.23%"><i>2</i></span><span class="shot-box ct-3" style="left:47.73%;top:27.40%;width:18.18%;height:71.23%"><i>3</i></span><span class="shot-box ct-4" style="left:69.32%;top:27.40%;width:18.18%;height:71.23%"><i>4</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>CookieGame</b><span class="ct-desc">3つをつなぐ。物に付けるのは、これだけ</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>CookieLogic</b><span class="ct-desc">内部処理</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>CookieModel</b><span class="ct-desc">データ</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>CookieView</b><span class="ct-desc">見た目処理</span></div></li>
+</ul>
+</div>
+
+<details class="more">
+<summary>CookieGame.cs(全体)</summary>
+<pre><code class="language-csharp">using TMPro;
+using UnityEngine;
+
+public class CookieGame : MonoBehaviour
+{
+    [SerializeField]
+    private TMP_Text cookieText;
+    [SerializeField]
+    private TMP_Text powerText;
+
+    private CookieModel model;
+    private CookieLogic logic;
+    private CookieView view;
+
+    void Start()
+    {
+        logic = new CookieLogic();
+        view = new CookieView(
+            cookieText, powerText);
+        model = logic.NewGame();
+        view.Show(model);
+    }
+
+    public void OnCookieClick()
+    {
+        model = logic.Click(model);
+        view.Show(model);
+    }
+
+    public void OnUpgradeClick()
+    {
+        model = logic.Upgrade(model);
+        view.Show(model);
+    }
+}
+</code></pre>
+</details>
+<details class="more">
+<summary>CookieModel.cs(全体)</summary>
+<pre><code class="language-csharp">public struct CookieModel
+{
+    public int cookies;
+    public int power;
+}
+</code></pre>
+</details>
+<details class="more">
+<summary>CookieLogic.cs(全体)</summary>
+<pre><code class="language-csharp">public class CookieLogic
+{
+    public CookieModel NewGame()
+    {
+        CookieModel model = new CookieModel();
+        model.cookies = 0;
+        model.power = 1;
+        return model;
+    }
+
+    public CookieModel Click(CookieModel model)
+    {
+        model.cookies = model.cookies + model.power;
+        return model;
+    }
+
+    public CookieModel Upgrade(CookieModel model)
+    {
+        model.power = model.power + 1;
+        return model;
+    }
+}
+</code></pre>
+</details>
+<details class="more">
+<summary>CookieView.cs(全体)</summary>
+<pre><code class="language-csharp">using TMPro;
+
+public class CookieView
+{
+    private TMP_Text cookieText;
+    private TMP_Text powerText;
+
+    public CookieView(
+        TMP_Text cookie,
+        TMP_Text power)
+    {
+        cookieText = cookie;
+        powerText = power;
+    }
+
+    public void Show(CookieModel model)
+    {
+        cookieText.text = &quot;Cookies: &quot; + model.cookies;
+        powerText.text = &quot;+&quot; + model.power + &quot; / click&quot;;
+    }
+}
+</code></pre>
+</details>
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p><code>CookieView.cs</code> の1行目には、<code>using TMPro;</code> が必要です。<code>using</code> は、<strong>ファイルごとに</strong>書きます。</p>
+</div>
+<p><code>CookieGame</code> のファイル名は変えていないので、Inspector やボタンの設定は<strong>そのまま使えます</strong>。再生して、STEP 1 と同じように 15 枚になるか確かめましょう。</p>
+<h3 id="item15">15. 問題はどう変わった？</h3>
+<table>
+<thead>
+<tr>
+<th>ゴッドクラスの問題</th>
+<th>分けたあと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>何をしているか追いづらい</td>
+<td>計算は Logic、表示は View と、見る場所がすぐ分かる</td>
+</tr>
+<tr>
+<td>テストや再利用が難しい</td>
+<td>Logic は画面がなくても動くので、計算だけを試せる</td>
+</tr>
+<tr>
+<td>直したときの影響が見えにくい</td>
+<td>表示を直すときは、View だけを見ればよい</td>
+</tr>
+<tr>
+<td>編集がぶつかりやすい</td>
+<td>計算と見た目を、別々のファイルで直せる</td>
+</tr>
+</tbody>
+</table>
+<h3 id="item16">16. 強化に値段をつける</h3>
+<p>分けた効果を試します。強化に「<strong>今の増える量 × 10枚</strong>」の値段をつけます。変えるのは <code>CookieLogic.cs</code> の <strong>Upgrade だけ</strong>です。</p>
+<div class="code-term">
+<p class="ct-title">CookieLogic.cs の Upgrade</p>
+<pre tabindex="0"><code>public CookieModel Upgrade(CookieModel model)
+{
+    int <mark class="ct-mark ct-1" data-n="1">cost</mark> = model.power * 10;
+    if (<mark class="ct-mark ct-2" data-n="2">model.cookies &lt; cost</mark>)
+    {
+        <mark class="ct-mark ct-3" data-n="3">return model;</mark>
+    }
+
+    <mark class="ct-mark ct-4" data-n="4">model.cookies = model.cookies - cost;</mark>
+    model.power = model.power + 1;
+    return model;
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>cost</b><code>cost</code><span class="ct-desc">強化の値段。最初は 1 × 10 で 10枚</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>足りるか調べる</b><code>model.cookies &lt; cost</code><span class="ct-desc">枚数が値段より少ないとき</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>何もしない</b><code>return model;</code><span class="ct-desc">データを変えずに返して、ここで終わる</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>支払う</b><code>model.cookies = model.cookies - cost;</code><span class="ct-desc">値段の分だけ、枚数を減らす</span></div></li>
+</ul>
+</div>
+
+<p><code>CookieGame</code> も <code>CookieView</code> も、<strong>1行も変えていません</strong>。クッキーを12枚ためて Upgrade を押すと、<code>Cookies: 2</code>、<code>+2 / click</code> になります。</p>
+<h3 id="quiz4">まとめ問題</h3>
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問1</span>「Cookies:」の表示を「Cookie:」に変えたいとき、どのファイルを直しますか？</p>
+<ol class="quiz-choices">
+<li><span>CookieModel.cs</span></li>
+<li><span>CookieLogic.cs</span></li>
+<li><span>CookieView.cs</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p>画面の表示は View の担当です。直す場所がすぐ分かるのが、役割を分ける良さです。</p></details>
+</div>
+
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問2</span>分けたあと、Hierarchy の物に付けるスクリプトはどれですか？</p>
+<ol class="quiz-choices">
+<li><span>CookieGame だけ</span></li>
+<li><span>CookieView だけ</span></li>
+<li><span>4つ全部</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p>物に付けられるのは <code>MonoBehaviour</code> が付いたクラスです。ほかの3つは、<code>CookieGame</code> が中で使います。</p></details>
+</div>
+</main>
+<footer>資料置き場</footer>
+<script src="../../assets/js/doc.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+</body>
+</html>

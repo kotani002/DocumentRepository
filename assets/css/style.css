@@ -228,6 +228,7 @@
   .figure-photo img { width: auto; max-width: 100%; height: auto; }
   @media (max-width: 700px) {
     .figure-photo img { width: 100%; max-width: 100%; margin: 8px auto; }
+    .figure-photo::before { content: none; }
   }
 
   /* ---- スマホ向けの追加UI ---- */
