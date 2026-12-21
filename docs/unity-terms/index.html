@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【C#基礎が理解できた人向け】Unityの基礎用語</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<header><div class="inner"><h1>【C#基礎が理解できた人向け】Unityの基礎用語</h1></div></header>
+<nav class="breadcrumb"><a href="../../">資料トップ</a> / 【C#基礎が理解できた人向け】Unityの基礎用語</nav>
+<main>
+<h2 id="toc">目次</h2>
+<ol>
+<li><a href="#sec1">Unity Editor</a></li>
+<li><a href="#sec2">Scene</a></li>
+<li><a href="#sec3">GameObject</a></li>
+<li><a href="#sec4">Component</a></li>
+<li><a href="#sec5">Transform</a></li>
+<li><a href="#sec6">Inspector</a></li>
+<li><a href="#sec7">Hierarchy</a></li>
+<li><a href="#sec8">Scene View / Game View</a></li>
+<li><a href="#sec9">Prefab</a></li>
+<li><a href="#sec10">Rigidbody</a></li>
+<li><a href="#sec11">Collider</a></li>
+<li><a href="#sec12">Material</a></li>
+<li><a href="#sec13">Asset</a></li>
+<li><a href="#sec14">Script</a></li>
+</ol>
+<p>Unity でよく使う言葉を、<strong>実際の画面</strong>を見ながら覚えるページです。画面の<strong>番号と色</strong>は、すぐ下の説明と対応しています。</p>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>画面は Unity 6.3(英語表示)です。ほかのバージョンでは、見た目や名前が少し違うことがあります。C# がはじめての人は、先に <a href="../unity-csharp/">Unity用のC#基礎</a> を読んでください。</p>
+</div>
+<hr />
+<h2 id="sec1">1. Unity Editor</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Unity Editor は、ゲームを作るための作業画面です。</p>
+</div>
+<p>画面は、役割の違う<strong>ウィンドウ</strong>に分かれています。まずは、この5つの場所を覚えます。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:1250px"><img src="images/editor.png" alt="Unity Editor の全体の画面" loading="lazy" decoding="async" width="1250" height="800"><span class="shot-box ct-1" style="left:0.48%;top:5.75%;width:18.24%;height:53.50%"><i>1</i></span><span class="shot-box ct-2" style="left:19.20%;top:5.75%;width:56.80%;height:53.50%"><i>2</i></span><span class="shot-box ct-3" style="left:76.56%;top:5.75%;width:23.04%;height:90.25%"><i>3</i></span><span class="shot-box ct-4" style="left:0.48%;top:59.75%;width:75.52%;height:36.25%"><i>4</i></span><span class="shot-box ct-5 shot-l" style="left:54.56%;top:1.00%;width:10.24%;height:3.62%"><i>5</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Hierarchy</b><span class="ct-desc">今の Scene に置いてある物の一覧</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Scene / Game</b><span class="ct-desc">物を置く画面と、遊ぶ人に見える画面。タブで切り替える</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Inspector</b><span class="ct-desc">選んでいる物の、くわしい設定</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>Project</b><span class="ct-desc">ゲームに使う素材(ファイル)の一覧</span></div></li>
+<li><span class="ct-num ct-5">5</span><div><b>再生ボタン</b><span class="ct-desc">左から、再生・一時停止・1コマ進める</span></div></li>
+</ul>
+</div>
+
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>再生中に Inspector などで変えた値は、<strong>再生を止めると元に戻ります</strong>。設定を変えるときは、再生が止まっているかを確かめてください。</p>
+</div>
+<hr />
+<h2 id="sec2">2. Scene</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Scene は、ゲームの「場面」です。</p>
+</div>
+<p>タイトル画面、ステージ1、ゲームオーバー画面のように、<strong>場面ごとに Scene を分けて</strong>作ります。Scene はファイルとして保存されます。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:400px"><img src="images/scene_asset.png" alt="Project ウィンドウにある Scene のファイル" loading="lazy" decoding="async" width="400" height="150"><span class="shot-box ct-1" style="left:4.00%;top:22.67%;width:22.50%;height:70.67%"><i>1</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Scene のファイル</b><span class="ct-desc">ダブルクリックすると、その Scene が開く</span></div></li>
+</ul>
+</div>
+
+<p>Scene に物を置いたら、<strong>Ctrl + S</strong>(Mac は Command + S)で保存します。保存していないと、Hierarchy の Scene 名に <code>*</code> が付きます。</p>
+<hr />
+<h2 id="sec3">3. GameObject</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>GameObject は、Scene に置く「物」です。</p>
+</div>
+<p>プレイヤーや敵だけでなく、カメラやライトも GameObject です。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:718px"><img src="images/scene_view.png" alt="Scene に置いた GameObject" loading="lazy" decoding="async" width="718" height="432"><span class="shot-box ct-1" style="left:36.49%;top:46.30%;width:9.19%;height:14.35%"><i>1</i></span><span class="shot-box ct-2" style="left:56.82%;top:49.54%;width:15.88%;height:25.93%"><i>2</i></span><span class="shot-box ct-3" style="left:47.08%;top:29.63%;width:5.85%;height:9.26%"><i>3</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>選んでいる物</b><span class="ct-desc">オレンジ色の線で囲まれる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>敵</b><span class="ct-desc">3つの球も、それぞれ1つの GameObject</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>ライト</b><span class="ct-desc">形は無いが、これも GameObject。まわりを明るくする</span></div></li>
+</ul>
+</div>
+
+<p><strong>作り方:</strong> Hierarchy の何もない所を右クリック → 3D Object → Cube などを選びます。</p>
+<hr />
+<h2 id="sec4">4. Component</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Component は、GameObject に付ける「機能」です。</p>
+</div>
+<p>GameObject は、付いている Component によって、できることが決まります。下は、Player に付いている Component です。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:475px"><img src="images/component.png" alt="Player に付いている Component の一覧" loading="lazy" decoding="async" width="475" height="495"><span class="shot-box ct-1" style="left:0.84%;top:21.82%;width:98.32%;height:22.63%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:5.05%;top:45.66%;width:94.11%;height:4.85%"><i>2</i></span><span class="shot-box ct-3 shot-l" style="left:5.05%;top:62.83%;width:94.11%;height:4.85%"><i>3</i></span><span class="shot-box ct-4 shot-l" style="left:5.05%;top:68.48%;width:94.11%;height:4.85%"><i>4</i></span><span class="shot-box ct-5 shot-l" style="left:19.79%;top:92.73%;width:60.42%;height:6.06%"><i>5</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Transform</b><span class="ct-desc">位置・向き・大きさ。すべての物に付いている</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>見た目</b><span class="ct-desc">Mesh Filter は形。2つ下の Mesh Renderer が、その形を画面に表示する</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Rigidbody</b><span class="ct-desc">重力で落ちるようになる(10章)</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>自分で書いた Script</b><span class="ct-desc">スクリプトも Component の1つ(14章)</span></div></li>
+<li><span class="ct-num ct-5">5</span><div><b>Add Component</b><span class="ct-desc">押すと、新しい Component を追加できる</span></div></li>
+</ul>
+</div>
+
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>名前の左のチェックを外すと、その Component だけを止められます。消さずに試したいときに便利です。</p>
+</div>
+<hr />
+<h2 id="sec5">5. Transform</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Transform は、位置・向き・大きさを決める Component です。</p>
+</div>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:475px"><img src="images/transform.png" alt="Inspector の Transform" loading="lazy" decoding="async" width="475" height="114"><span class="shot-box ct-1 shot-l" style="left:3.37%;top:29.82%;width:95.79%;height:21.05%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:3.37%;top:51.75%;width:95.79%;height:21.05%"><i>2</i></span><span class="shot-box ct-3 shot-l" style="left:3.37%;top:73.68%;width:95.79%;height:21.05%"><i>3</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Position</b><span class="ct-desc">位置。X は左右、Y は上下、Z は奥行き</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Rotation</b><span class="ct-desc">向き。0〜360 の角度で決める</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Scale</b><span class="ct-desc">大きさ。<code>1</code> が元の大きさで、<code>2</code> なら2倍</span></div></li>
+</ul>
+</div>
+
+<p>Scene View では、物に付いた<strong>矢印</strong>を引っぱって動かせます。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:300px"><img src="images/transform_scene.png" alt="物に付いた3色の矢印" loading="lazy" decoding="async" width="300" height="190"><span class="shot-box ct-1" style="left:27.33%;top:7.37%;width:8.67%;height:50.53%"><i>1</i></span><span class="shot-box ct-2 shot-r" style="left:42.67%;top:73.68%;width:30.67%;height:13.68%"><i>2</i></span><span class="shot-box ct-3 shot-r" style="left:41.33%;top:51.58%;width:10.67%;height:13.68%"><i>3</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Y(緑)</b><span class="ct-desc">上下に動かす</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>X(赤)</b><span class="ct-desc">左右に動かす</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Z(青)</b><span class="ct-desc">奥と手前に動かす</span></div></li>
+</ul>
+</div>
+
+<hr />
+<h2 id="sec6">6. Inspector</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Inspector は、選んだ物の中身を見て、変える場所です。</p>
+</div>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:475px"><img src="images/inspector.png" alt="Player を選んだときの Inspector" loading="lazy" decoding="async" width="475" height="470"><span class="shot-box ct-1 shot-l" style="left:11.37%;top:9.79%;width:4.63%;height:4.68%"><i>1</i></span><span class="shot-box ct-2 shot-r" style="left:16.84%;top:9.36%;width:58.95%;height:5.11%"><i>2</i></span><span class="shot-box ct-3 shot-l" style="left:9.68%;top:15.53%;width:42.11%;height:5.32%"><i>3</i></span><span class="shot-box ct-4" style="left:0.84%;top:22.98%;width:95.37%;height:76.17%"><i>4</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>表示のチェック</b><span class="ct-desc">外すと、その物がゲームから消える(非表示になる)</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>名前</b><span class="ct-desc">GameObject の名前。ここで変えられる</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Tag</b><span class="ct-desc">「敵」「アイテム」などの目印を付ける</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>Component</b><span class="ct-desc">付いている機能と、その設定が並ぶ</span></div></li>
+</ul>
+</div>
+
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>何も選んでいないと、Inspector は空になります。「設定が見えない」ときは、Hierarchy で物を選んでください。</p>
+</div>
+<hr />
+<h2 id="sec7">7. Hierarchy</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Hierarchy は、今の Scene にある物の一覧です。</p>
+</div>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:236px"><img src="images/hierarchy.png" alt="Hierarchy ウィンドウ" loading="lazy" decoding="async" width="236" height="290"><span class="shot-box ct-1 shot-l" style="left:17.80%;top:19.31%;width:78.81%;height:6.90%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:24.58%;top:47.24%;width:34.75%;height:6.21%"><i>2</i></span><span class="shot-box ct-3 shot-l" style="left:38.14%;top:54.14%;width:38.14%;height:13.10%"><i>3</i></span><span class="shot-box ct-4 shot-l" style="left:30.51%;top:67.93%;width:64.41%;height:6.21%"><i>4</i></span><span class="shot-box ct-5 shot-l" style="left:30.51%;top:74.83%;width:67.80%;height:20.00%"><i>5</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Scene の名前</b><span class="ct-desc">今開いている Scene</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>親</b><span class="ct-desc">ほかの物をまとめている物。▼ で開け閉めできる</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>子</b><span class="ct-desc">親の中に入っている物。親を動かすと、いっしょに動く</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>選んでいる物</b><span class="ct-desc">青くなる。その中身が Inspector に出る</span></div></li>
+<li><span class="ct-num ct-5">5</span><div><b>Prefab から作った物</b><span class="ct-desc">名前とアイコンが青くなる(9章)</span></div></li>
+</ul>
+</div>
+
+<p>物を別の物の上にドラッグすると、<strong>親と子</strong>になります。</p>
+<hr />
+<h2 id="sec8">8. Scene View / Game View</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Scene View は「作る人の画面」、Game View は「遊ぶ人の画面」です。</p>
+</div>
+<p>どちらも同じ Scene を映しています。違うのは、<strong>どこから見ているか</strong>です。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:718px"><img src="images/scene_view.png" alt="Scene View の画面" loading="lazy" decoding="async" width="718" height="432"><span class="shot-box ct-1 shot-r" style="left:0.84%;top:0.93%;width:12.26%;height:5.56%"><i>1</i></span><span class="shot-box ct-2" style="left:0.84%;top:15.74%;width:7.24%;height:49.54%"><i>2</i></span><span class="shot-box ct-3" style="left:85.24%;top:18.98%;width:11.98%;height:19.91%"><i>3</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Scene タブ</b><span class="ct-desc">押すと Scene View になる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>道具</b><span class="ct-desc">上から、見る場所を動かす・移動・回転・大きさなど</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>向きの目印</b><span class="ct-desc">今どちらを向いて見ているかを表す</span></div></li>
+</ul>
+</div>
+
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:718px"><img src="images/game_view.png" alt="Game View の画面" loading="lazy" decoding="async" width="718" height="432"><span class="shot-box ct-1 shot-r" style="left:13.93%;top:0.93%;width:12.53%;height:5.56%"><i>1</i></span><span class="shot-box ct-2" style="left:0.84%;top:13.89%;width:98.33%;height:84.26%"><i>2</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Game タブ</b><span class="ct-desc">押すと Game View になる。再生すると、自動で切り替わる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>カメラに映ったもの</b><span class="ct-desc">Main Camera から見た、実際のゲームの画面</span></div></li>
+</ul>
+</div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Scene View</th>
+<th>Game View</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>だれの画面?</td>
+<td>作る人</td>
+<td>遊ぶ人</td>
+</tr>
+<tr>
+<td>見る場所</td>
+<td>自由に動かせる</td>
+<td>カメラが映す所</td>
+</tr>
+<tr>
+<td>物を動かせる?</td>
+<td>矢印で動かせる</td>
+<td>動かせない</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scene View の見かた(マウス)</strong></p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>動き</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>右ボタンを押しながら動かす</td>
+<td>見る向きを変える</td>
+</tr>
+<tr>
+<td>ホイールを回す</td>
+<td>近づく・離れる</td>
+</tr>
+<tr>
+<td>ホイールを押しながら動かす</td>
+<td>上下左右にずらす</td>
+</tr>
+<tr>
+<td>物を選んで <code>F</code> キー</td>
+<td>その物を画面の真ん中に映す</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec9">9. Prefab</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Prefab は、GameObject の「ひな形」です。</p>
+</div>
+<p>同じ敵をたくさん出したいときに使います。1つ作って Prefab にすれば、<strong>同じ物をいくつでも置けます</strong>。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:400px"><img src="images/prefab.png" alt="Project ウィンドウにある Prefab" loading="lazy" decoding="async" width="400" height="150"><span class="shot-box ct-1" style="left:4.00%;top:22.67%;width:21.00%;height:70.67%"><i>1</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Prefab</b><span class="ct-desc">青い箱のアイコン。Scene にドラッグすると、同じ物が置かれる</span></div></li>
+</ul>
+</div>
+
+<p><strong>作り方:</strong> Hierarchy の物を、Project ウィンドウにドラッグします。</p>
+<p>Prefab を変えると、そこから作った物が<strong>まとめて変わります</strong>。敵が 100 体いても、直すのは1か所だけです。</p>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>C# のクラスとインスタンスに似ています。Prefab が「設計図」、Scene に置いた物が「設計図から作った物」です。</p>
+</div>
+<hr />
+<h2 id="sec10">10. Rigidbody</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Rigidbody は、物に「重力や力で動くしくみ」を付ける Component です。</p>
+</div>
+<p>付けて再生すると、物が下に落ちたり、ぶつかって動いたりするようになります。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:460px"><img src="images/rigidbody.png" alt="Inspector の Rigidbody" loading="lazy" decoding="async" width="460" height="256"><span class="shot-box ct-1 shot-l" style="left:3.48%;top:12.89%;width:95.65%;height:9.38%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:3.48%;top:22.66%;width:95.65%;height:9.38%"><i>2</i></span><span class="shot-box ct-3 shot-l" style="left:3.48%;top:61.72%;width:95.65%;height:9.38%"><i>3</i></span><span class="shot-box ct-4 shot-l" style="left:3.48%;top:71.48%;width:95.65%;height:9.38%"><i>4</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Mass</b><span class="ct-desc">重さ。重い物ほど、押されても動きにくい</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Linear Damping</b><span class="ct-desc">動きにくさ。大きくすると、早く止まる</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Use Gravity</b><span class="ct-desc">チェックがあると、重力で落ちる</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>Is Kinematic</b><span class="ct-desc">チェックすると、重力や力では動かなくなる。動く床などに使う</span></div></li>
+</ul>
+</div>
+
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>Rigidbody を付けただけでは、床をすり抜けて落ちます。止まるには、<strong>自分と床の両方に Collider</strong> が必要です(次の章)。</p>
+</div>
+<details class="more">
+<summary>もっと知りたい人へ:スクリプトで動かすとき</summary>
+<p>Rigidbody を付けた物は、<code>transform</code> ではなく、<code>AddForce</code> などの <strong>Rigidbody の機能で動かす</strong>のが基本です。<code>transform</code> で無理に動かすと、壁にめり込んだり、すり抜けたりすることがあります。</p>
+<p><code>Linear Damping</code> は、Unity 2022 までは <code>Drag</code> という名前です。</p>
+</details>
+<hr />
+<h2 id="sec11">11. Collider</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Collider は、物の「当たり判定」を決める Component です。</p>
+</div>
+<p>当たり判定は、Scene View で物を選ぶと、<strong>緑色の線</strong>で見えます。ゲームの画面には出ません。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:718px"><img src="images/collider_scene.png" alt="緑色の線で表示された当たり判定" loading="lazy" decoding="async" width="718" height="432"><span class="shot-box ct-1" style="left:28.97%;top:31.94%;width:38.16%;height:59.26%"><i>1</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>当たり判定</b><span class="ct-desc">緑の線の箱が、ぶつかる範囲。見やすいように、物より少し大きくしてある</span></div></li>
+</ul>
+</div>
+
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:460px"><img src="images/collider.png" alt="Inspector の Box Collider" loading="lazy" decoding="async" width="460" height="220"><span class="shot-box ct-1 shot-l" style="left:3.48%;top:30.00%;width:95.65%;height:10.91%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:3.48%;top:64.09%;width:95.65%;height:10.91%"><i>2</i></span><span class="shot-box ct-3 shot-l" style="left:3.48%;top:75.45%;width:95.65%;height:10.91%"><i>3</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Is Trigger</b><span class="ct-desc">チェックすると、ぶつからずに通り抜ける。「触れたこと」だけが分かる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Center</b><span class="ct-desc">当たり判定の中心の位置</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Size</b><span class="ct-desc">当たり判定の大きさ</span></div></li>
+</ul>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>形</th>
+<th>使う物の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Box Collider</td>
+<td>箱</td>
+<td>壁、床、木箱</td>
+</tr>
+<tr>
+<td>Sphere Collider</td>
+<td>球</td>
+<td>ボール、アイテム</td>
+</tr>
+<tr>
+<td>Capsule Collider</td>
+<td>カプセル</td>
+<td>人の形のキャラクター</td>
+</tr>
+</tbody>
+</table>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p><strong>Is Trigger の使い分け:</strong> 壁や床はチェックなし(ぶつかる)、コインやゴールはチェックあり(通り抜けて、触れたことが分かる)にします。スクリプトで当たったことを知るには、どちらかの物に Rigidbody も必要です。</p>
+</div>
+<hr />
+<h2 id="sec12">12. Material</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Material は、物の「色や質感」を決める素材です。</p>
+</div>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:400px"><img src="images/materials.png" alt="Project ウィンドウにある Material" loading="lazy" decoding="async" width="400" height="150"><span class="shot-box ct-1" style="left:4.00%;top:22.67%;width:95.50%;height:70.67%"><i>1</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Material</b><span class="ct-desc">球の絵で、色と質感が分かる。物にドラッグすると、その色になる</span></div></li>
+</ul>
+</div>
+
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:460px"><img src="images/material.png" alt="Material を選んだときの Inspector" loading="lazy" decoding="async" width="460" height="394"><span class="shot-box ct-1 shot-l" style="left:9.13%;top:77.66%;width:89.57%;height:6.09%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:9.13%;top:84.77%;width:89.57%;height:6.09%"><i>2</i></span><span class="shot-box ct-3 shot-l" style="left:16.96%;top:91.37%;width:81.74%;height:6.09%"><i>3</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Base Map</b><span class="ct-desc">色。右の色の部分を押すと変えられる。左の四角には、画像を入れられる</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Metallic Map</b><span class="ct-desc">金属らしさ。右にするほど、金属のように見える</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Smoothness</b><span class="ct-desc">なめらかさ。右にするほど、ツルツルに見える</span></div></li>
+</ul>
+</div>
+
+<p><strong>作り方:</strong> Project ウィンドウの何もない所を右クリック → Create → Material を選びます。</p>
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>1つの Material を何個もの物に使っていると、色を変えたときに<strong>全部の色が変わります</strong>。1つだけ変えたいときは、Material を別に作ります。</p>
+</div>
+<hr />
+<h2 id="sec13">13. Asset</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Asset は、ゲームに使う「素材のファイル」です。</p>
+</div>
+<p>画像、音、Scene、Prefab、Material、Script は、すべて Asset です。Project ウィンドウの <strong>Assets</strong> フォルダに入っています。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:954px"><img src="images/project.png" alt="Project ウィンドウの Assets フォルダ" loading="lazy" decoding="async" width="954" height="297"><span class="shot-box ct-1" style="left:0.42%;top:31.65%;width:24.95%;height:53.87%"><i>1</i></span><span class="shot-box ct-2" style="left:27.67%;top:28.28%;width:70.44%;height:61.95%"><i>2</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Assets フォルダ</b><span class="ct-desc">自分のゲームの素材を入れる場所</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>フォルダの中身</b><span class="ct-desc">種類ごとにフォルダを分けると、探しやすい</span></div></li>
+</ul>
+</div>
+
+<p><strong>作り方:</strong> 左上の <strong>+</strong> ボタンか、右クリック → Create から作ります。</p>
+<p>画像や音のファイルは、Windows のフォルダなどから Project ウィンドウに<strong>ドラッグすると追加</strong>できます。</p>
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>Asset の移動や名前の変更は、<strong>Unity の中で</strong>行います。Windows のフォルダで直接行うと、使っていた物とのつながりが切れることがあります。</p>
+</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Hierarchy</th>
+<th>Project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>並んでいる物</td>
+<td>今の Scene に置いた物</td>
+<td>素材のファイル</td>
+</tr>
+<tr>
+<td>たとえると</td>
+<td>舞台に出ている物</td>
+<td>道具箱の中の物</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="sec14">14. Script</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>Script は、物の動きを C# で書いたファイルです。</p>
+</div>
+<p>Script も Asset の1つです。<strong>物に付けると Component になり</strong>、動くようになります。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:400px"><img src="images/script_asset.png" alt="Project ウィンドウにある Script" loading="lazy" decoding="async" width="400" height="150"><span class="shot-box ct-1" style="left:6.00%;top:25.33%;width:18.50%;height:68.00%"><i>1</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>Script</b><span class="ct-desc"><code>#</code> のアイコン。ダブルクリックすると、コードを書く画面が開く</span></div></li>
+</ul>
+</div>
+
+<p>付けると、Inspector に次のように出ます。</p>
+<div class="shot">
+<div class="shot-view"><div class="shot-image" style="max-width:460px"><img src="images/script.png" alt="Inspector に表示された Player スクリプト" loading="lazy" decoding="async" width="460" height="86"><span class="shot-box ct-1 shot-l" style="left:5.22%;top:2.33%;width:93.91%;height:27.91%"><i>1</i></span><span class="shot-box ct-2 shot-l" style="left:3.48%;top:66.28%;width:95.65%;height:27.91%"><i>2</i></span></div></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>スクリプト名</b><span class="ct-desc">Player という Component になっている</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>Speed</b><span class="ct-desc">コードの中の変数。ここで数値を変えられる</span></div></li>
+</ul>
+</div>
+
+<div class="code-term">
+<p class="ct-title">Player.cs(上の画面のスクリプト)</p>
+<pre tabindex="0"><code>using UnityEngine;
+
+public class <mark class="ct-mark ct-1" data-n="1">Player</mark> : MonoBehaviour
+{
+    [SerializeField]
+    private float <mark class="ct-mark ct-2" data-n="2">speed</mark> = 3f;
+
+    void Update()
+    {
+        float x = speed * Time.deltaTime;
+        transform.Translate(x, 0f, 0f);
+    }
+}
+</code></pre>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>クラス名</b><code>Player</code><span class="ct-desc">Inspector に <code>Player (Script)</code> と表示される</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>変数</b><code>speed</code><span class="ct-desc">Inspector に <code>Speed</code> と表示される。<code>[SerializeField]</code> を付けたので、画面で変えられる</span></div></li>
+</ul>
+</div>
+
+<p><strong>付け方:</strong> Project ウィンドウの Script を、Hierarchy の物にドラッグします。</p>
+<div class="note note-warn">
+<p class="note-title">注意</p>
+<p>Inspector で変えた数値は、コードの数値(<code>3f</code>)より<strong>優先されます</strong>。コードを直しても変わらないときは、Inspector の値を確かめてください。</p>
+</div>
+<p>作り方や書き方は、<a href="../unity-csharp/">Unity用のC#基礎</a> の STEP 1 と STEP 7 で説明しています。</p>
+</main>
+<footer>資料置き場</footer>
+<script src="../../assets/js/doc.js"></script>
+</body>
+</html>

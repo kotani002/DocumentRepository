@@ -309,3 +309,20 @@
   .quiz-message.is-ng { color: #b71c1c; }
   .quiz details.quiz-answer { margin: 10px 0 0; }
   .quiz-answer p { margin-top: 10px; margin-bottom: 10px; }
+
+  /* ---- 番号つきの画面写真(:::shot) ---- */
+  .shot { margin: 1.2em 0 1.6em; border: 2px solid #bbdefb; border-radius: 10px; overflow: hidden; background: #ffffff; }
+  .shot-view { padding: 16px; background: #eceff1; border-bottom: 2px solid #bbdefb; }
+  .shot-image { position: relative; margin: 0 auto; }
+  .shot-image img { width: 100%; margin: 0; }
+  .shot-box { position: absolute; border: 3px solid var(--ct); border-radius: 5px; box-shadow: 0 0 0 1px #17212b, inset 0 0 0 1px #17212b; }
+  .shot-box i { position: absolute; top: -11px; left: -11px; width: 22px; height: 22px; font-size: 0.8rem; font-style: normal; font-weight: bold; line-height: 20px; text-align: center; color: #17212b; background: var(--ct); border: 1px solid #17212b; border-radius: 50%; }
+  .shot-l i { left: -25px; top: 50%; transform: translateY(-50%); }
+  .shot-r i { left: auto; right: -12px; top: 50%; transform: translateY(-50%); }
+  @media (max-width: 640px) {
+    .shot-view { padding: 12px; }
+    .shot .ct-terms { padding-left: 10px; padding-right: 10px; }
+    .shot-box { border-width: 2px; }
+    .shot-box i { width: 20px; height: 20px; line-height: 18px; font-size: 0.75rem; }
+    .shot-l i { left: -22px; }
+  }
