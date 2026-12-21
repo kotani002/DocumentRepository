@@ -991,34 +991,7 @@ public class CookieView
 <p><code>CookieView.cs</code> の1行目には、<code>using TMPro;</code> が必要です。<code>using</code> は、<strong>ファイルごとに</strong>書きます。</p>
 </div>
 <p><code>CookieGame</code> のファイル名は変えていないので、Inspector やボタンの設定は<strong>そのまま使えます</strong>。再生して、STEP 1 と同じように 15 枚になるか確かめましょう。</p>
-<h3 id="item15">15. 問題はどう変わった？</h3>
-<table>
-<thead>
-<tr>
-<th>ゴッドクラスの問題</th>
-<th>分けたあと</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>何をしているか追いづらい</td>
-<td>計算は Logic、表示は View と、見る場所がすぐ分かる</td>
-</tr>
-<tr>
-<td>テストや再利用が難しい</td>
-<td>Logic は画面がなくても動くので、計算だけを試せる</td>
-</tr>
-<tr>
-<td>直したときの影響が見えにくい</td>
-<td>表示を直すときは、View だけを見ればよい</td>
-</tr>
-<tr>
-<td>編集がぶつかりやすい</td>
-<td>計算と見た目を、別々のファイルで直せる</td>
-</tr>
-</tbody>
-</table>
-<h3 id="item16">16. 強化に値段をつける</h3>
+<h3 id="item15">15. 強化に値段をつける</h3>
 <p>分けた効果を試します。強化に「<strong>今の増える量 × 10枚</strong>」の値段をつけます。変えるのは <code>CookieLogic.cs</code> の <strong>Upgrade だけ</strong>です。</p>
 <div class="code-term">
 <p class="ct-title">CookieLogic.cs の Upgrade</p>
@@ -1044,6 +1017,28 @@ public class CookieView
 </div>
 
 <p><code>CookieGame</code> も <code>CookieView</code> も、<strong>1行も変えていません</strong>。クッキーを12枚ためて Upgrade を押すと、<code>Cookies: 2</code>、<code>+2 / click</code> になります。</p>
+<h3 id="item16">16. 問題はどう変わった？</h3>
+<p>STEP 2 で見た<strong>3つの問題点</strong>が、分けたことでどう直ったのかを確かめます。</p>
+<p><strong>問題1：何をしているクラスか、追いづらい</strong></p>
+<ul>
+<li><strong>分ける前：</strong> 計算も表示も <code>CookieGame</code> の中。探すには、全部読むしかなかった</li>
+<li><strong>分けたあと：</strong> 計算は <code>CookieLogic</code>、表示は <code>CookieView</code>。<strong>名前を見れば、開くファイルが分かる</strong></li>
+<li><code>CookieLogic</code> は画面の文字を使わないので、計算だけを<strong>テスト</strong>したり、別のゲームで<strong>再利用</strong>したりしやすくなった</li>
+</ul>
+<p><strong>問題2：直したときの影響が見えにくい</strong></p>
+<ul>
+<li><strong>分ける前：</strong> 計算と表示が隣どうし。片方を直すと、もう片方まで変えてしまうことがあった</li>
+<li><strong>分けたあと：</strong> 強化の値段をつけたとき、直したのは <code>CookieLogic</code> だけ。<strong>確かめる場所がしぼれるので、バグに気づきやすい</strong></li>
+</ul>
+<p><strong>問題3：チームで編集がぶつかりやすい</strong></p>
+<ul>
+<li><strong>分ける前：</strong> 計算を直す人も、見た目を直す人も、同じ <code>CookieGame.cs</code> を編集していた</li>
+<li><strong>分けたあと：</strong> 計算は <code>CookieLogic.cs</code>、見た目は <code>CookieView.cs</code>。<strong>別々のファイルなので、コンフリクトが起きにくい</strong></li>
+</ul>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>役割ごとに分けると、「探しやすい・直しやすい・ぶつかりにくい」コードになります。</p>
+</div>
 <h3 id="quiz4">まとめ問題</h3>
 <div class="quiz" data-answer="3">
 <p class="quiz-q"><span class="quiz-no">問1</span>「Cookies:」の表示を「Cookie:」に変えたいとき、どのファイルを直しますか？</p>
