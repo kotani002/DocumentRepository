@@ -18,12 +18,14 @@
 <li><a href="#item2">2. プログラムとは？</a></li>
 <li><a href="#item3">3. UnityとC#の関係</a></li>
 <li><a href="#item4">4. スクリプトの作成方法</a></li>
+<li><a href="#quiz1">まとめ問題</a></li>
 </ul></div>
 <div class="toc-step"><a class="toc-head" href="#sec2">STEP 2：データを扱う</a>
 <ul>
 <li><a href="#item5">5. 変数とは？</a></li>
 <li><a href="#item6">6. データ型とは？</a></li>
 <li><a href="#item7">7. 代入とは？</a></li>
+<li><a href="#quiz2">まとめ問題</a></li>
 </ul></div>
 <div class="toc-step"><a class="toc-head" href="#sec3">STEP 3：四則演算</a>
 <ul>
@@ -32,6 +34,7 @@
 <li><a href="#item10">10. 掛け算（*）</a></li>
 <li><a href="#item11">11. 割り算（/）</a></li>
 <li><a href="#item12">12. 余り（%）</a></li>
+<li><a href="#quiz3">まとめ問題</a></li>
 </ul></div>
 <div class="toc-step"><a class="toc-head" href="#sec4">STEP 4：処理を制御する</a>
 <ul>
@@ -39,6 +42,7 @@
 <li><a href="#item14">14. 条件分岐（switch）</a></li>
 <li><a href="#item15">15. 繰り返し（for）</a></li>
 <li><a href="#item16">16. 繰り返し（while）</a></li>
+<li><a href="#quiz4">まとめ問題</a></li>
 </ul></div>
 <div class="toc-step"><a class="toc-head" href="#sec5">STEP 5：データをまとめる</a>
 <ul>
@@ -46,6 +50,7 @@
 <li><a href="#item18">18. List</a></li>
 <li><a href="#item19">19. クラス</a></li>
 <li><a href="#item20">20. インスタンス</a></li>
+<li><a href="#quiz5">まとめ問題</a></li>
 </ul></div>
 <div class="toc-step"><a class="toc-head" href="#sec6">STEP 6：処理をまとめる</a>
 <ul>
@@ -53,6 +58,7 @@
 <li><a href="#item22">22. 引数</a></li>
 <li><a href="#item23">23. 戻り値</a></li>
 <li><a href="#item24">24. アクセス修飾子</a></li>
+<li><a href="#quiz6">まとめ問題</a></li>
 </ul></div>
 <div class="toc-step"><a class="toc-head" href="#sec7">STEP 7：Unityで使うC#</a>
 <ul>
@@ -62,6 +68,7 @@
 <li><a href="#item28">28. Component</a></li>
 <li><a href="#item29">29. Transform</a></li>
 <li><a href="#item30">30. GetComponent</a></li>
+<li><a href="#quiz7">まとめ問題</a></li>
 </ul></div>
 </nav>
 <p>はじめて Unity でプログラムを書く人のためのページです。C# の基本を、HP・ダメージ・スコアなど、<strong>ゲームでよく使う例</strong>で説明します。</p>
@@ -69,6 +76,7 @@
 <p class="note-title">補足</p>
 <p>STEP 2 からは、コードの中の用語に<strong>番号と色</strong>が付いています。コードのすぐ下にある、同じ番号の説明を見てください。</p>
 </div>
+<p>各 STEP の最後には、3択の<strong>まとめ問題</strong>があります。選択肢を押すと、正解かどうかが分かります。</p>
 <hr />
 <h2 id="sec1">STEP 1：プログラミングの基本</h2>
 <div class="note note-point">
@@ -168,6 +176,47 @@ public class <mark class="ct-mark ct-1" data-n="1">Player</mark> : MonoBehaviour
 <p class="note-title">注意</p>
 <p>記号や英字は<strong>半角</strong>で書きます。大文字と小文字は別の文字として扱われます(<code>debug.log</code> と書くとエラーになります)。</p>
 </div>
+<h3 id="quiz1">まとめ問題</h3>
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問1</span>C# とは何ですか？</p>
+<ol class="quiz-choices">
+<li><span>絵を描くためのアプリ</span></li>
+<li><span>プログラムを書くための言葉</span></li>
+<li><span>ゲームを配信するサイト</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p>C# はプログラミング言語の1つです。Unity では、ゲームの動きを C# で書きます。</p></details>
+</div>
+
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問2</span>プログラムの指示は、ふつうどの順番で実行されますか？</p>
+<ol class="quiz-choices">
+<li><span>上から順番に</span></li>
+<li><span>下から順番に</span></li>
+<li><span>毎回ばらばらに</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p>コンピューターは、書かれた指示を上から順番に実行します。順番を間違えると、結果も変わります。</p></details>
+</div>
+
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問3</span>「敵に当たったら HP を減らす」という動きを決めるのはどれですか？</p>
+<ol class="quiz-choices">
+<li><span>Hierarchy ウィンドウ</span></li>
+<li><span>Project ウィンドウ</span></li>
+<li><span>C# で書いたスクリプト</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p>「いつ・何が・どうなるか」を決めるのは C# です。2つのウィンドウは、物やファイルの一覧を見る場所です。</p></details>
+</div>
+
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問4</span>スクリプトを書いて保存しました。動かすために、再生の前にすることはどれですか？</p>
+<ol class="quiz-choices">
+<li><span>Console に文字を入力する</span></li>
+<li><span>ゲームの中の物に付ける</span></li>
+<li><span>スクリプトの名前を消す</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p>スクリプトは、Hierarchy の物に付けると動きます。作っただけでは実行されません。</p></details>
+</div>
+
 <hr />
 <h2 id="sec2">STEP 2：データを扱う</h2>
 <div class="note note-point">
@@ -230,6 +279,41 @@ Debug.Log(score);
 <p class="note-title">補足</p>
 <p><code>int</code> を書くのは、箱を作る最初の1回だけです。2回目からは <code>score = 50;</code> のように、名前だけを書きます。</p>
 </div>
+<h3 id="quiz2">まとめ問題</h3>
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問1</span>変数の説明として、正しいのはどれですか？</p>
+<ol class="quiz-choices">
+<li><span>値を入れておく、名前付きの箱</span></li>
+<li><span>計算に使う記号</span></li>
+<li><span>同じ処理をくり返す命令</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p><code>int hp = 100;</code> なら、<code>hp</code> という名前の箱に <code>100</code> が入っています。</p></details>
+</div>
+
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問2</span>速さ <code>5.5</code> を入れる変数の作り方として、正しいのはどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>int speed = 5.5;</code></span></li>
+<li><span><code>string speed = 5.5f;</code></span></li>
+<li><span><code>float speed = 5.5f;</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p>小数には <code>float</code> を使い、数の後ろに <code>f</code> を付けます。<code>int</code> は整数、<code>string</code> は文字列の型なので、エラーになります。</p></details>
+</div>
+
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問3</span>Console に表示されるのはどれですか？</p>
+<pre tabindex="0"><code>int score = 10;
+score = 30;
+Debug.Log(score);
+</code></pre>
+<ol class="quiz-choices">
+<li><span><code>10</code></span></li>
+<li><span><code>30</code></span></li>
+<li><span><code>40</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p><code>=</code> は「右の値を左の箱に入れる」という意味です。前の <code>10</code> は消えて <code>30</code> に置き換わります。足し算にはなりません。</p></details>
+</div>
+
 <hr />
 <h2 id="sec3">STEP 3：四則演算</h2>
 <div class="note note-point">
@@ -382,6 +466,67 @@ Debug.Log(score);
 </tbody>
 </table>
 </details>
+<h3 id="quiz3">まとめ問題</h3>
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問1</span>Console に表示されるのはどれですか？</p>
+<pre tabindex="0"><code>int hp = 40;
+hp = hp + 25;
+Debug.Log(hp);
+</code></pre>
+<ol class="quiz-choices">
+<li><span><code>65</code></span></li>
+<li><span><code>40</code></span></li>
+<li><span><code>25</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p>40 + 25 の結果を、<code>hp</code> に入れ直しています。</p></details>
+</div>
+
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問2</span><code>hp</code> から <code>damage</code> を引いて、<code>hp</code> を減らす書き方はどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>hp = damage - hp;</code></span></li>
+<li><span><code>hp - damage;</code></span></li>
+<li><span><code>hp = hp - damage;</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p>引いた結果を <code>hp</code> に入れ直します。<code>hp - damage;</code> だけでは、結果の入れ先がないのでエラーになります。</p></details>
+</div>
+
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問3</span>攻撃力 <code>attack</code> を3倍にする式はどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>attack × 3</code></span></li>
+<li><span><code>attack * 3</code></span></li>
+<li><span><code>attack % 3</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p>掛け算の記号は <code>*</code> です。<code>×</code> はプログラムでは使えません。<code>%</code> は余りを出す記号です。</p></details>
+</div>
+
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問4</span>Console に表示されるのはどれですか？</p>
+<pre tabindex="0"><code>int a = 9 / 2;
+Debug.Log(a);
+</code></pre>
+<ol class="quiz-choices">
+<li><span><code>4.5</code></span></li>
+<li><span><code>5</code></span></li>
+<li><span><code>4</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p>整数どうしの割り算では、小数点以下が消えます。四捨五入ではないので、<code>5</code> にもなりません。</p></details>
+</div>
+
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問5</span>Console に表示されるのはどれですか？</p>
+<pre tabindex="0"><code>int rest = 10 % 4;
+Debug.Log(rest);
+</code></pre>
+<ol class="quiz-choices">
+<li><span><code>2</code></span></li>
+<li><span><code>2.5</code></span></li>
+<li><span><code>0</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p>10 ÷ 4 = 2 余り 2 です。<code>%</code> は余りを出すので、<code>2</code> になります。</p></details>
+</div>
+
 <hr />
 <h2 id="sec4">STEP 4：処理を制御する</h2>
 <div class="note note-point">
@@ -527,6 +672,73 @@ Debug.Log(score);
 <p class="note-title">注意</p>
 <p>条件がずっと正しいままだと、くり返しが終わらず、<strong>Unity が固まります</strong>(無限ループ)。while を書くときは、必ず終わるかを確かめ、再生する前にシーンを保存してください。</p>
 </div>
+<h3 id="quiz4">まとめ問題</h3>
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問1</span>Console に表示されるのはどれですか？</p>
+<pre tabindex="0"><code>int hp = 30;
+
+if (hp &lt;= 0)
+{
+    Debug.Log("ゲームオーバー");
+}
+else
+{
+    Debug.Log("まだ戦える");
+}
+</code></pre>
+<ol class="quiz-choices">
+<li><span>ゲームオーバー</span></li>
+<li><span>まだ戦える</span></li>
+<li><span>何も表示されない</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p><code>hp</code> は 30 なので、「0 以下」の条件は正しくありません。そのため <code>else</code> の中が実行されます。</p></details>
+</div>
+
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問2</span><code>switch</code> で、どの <code>case</code> にも合わないときに実行されるのはどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>break</code></span></li>
+<li><span><code>while</code></span></li>
+<li><span><code>default</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p><code>default</code> は「どれにも合わないとき」の行き先です。<code>break</code> は switch から抜ける命令です。</p></details>
+</div>
+
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問3</span>最後に表示される数はどれですか？</p>
+<pre tabindex="0"><code>for (int i = 0; i &lt; 4; i++)
+{
+    Debug.Log(i);
+}
+</code></pre>
+<ol class="quiz-choices">
+<li><span><code>3</code></span></li>
+<li><span><code>4</code></span></li>
+<li><span><code>5</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p><code>i</code> は 0 から始まり、4 より小さい間だけ続きます。表示されるのは 0・1・2・3 です。</p></details>
+</div>
+
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問4</span>敵を何回で倒せるかを数えます。Console に表示されるのはどれですか？</p>
+<pre tabindex="0"><code>int hp = 30;
+int count = 0;
+
+while (hp &gt; 0)
+{
+    hp = hp - 10;
+    count = count + 1;
+}
+Debug.Log(count);
+</code></pre>
+<ol class="quiz-choices">
+<li><span><code>2</code></span></li>
+<li><span><code>3</code></span></li>
+<li><span>終わらない(無限ループ)</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p>HP は 30 → 20 → 10 → 0 と減ります。3回で 0 になり、条件が正しくなくなるので終わります。</p></details>
+</div>
+
 <hr />
 <h2 id="sec5">STEP 5：データをまとめる</h2>
 <div class="note note-point">
@@ -668,6 +880,50 @@ Debug.Log(dragon.hp);
 <p class="note-title">注意</p>
 <p>STEP 7 で出てくる <code>MonoBehaviour</code> が付いたクラスは、<code>new</code> では作りません。物に付けると、Unity がインスタンスを作ってくれます。</p>
 </div>
+<h3 id="quiz5">まとめ問題</h3>
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問1</span>Console に表示されるのはどれですか？</p>
+<pre tabindex="0"><code>int[] scores = { 70, 85, 90 };
+Debug.Log(scores[1]);
+</code></pre>
+<ol class="quiz-choices">
+<li><span><code>70</code></span></li>
+<li><span><code>85</code></span></li>
+<li><span><code>90</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p>配列の番号は 0 から始まります。<code>[0]</code> が 70、<code>[1]</code> が 85 です。</p></details>
+</div>
+
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問2</span>List の <code>items</code> に「盾」を追加する書き方はどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>items.Count("盾");</code></span></li>
+<li><span><code>items.Remove("盾");</code></span></li>
+<li><span><code>items.Add("盾");</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p><code>Add</code> はいちばん後ろに追加します。<code>Remove</code> は取り除く命令、<code>Count</code> は入っている数です。</p></details>
+</div>
+
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問3</span>クラスをたとえると、どれが近いですか？</p>
+<ol class="quiz-choices">
+<li><span>設計図</span></li>
+<li><span>設計図から作った物</span></li>
+<li><span>番号順に並べた箱</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p>クラスは設計図です。設計図から作った物はインスタンス、番号順に並べた箱は配列のたとえです。</p></details>
+</div>
+
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問4</span><code>Enemy</code> クラスから、インスタンスを作る書き方はどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>Enemy slime = Enemy;</code></span></li>
+<li><span><code>Enemy slime = new Enemy();</code></span></li>
+<li><span><code>class slime = Enemy();</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p><code>new</code> を使うと、設計図から新しい物を作れます。</p></details>
+</div>
+
 <hr />
 <h2 id="sec6">STEP 6：処理をまとめる</h2>
 <div class="note note-point">
@@ -778,6 +1034,70 @@ public void Heal()
 <p class="note-title">補足</p>
 <p>迷ったら <code>private</code> にします。Inspector で数値を変えたいときは <code>[SerializeField] private</code>、ほかのスクリプトから呼びたいメソッドは <code>public</code> にします。</p>
 </div>
+<h3 id="quiz6">まとめ問題</h3>
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問1</span><code>Jump</code> メソッドを呼び出す書き方はどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>Jump;</code></span></li>
+<li><span><code>void Jump</code></span></li>
+<li><span><code>Jump();</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p>名前の後ろに <code>()</code> を付けると呼び出せます。<code>void</code> は、メソッドを作るときに書きます。</p></details>
+</div>
+
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問2</span>Console に表示されるのはどれですか？</p>
+<pre tabindex="0"><code>int hp = 100;
+
+void Start()
+{
+    TakeDamage(20);
+}
+
+void TakeDamage(int damage)
+{
+    hp = hp - damage;
+    Debug.Log(damage);
+}
+</code></pre>
+<ol class="quiz-choices">
+<li><span><code>20</code></span></li>
+<li><span><code>100</code></span></li>
+<li><span><code>80</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p>呼び出すときに渡した <code>20</code> が、引数の <code>damage</code> に入ります。表示しているのは <code>hp</code> ではなく <code>damage</code> です。</p></details>
+</div>
+
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問3</span>Console に表示されるのはどれですか？</p>
+<pre tabindex="0"><code>void Start()
+{
+    Debug.Log(Add(3, 4));
+}
+
+int Add(int a, int b)
+{
+    return a + b;
+}
+</code></pre>
+<ol class="quiz-choices">
+<li><span><code>34</code></span></li>
+<li><span><code>7</code></span></li>
+<li><span><code>0</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p><code>Add</code> は 3 + 4 の結果を <code>return</code> で返します。<code>Add(3, 4)</code> の所が <code>7</code> に置き換わります。</p></details>
+</div>
+
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問4</span>ほかのクラスからは使えないまま、Inspector で数値を調整したいときの書き方はどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>public float speed;</code></span></li>
+<li><span><code>[SerializeField] private float speed;</code></span></li>
+<li><span><code>private float speed;</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p><code>public</code> は、ほかのクラスからも変えられます。<code>private</code> だけだと、Inspector に表示されません。</p></details>
+</div>
+
 <hr />
 <h2 id="sec7">STEP 7：Unityで使うC#</h2>
 <div class="note note-point">
@@ -1009,8 +1329,69 @@ public class Jumper : MonoBehaviour
 <p class="note-title">補足</p>
 <p><code>GetComponent</code> は <code>Start</code> で1回だけ呼び、変数に入れて使い回します。<code>Update</code> で毎回呼ぶと、むだな処理が増えます。</p>
 </div>
+<h3 id="quiz7">まとめ問題</h3>
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問1</span>クラス名の後ろに <code>: MonoBehaviour</code> と書くと、何ができるようになりますか？</p>
+<ol class="quiz-choices">
+<li><span>スクリプトを物に付けられる</span></li>
+<li><span>計算が速くなる</span></li>
+<li><span>エラーが自動で直る</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p>MonoBehaviour の機能を受け継ぐと、スクリプトを物に付けて動かせます。<code>Start</code> や <code>Update</code> も、Unity が自動で呼んでくれます。</p></details>
+</div>
+
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問2</span>移動のように、毎フレーム続ける処理はどこに書きますか？</p>
+<ol class="quiz-choices">
+<li><span><code>Start</code></span></li>
+<li><span><code>using</code></span></li>
+<li><span><code>Update</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p><code>Update</code> は毎フレーム実行されます。<code>Start</code> は最初の1回だけなので、準備に使います。</p></details>
+</div>
+
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問3</span>このスクリプトが付いている物を消す(非表示にする)書き方はどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>gameObject.SetActive(true);</code></span></li>
+<li><span><code>gameObject.SetActive(false);</code></span></li>
+<li><span><code>gameObject.name;</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p><code>false</code> で消し、<code>true</code> で表示します。<code>name</code> は物の名前です。</p></details>
+</div>
+
+<div class="quiz" data-answer="1">
+<p class="quiz-q"><span class="quiz-no">問4</span>物が重力で落ちるようにする Component はどれですか？</p>
+<ol class="quiz-choices">
+<li><span>Rigidbody</span></li>
+<li><span>Transform</span></li>
+<li><span>Mesh Renderer</span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:A</b></p><p>Rigidbody を付けると、重力で落ちたり、ぶつかって動いたりします。Transform は位置・向き・大きさ、Mesh Renderer は表示を担当します。</p></details>
+</div>
+
+<div class="quiz" data-answer="3">
+<p class="quiz-q"><span class="quiz-no">問5</span>物の位置を表すのはどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>transform.rotation</code></span></li>
+<li><span><code>transform.localScale</code></span></li>
+<li><span><code>transform.position</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:C</b></p><p><code>position</code> が位置、<code>rotation</code> が向き、<code>localScale</code> が大きさです。</p></details>
+</div>
+
+<div class="quiz" data-answer="2">
+<p class="quiz-q"><span class="quiz-no">問6</span>物に付いている Rigidbody を取ってくる書き方はどれですか？</p>
+<ol class="quiz-choices">
+<li><span><code>AddComponent&lt;Rigidbody&gt;()</code></span></li>
+<li><span><code>GetComponent&lt;Rigidbody&gt;()</code></span></li>
+<li><span><code>SetActive(Rigidbody)</code></span></li>
+</ol>
+<details class="more quiz-answer"><summary>答えを見る</summary><p><b>正解:B</b></p><p><code>GetComponent</code> は、付いている Component を取ってきます。<code>AddComponent</code> は、新しく付ける命令です。</p></details>
+</div>
 </main>
 <footer>資料置き場</footer>
 <script src="../../assets/js/doc.js"></script>
+<script src="../../assets/js/quiz.js"></script>
 </body>
 </html>

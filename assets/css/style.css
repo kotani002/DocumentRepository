@@ -287,3 +287,24 @@
     .ct-mark::before { margin-right: 2px; }
     .code-term .ct-title, .ct-result, .ct-terms { padding-left: 10px; padding-right: 10px; }
   }
+
+  /* ---- 3択問題(:::quiz) ---- */
+  .quiz { margin: 1.2em 0 1.8em; padding: 14px 16px; border: 2px solid #bbdefb; border-radius: 10px; }
+  .quiz-q { margin: 0 0 10px; font-weight: bold; }
+  .quiz-no { display: inline-block; margin-right: 8px; padding: 0 10px; font-size: 0.88rem; color: #ffffff; background: var(--blue); border-radius: 1em; }
+  .quiz pre { margin: 0 0 12px; }
+  .quiz-choices { margin: 0; padding: 0; list-style: none; counter-reset: quiz; }
+  .quiz-choices li { margin: 8px 0; border: 2px solid #bbdefb; border-radius: 8px; background: #ffffff; counter-increment: quiz; overflow: hidden; }
+  .quiz-choices li:not(:has(button)), .quiz-choices button { display: block; width: 100%; min-height: 44px; padding: 8px 12px 8px 42px; position: relative; font: inherit; line-height: 1.6; text-align: left; color: var(--text); }
+  .quiz-choices button { border: 0; background: none; cursor: pointer; overflow-wrap: anywhere; }
+  .quiz-choices li:not(:has(button))::before, .quiz-choices button::before { content: counter(quiz, upper-alpha); position: absolute; left: 14px; font-weight: bold; color: var(--blue); }
+  .quiz-choices button:hover { background: var(--blue-light); }
+  .quiz-choices button:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+  .quiz-choices code { background: none; padding: 0; }
+  .quiz-choices li.is-ok { border-color: #2e7d32; background: #e8f5e9; }
+  .quiz-choices li.is-ng { border-color: #c62828; background: #ffebee; }
+  .quiz-message { margin: 0; font-weight: bold; }
+  .quiz-message.is-ok { color: #1b5e20; }
+  .quiz-message.is-ng { color: #b71c1c; }
+  .quiz details.quiz-answer { margin: 10px 0 0; }
+  .quiz-answer p { margin-top: 10px; margin-bottom: 10px; }
