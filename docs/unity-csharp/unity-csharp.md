@@ -1106,6 +1106,65 @@ public class Mover : MonoBehaviour
 | `transform.rotation` | 向き |
 | `transform.localScale` | 大きさ |
 
+#### localとは？
+
+**「親から見て」という意味**です。Hierarchy で、物を別の物の中に入れると、外側が**親**、内側が**子**になります。
+
+![親から見た位置と、世界の原点から見た位置](images/transform_local.svg)
+
+| 書き方 | どこから見た位置? | 図の子の値 |
+|---|---|---|
+| `transform.position` | 世界の原点から(ワールド) | 12 |
+| `transform.localPosition` | 親から(ローカル) | 2 |
+
+親が動くと、子もいっしょに動きます。このとき、子の `position` は変わりますが、`localPosition` は変わりません。
+
+次のコードを試すときは、空の GameObject の中に Cube を入れ、**Cube(子)** にスクリプトを付けます。
+
+:::code 親から見て、右に2の所に置く
+using UnityEngine;
+
+public class Child : MonoBehaviour
+{
+    void Start()
+    {
+        [[1:transform.parent]].position =
+            new Vector3(10f, 0f, 0f);
+        transform.[[2:localPosition]] =
+            new Vector3(2f, 0f, 0f);
+
+        Debug.Log(transform.localPosition.x);
+        Debug.Log(transform.[[3:position]].x);
+    }
+}
+--- 結果
+2
+12
+--- 用語
+1 parent | 親の Transform。ここでは、親を 10 の所に置いている
+2 localPosition | 親から見た位置。親から右に 2 の所に置く
+3 position | 世界の原点から見た位置。10 + 2 で 12 になる
+:::
+
+:::note info
+Inspector の Transform に出ている数値は、**local の値**です。親がいない物は、`position` と `localPosition` が同じになります。
+:::
+
+:::more もっと知りたい人へ:向きと大きさの local
+
+向きと大きさにも、親から見た値があります。
+
+| | 世界から見た値 | 親から見た値 |
+|---|---|---|
+| 位置 | `position` | `localPosition` |
+| 向き | `rotation` | `localRotation` |
+| 大きさ | `lossyScale`(見るだけで、変えられない) | `localScale` |
+
+大きさを変えるときは `localScale` を使います。親の大きさを2倍にすると、子も2倍に見えます。
+
+位置が「10 + 2」のような足し算になるのは、親の向きと大きさが初期値のときです。親を回したり大きくしたりすると、子の位置もそれに合わせて変わります。
+:::
+
 ### 30. GetComponent
 
 **物に付いている Component を取ってくる命令**です。取ってきた Component は、変数に入れて使います。
