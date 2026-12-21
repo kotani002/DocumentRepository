@@ -27,7 +27,8 @@
    │  └─ images/           その資料で使う画像
    ├─ naze-nani-git/       「1.Gitの概念」(同じ構成)
    ├─ unity-csharp/        「1.Unity用のC#基礎」(同じ構成)
-   └─ unity-terms/         「2.Unityの基礎用語」(同じ構成)
+   ├─ unity-terms/         「2.Unityの基礎用語」(同じ構成)
+   └─ unity-cookie/        「3.クッキークリッカーを作ってみよう」(同じ構成)
 ```
 
 ## 新しい資料を追加する手順
