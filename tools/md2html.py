@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Markdown(:::note / :::more / :::anim / :::code / :::quiz / :::toc 記法つき)を、共通スタイルのHTMLに変換する。
+"""Markdown(:::note / :::more / :::anim / :::code / :::shot / :::quiz / :::toc 記法つき)を、共通スタイルのHTMLに変換する。
 
 使い方(リポジトリのルートで実行):
     python tools/md2html.py docs/git/git-study.md docs/git/index.html
@@ -121,6 +121,41 @@ def convert_code(src: str, store: list) -> str:
     return pattern.sub(repl, src)
 
 
+def convert_shot(src: str, store: list, base_dir: str) -> str:
+    """:::shot 画像 説明 ... ::: を、番号と枠を重ねた画面写真と、番号の説明に置き換える。
+
+    1行に1つ「番号 名前 @ 左,上,幅,高さ | 説明」と書く(位置は画像のピクセル)。
+    最後に ,L か ,R を付けると、番号の丸を枠の左の外側 / 右端に置く(文字に重なるとき用)。
+    """
+    pattern = re.compile(r"^:::shot[ \t]+(\S+)[ \t]+(.+?)[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
+
+    def repl(m):
+        path, alt, rows = m.groups()
+        size = image_size(os.path.join(base_dir, path))
+        if not size:
+            sys.exit(f"画面写真が読めません: {path}")
+        marks, terms = [], []
+        for row in rows.splitlines():
+            r = re.match(r"(\d) (.+?) @ ([\d.]+),([\d.]+),([\d.]+),([\d.]+)(?:,([LR]))? \| (.+)$", row)
+            if not r:
+                sys.exit(f"画面写真の説明の書き方が違います: {row}")
+            n, name, x, y, w, h, side, desc = r.groups()
+            x, y, w, h = float(x), float(y), float(w), float(h)
+            if x + w > size[0] or y + h > size[1]:
+                sys.exit(f"枠が画像からはみ出しています: {row}")
+            marks.append(f'<span class="shot-box ct-{n}{" shot-" + side.lower() if side else ""}" style="left:{x / size[0]:.2%};top:{y / size[1]:.2%};'
+                         f'width:{w / size[0]:.2%};height:{h / size[1]:.2%}"><i>{n}</i></span>')
+            terms.append(f'<li><span class="ct-num ct-{n}">{n}</span><div><b>{inline_md(name)}</b>'
+                         f'<span class="ct-desc">{inline_md(desc)}</span></div></li>')
+        store.append(f'<div class="shot">\n<div class="shot-view"><div class="shot-image" style="max-width:{size[0]}px">'
+                     f'<img src="{path}" alt="{html_lib.escape(alt)}" loading="lazy" decoding="async" '
+                     f'width="{size[0]}" height="{size[1]}">'
+                     + "".join(marks) + '</div></div>\n<ul class="ct-terms">\n' + "\n".join(terms) + "\n</ul>\n</div>")
+        return f'<div data-code-block="{len(store) - 1}"></div>'
+
+    return pattern.sub(repl, src)
+
+
 def render_quiz(no: int, inner: str) -> str:
     """選択問題を作る。正解の選択肢には [x] を付けておく。"""
     parts = re.split(r"^--- (コード|選択肢|解説)[ \t]*$", inner, flags=re.M)
@@ -211,7 +246,7 @@ def main(md_path: str, out_path: str) -> None:
 
     codes = []
     body = markdown.markdown(
-        convert_more(convert_anim(convert_notes(convert_quiz(convert_code(src, codes), codes)))),
+        convert_more(convert_anim(convert_notes(convert_quiz(convert_shot(convert_code(src, codes), codes, os.path.dirname(os.path.abspath(out_path))), codes)))),
         extensions=["tables", "fenced_code", "sane_lists", "md_in_html"],
     )
 
