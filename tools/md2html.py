@@ -188,22 +188,17 @@ def convert_quiz(src: str, store: list) -> str:
 
 
 def build_toc(body: str) -> str:
-    """:::toc を、h2(章)と「番号. 見出し」の h3 を並べた目次に置き換える。
+    """:::toc を、章(h2)だけを並べた目次に置き換える。
 
-    「### まとめ問題」も、章ごとに目次へ入れる。
+    章の中の「### 1. 見出し」と「### まとめ問題」は目次に出さないが、
+    直接リンクできるように id(item1、quiz1 など)を付けておく。
     """
     body = re.sub(r"<h3>(\d+)\. ", r'<h3 id="item\1">\1. ', body)
     n = iter(range(1, 1000))
     body = re.sub(r"<h3>まとめ問題</h3>", lambda m: f'<h3 id="quiz{next(n)}">まとめ問題</h3>', body)
-    out = ['<nav class="toc-steps" aria-label="目次">']
-    for sec in re.split(r'(?=<h2 id="sec\d+">)', body)[1:]:
-        sid, head = re.match(r'<h2 id="(sec\d+)">(.*?)</h2>', sec).groups()
-        out.append(f'<div class="toc-step"><a class="toc-head" href="#{sid}">{head}</a>\n<ul>')
-        for iid, name in re.findall(r'<h3 id="((?:item|quiz)\d+)">(.*?)</h3>', sec):
-            out.append(f'<li><a href="#{iid}">{name}</a></li>')
-        out.append("</ul></div>")
-    out.append("</nav>")
-    return body.replace("<p>:::toc</p>", "\n".join(out))
+    items = "\n".join(f'<li><a href="#{sid}">{head}</a></li>'
+                      for sid, head in re.findall(r'<h2 id="(sec\d+)">(.*?)</h2>', body))
+    return body.replace("<p>:::toc</p>", f'<ul class="toc-steps">\n{items}\n</ul>')
 
 
 def image_size(path: str):
