@@ -252,3 +252,38 @@
   @media (prefers-reduced-motion: reduce) {
     .anim-stage [data-k] { transition: none; }
   }
+
+  /* ---- 用語つきのコード(:::code) ---- */
+  .code-term { margin: 1.2em 0 1.6em; border: 2px solid #bbdefb; border-radius: 10px; overflow: hidden; background: #ffffff; }
+  .code-term .ct-title { margin: 0; padding: 6px 14px; font-size: 0.88rem; font-weight: bold; color: var(--blue-dark); background: var(--blue-light); }
+  .code-term pre { margin: 0; border-radius: 0; line-height: 2; }
+  .ct-comment { color: #a5c4dd; }
+  .ct-1 { --ct: #ffd54f; } .ct-2 { --ct: #90caf9; } .ct-3 { --ct: #a5d6a7; } .ct-4 { --ct: #f8bbd0; } .ct-5 { --ct: #d1c4e9; }
+  .ct-mark { padding: 2px 5px; color: #17212b; background: var(--ct); border-radius: 4px; font-weight: bold; }
+  /* 番号は CSS で出す(コードをコピーしても番号は入らない) */
+  .ct-mark::before { content: attr(data-n); display: inline-block; min-width: 1.45em; margin-right: 4px; font-size: 0.75em; line-height: 1.45; text-align: center; color: #ffffff; background: #17212b; border-radius: 1em; }
+  .ct-result { background: #f1f4f6; border-bottom: 1px solid #dbe3e8; padding: 8px 14px; }
+  .ct-result p { margin: 0; font-size: 0.78rem; font-weight: bold; color: #546e7a; }
+  .code-term .ct-result pre { padding: 0; color: #263238; background: none; border: 0; line-height: 1.6; }
+  .ct-terms { margin: 0; padding: 4px 14px; list-style: none; }
+  .ct-terms li { display: flex; gap: 10px; margin: 0; padding: 9px 0; }
+  .ct-terms li + li { border-top: 1px solid var(--blue-light); }
+  .ct-num { flex: none; width: 1.7em; height: 1.7em; margin-top: 2px; line-height: 1.7; text-align: center; font-size: 0.88rem; font-weight: bold; color: #17212b; background: var(--ct); border-radius: 50%; }
+  .ct-terms b { margin-right: 8px; }
+  .ct-desc { display: block; font-size: 0.94rem; line-height: 1.65; }
+
+  /* ---- 章ごとの目次(:::toc) ---- */
+  .toc-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+  .toc-step { border: 2px solid var(--blue-light); border-radius: 8px; padding: 10px 14px; }
+  .toc-step a { display: block; padding: 3px 0; line-height: 1.6; text-decoration: none; }
+  .toc-step a:hover { text-decoration: underline; }
+  .toc-step .toc-head { font-weight: bold; color: var(--blue-dark); }
+  .toc-step ul { margin: 0; padding-left: 0.6em; list-style: none; }
+  .toc-step li { margin: 0; }
+  @media (max-width: 640px) {
+    .code-term pre { padding: 12px 10px; }
+    .code-term pre code { font-size: 0.82rem; }
+    .ct-mark { padding: 2px 3px; }
+    .ct-mark::before { margin-right: 2px; }
+    .code-term .ct-title, .ct-result, .ct-terms { padding-left: 10px; padding-right: 10px; }
+  }
