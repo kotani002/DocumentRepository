@@ -13,10 +13,11 @@
 <main>
 <h2 id="toc">目次</h2>
 <ul class="toc-steps">
-<li><a href="#sec1">STEP 1：1つのスクリプトで作る</a></li>
-<li><a href="#sec2">STEP 2：ゴッドクラスの問題点</a></li>
-<li><a href="#sec3">STEP 3：1つのスクリプトの中で分ける</a></li>
-<li><a href="#sec4">STEP 4：別々のファイルに分ける</a></li>
+<li><a href="#sec1">下準備</a></li>
+<li><a href="#sec2">STEP 1：1つのスクリプトで作る</a></li>
+<li><a href="#sec3">STEP 2：ゴッドクラスの問題点</a></li>
+<li><a href="#sec4">STEP 3：1つのスクリプトの中で分ける</a></li>
+<li><a href="#sec5">STEP 4：別々のファイルに分ける</a></li>
 </ul>
 <p>クッキーを押すと枚数が増えるゲームを、<strong>2D プロジェクト</strong>で作ります。まず1つのスクリプトで動かし、そのあと、同じ動きのままコードを<strong>役割ごとに分けて</strong>いきます。</p>
 <div class="note note-info">
@@ -24,7 +25,19 @@
 <p>画面は Unity 6.3(英語表示)です。先に <a href="../unity-csharp/">1.Unity用のC#基礎</a> と <a href="../unity-terms/">2.Unityの基礎用語</a> を読んでおくと、進めやすくなります。</p>
 </div>
 <hr />
-<h2 id="sec1">STEP 1：1つのスクリプトで作る</h2>
+<h2 id="sec1">下準備</h2>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>ゲームで使うクッキーの画像を、先にダウンロードしておきます。</p>
+</div>
+<p><a class="download" href="images/cookie.png" download="cookie.png"><img src="images/cookie.png" alt="ゲームで使うクッキーの画像" width="512" height="512"><span>クッキーの画像をダウンロード</span></a></p>
+<p>ファイル名は <code>cookie.png</code> です。背景は透明なので、そのままゲームに使えます。</p>
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>ボタンを押しても保存できないときは、画像を<strong>右クリック</strong>(スマホは長押し)して保存してください。</p>
+</div>
+<hr />
+<h2 id="sec2">STEP 1：1つのスクリプトで作る</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>まずは、きれいに書くことより「動くこと」を目指します。</p>
@@ -57,8 +70,7 @@
 </ol>
 <h3 id="item3">3. クッキーの画像を入れる</h3>
 <ol>
-<li><a href="images/cookie.png" download>クッキーの画像(cookie.png)をダウンロード</a>する</li>
-<li>Unity の Project ウィンドウにドラッグして入れる</li>
+<li><a href="#sec1">下準備</a>でダウンロードした <code>cookie.png</code> を、Unity の Project ウィンドウにドラッグして入れる</li>
 <li>入れた画像を選び、Inspector を下のように設定する</li>
 <li>Inspector の下のほうにある <strong>Apply</strong> を押す</li>
 </ol>
@@ -273,7 +285,42 @@ public class CookieGame : MonoBehaviour
 </tr>
 </tbody>
 </table>
-<p>3 + (3 × 4) = 15 枚になれば成功です。<strong>この動きは、最後まで変わりません。</strong> 次の STEP からは、中のコードだけを整理します。</p>
+<p>3 + (3 × 4) = 15 枚になれば成功です。これでゲームは完成です。</p>
+<h3>STEP 1 の結論</h3>
+<p>ゲームは動きました。でも、<strong>1つのスクリプトの中に色々な機能を入れると、あとで不都合が起きてしまいます。</strong></p>
+<p>今の <code>CookieGame</code> には、データ・計算・画面の表示が全部入っています。このまま機能を足していくと、次のように困ります。</p>
+<ul>
+<li>どこに何が書いてあるか、分かりにくくなる</li>
+<li>1か所を直しただけで、ほかの機能まで動かなくなることがある</li>
+<li>何人かで作ると、同じファイルの編集がぶつかる</li>
+</ul>
+<div class="note note-point">
+<p class="note-title">ひとことで</p>
+<p>STEP 2 からは、この不都合を解消していきます。</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>STEP</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STEP 2</td>
+<td>何が問題なのかを、くわしく知る</td>
+</tr>
+<tr>
+<td>STEP 3</td>
+<td>1つのスクリプトの中で、役割ごとに分ける</td>
+</tr>
+<tr>
+<td>STEP 4</td>
+<td>役割ごとに、別々のファイルに分ける</td>
+</tr>
+</tbody>
+</table>
+<p>変えるのは、中のコードの整理だけです。<strong>ゲームの動きは、STEP 3 で分けても変わりません。</strong></p>
 <h3 id="quiz1">まとめ問題</h3>
 <div class="quiz" data-answer="3">
 <p class="quiz-q"><span class="quiz-no">問1</span><code>power</code> が 3 のとき、クッキーを2回押すと何枚増えますか？</p>
@@ -296,13 +343,15 @@ public class CookieGame : MonoBehaviour
 </div>
 
 <hr />
-<h2 id="sec2">STEP 2：ゴッドクラスの問題点</h2>
+<h2 id="sec3">STEP 2：ゴッドクラスの問題点</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
-<p>ゴッドクラスは、1つで何でもやってしまうクラスです。</p>
+<p>ゴッドクラスは、1つで何でもやってしまうクラスです。避けたほうがよい失敗です。</p>
 </div>
+<p>STEP 1 で書いたように、<strong>1つのクラスの中に色々な機能を実装してしまうこと</strong>を「<strong>ゴッドクラス</strong>」といいます。</p>
+<p>ゴッドクラスは、定番の<strong>アンチパターン(失敗の定番)</strong> です。多くの人が同じ失敗をして困ってきたので、名前が付いています。</p>
 <h3 id="item8">8. ゴッドクラスとは？</h3>
-<p><strong>たくさんの役割を1つに詰め込んだクラス</strong>のことです。英語の God Class から、「神クラス」とも呼ばれます。</p>
+<p>英語では God Class と書き、「神クラス」とも呼ばれます。「何でもできる神様」のように、<strong>たくさんの役割を1つに詰め込んだクラス</strong>です。</p>
 <p>STEP 1 の <code>CookieGame</code> を、役割ごとに色分けしてみます。</p>
 <div class="code-term">
 <p class="ct-title">CookieGame.cs(一部)</p>
@@ -376,7 +425,7 @@ public void OnUpgradeClick()
 </div>
 
 <hr />
-<h2 id="sec3">STEP 3：1つのスクリプトの中で分ける</h2>
+<h2 id="sec4">STEP 3：1つのスクリプトの中で分ける</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>ファイルは1つのまま、中身を「データ・内部処理・見た目処理」に分けます。</p>
@@ -815,7 +864,7 @@ public class CookieView
 </div>
 
 <hr />
-<h2 id="sec4">STEP 4：別々のファイルに分ける</h2>
+<h2 id="sec5">STEP 4：別々のファイルに分ける</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>役割ごとに分けてあるので、あとは切り取って、新しいファイルに移すだけです。</p>
