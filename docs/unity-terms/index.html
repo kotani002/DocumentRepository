@@ -3,38 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>【C#基礎が理解できた人向け】Unityの基礎用語</title>
+<title>2.Unityの基礎用語</title>
 <link rel="stylesheet" href="../../assets/css/style.css">
 <script src="../../assets/js/theme.js"></script>
 </head>
 <body>
-<header><div class="inner"><h1>【C#基礎が理解できた人向け】Unityの基礎用語</h1></div></header>
-<nav class="breadcrumb"><a href="../../">資料トップ</a> / 【C#基礎が理解できた人向け】Unityの基礎用語</nav>
+<header><div class="inner"><h1>2.Unityの基礎用語</h1></div></header>
+<nav class="breadcrumb"><a href="../../">資料トップ</a> / 2.Unityの基礎用語</nav>
 <main>
 <h2 id="toc">目次</h2>
-<ol>
-<li><a href="#sec1">Unity Editor</a></li>
-<li><a href="#sec2">Scene</a></li>
-<li><a href="#sec3">GameObject</a></li>
-<li><a href="#sec4">Component</a></li>
-<li><a href="#sec5">Transform</a></li>
-<li><a href="#sec6">Inspector</a></li>
-<li><a href="#sec7">Hierarchy</a></li>
-<li><a href="#sec8">Scene View / Game View</a></li>
-<li><a href="#sec9">Prefab</a></li>
-<li><a href="#sec10">Rigidbody</a></li>
-<li><a href="#sec11">Collider</a></li>
-<li><a href="#sec12">Material</a></li>
-<li><a href="#sec13">Asset</a></li>
-<li><a href="#sec14">Script</a></li>
-</ol>
+<ul class="toc-steps">
+<li><a href="#sec1">STEP 1：Unity Editor</a></li>
+<li><a href="#sec2">STEP 2：Scene</a></li>
+<li><a href="#sec3">STEP 3：GameObject</a></li>
+<li><a href="#sec4">STEP 4：Component</a></li>
+<li><a href="#sec5">STEP 5：Transform</a></li>
+<li><a href="#sec6">STEP 6：Inspector</a></li>
+<li><a href="#sec7">STEP 7：Hierarchy</a></li>
+<li><a href="#sec8">STEP 8：Scene View / Game View</a></li>
+<li><a href="#sec9">STEP 9：Prefab</a></li>
+<li><a href="#sec10">STEP 10：Rigidbody</a></li>
+<li><a href="#sec11">STEP 11：Collider</a></li>
+<li><a href="#sec12">STEP 12：Material</a></li>
+<li><a href="#sec13">STEP 13：Asset</a></li>
+<li><a href="#sec14">STEP 14：Script</a></li>
+</ul>
 <p>Unity でよく使う言葉を、<strong>実際の画面</strong>を見ながら覚えるページです。画面の<strong>番号と色</strong>は、すぐ下の説明と対応しています。</p>
 <div class="note note-info">
 <p class="note-title">補足</p>
-<p>画面は Unity 6.3(英語表示)です。ほかのバージョンでは、見た目や名前が少し違うことがあります。C# がはじめての人は、先に <a href="../unity-csharp/">Unity用のC#基礎</a> を読んでください。</p>
+<p>画面は Unity 6.3(英語表示)です。ほかのバージョンでは、見た目や名前が少し違うことがあります。C# がはじめての人は、先に <a href="../unity-csharp/">1.Unity用のC#基礎</a> を読んでください。</p>
 </div>
 <hr />
-<h2 id="sec1">1. Unity Editor</h2>
+<h2 id="sec1">STEP 1：Unity Editor</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Unity Editor は、ゲームを作るための作業画面です。</p>
@@ -56,7 +56,7 @@
 <p>再生中に Inspector などで変えた値は、<strong>再生を止めると元に戻ります</strong>。設定を変えるときは、再生が止まっているかを確かめてください。</p>
 </div>
 <hr />
-<h2 id="sec2">2. Scene</h2>
+<h2 id="sec2">STEP 2：Scene</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Scene は、ゲームの「場面」です。</p>
@@ -71,7 +71,7 @@
 
 <p>Scene に物を置いたら、<strong>Ctrl + S</strong>(Mac は Command + S)で保存します。保存していないと、Hierarchy の Scene 名に <code>*</code> が付きます。</p>
 <hr />
-<h2 id="sec3">3. GameObject</h2>
+<h2 id="sec3">STEP 3：GameObject</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>GameObject は、Scene に置く「物」です。</p>
@@ -88,7 +88,7 @@
 
 <p><strong>作り方:</strong> Hierarchy の何もない所を右クリック → 3D Object → Cube などを選びます。</p>
 <hr />
-<h2 id="sec4">4. Component</h2>
+<h2 id="sec4">STEP 4：Component</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Component は、GameObject に付ける「機能」です。</p>
@@ -99,8 +99,8 @@
 <ul class="ct-terms">
 <li><span class="ct-num ct-1">1</span><div><b>Transform</b><span class="ct-desc">位置・向き・大きさ。すべての物に付いている</span></div></li>
 <li><span class="ct-num ct-2">2</span><div><b>見た目</b><span class="ct-desc">Mesh Filter は形。2つ下の Mesh Renderer が、その形を画面に表示する</span></div></li>
-<li><span class="ct-num ct-3">3</span><div><b>Rigidbody</b><span class="ct-desc">重力で落ちるようになる(10章)</span></div></li>
-<li><span class="ct-num ct-4">4</span><div><b>自分で書いた Script</b><span class="ct-desc">スクリプトも Component の1つ(14章)</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>Rigidbody</b><span class="ct-desc">重力で落ちるようになる(STEP 10)</span></div></li>
+<li><span class="ct-num ct-4">4</span><div><b>自分で書いた Script</b><span class="ct-desc">スクリプトも Component の1つ(STEP 14)</span></div></li>
 <li><span class="ct-num ct-5">5</span><div><b>Add Component</b><span class="ct-desc">押すと、新しい Component を追加できる</span></div></li>
 </ul>
 </div>
@@ -110,7 +110,7 @@
 <p>名前の左のチェックを外すと、その Component だけを止められます。消さずに試したいときに便利です。</p>
 </div>
 <hr />
-<h2 id="sec5">5. Transform</h2>
+<h2 id="sec5">STEP 5：Transform</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Transform は、位置・向き・大きさを決める Component です。</p>
@@ -135,7 +135,7 @@
 </div>
 
 <hr />
-<h2 id="sec6">6. Inspector</h2>
+<h2 id="sec6">STEP 6：Inspector</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Inspector は、選んだ物の中身を見て、変える場所です。</p>
@@ -155,7 +155,7 @@
 <p>何も選んでいないと、Inspector は空になります。「設定が見えない」ときは、Hierarchy で物を選んでください。</p>
 </div>
 <hr />
-<h2 id="sec7">7. Hierarchy</h2>
+<h2 id="sec7">STEP 7：Hierarchy</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Hierarchy は、今の Scene にある物の一覧です。</p>
@@ -167,13 +167,13 @@
 <li><span class="ct-num ct-2">2</span><div><b>親</b><span class="ct-desc">ほかの物をまとめている物。▼ で開け閉めできる</span></div></li>
 <li><span class="ct-num ct-3">3</span><div><b>子</b><span class="ct-desc">親の中に入っている物。親を動かすと、いっしょに動く</span></div></li>
 <li><span class="ct-num ct-4">4</span><div><b>選んでいる物</b><span class="ct-desc">青くなる。その中身が Inspector に出る</span></div></li>
-<li><span class="ct-num ct-5">5</span><div><b>Prefab から作った物</b><span class="ct-desc">名前とアイコンが青くなる(9章)</span></div></li>
+<li><span class="ct-num ct-5">5</span><div><b>Prefab から作った物</b><span class="ct-desc">名前とアイコンが青くなる(STEP 9)</span></div></li>
 </ul>
 </div>
 
 <p>物を別の物の上にドラッグすると、<strong>親と子</strong>になります。</p>
 <hr />
-<h2 id="sec8">8. Scene View / Game View</h2>
+<h2 id="sec8">STEP 8：Scene View / Game View</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Scene View は「作る人の画面」、Game View は「遊ぶ人の画面」です。</p>
@@ -250,7 +250,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="sec9">9. Prefab</h2>
+<h2 id="sec9">STEP 9：Prefab</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Prefab は、GameObject の「ひな形」です。</p>
@@ -270,7 +270,7 @@
 <p>C# のクラスとインスタンスに似ています。Prefab が「設計図」、Scene に置いた物が「設計図から作った物」です。</p>
 </div>
 <hr />
-<h2 id="sec10">10. Rigidbody</h2>
+<h2 id="sec10">STEP 10：Rigidbody</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Rigidbody は、物に「重力や力で動くしくみ」を付ける Component です。</p>
@@ -288,7 +288,7 @@
 
 <div class="note note-warn">
 <p class="note-title">注意</p>
-<p>Rigidbody を付けただけでは、床をすり抜けて落ちます。止まるには、<strong>自分と床の両方に Collider</strong> が必要です(次の章)。</p>
+<p>Rigidbody を付けただけでは、床をすり抜けて落ちます。止まるには、<strong>自分と床の両方に Collider</strong> が必要です(次の STEP)。</p>
 </div>
 <details class="more">
 <summary>もっと知りたい人へ:スクリプトで動かすとき</summary>
@@ -296,7 +296,7 @@
 <p><code>Linear Damping</code> は、Unity 2022 までは <code>Drag</code> という名前です。</p>
 </details>
 <hr />
-<h2 id="sec11">11. Collider</h2>
+<h2 id="sec11">STEP 11：Collider</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Collider は、物の「当たり判定」を決める Component です。</p>
@@ -349,7 +349,7 @@
 <p><strong>Is Trigger の使い分け:</strong> 壁や床はチェックなし(ぶつかる)、コインやゴールはチェックあり(通り抜けて、触れたことが分かる)にします。スクリプトで当たったことを知るには、どちらかの物に Rigidbody も必要です。</p>
 </div>
 <hr />
-<h2 id="sec12">12. Material</h2>
+<h2 id="sec12">STEP 12：Material</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Material は、物の「色や質感」を決める素材です。</p>
@@ -376,7 +376,7 @@
 <p>1つの Material を何個もの物に使っていると、色を変えたときに<strong>全部の色が変わります</strong>。1つだけ変えたいときは、Material を別に作ります。</p>
 </div>
 <hr />
-<h2 id="sec13">13. Asset</h2>
+<h2 id="sec13">STEP 13：Asset</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Asset は、ゲームに使う「素材のファイル」です。</p>
@@ -418,7 +418,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="sec14">14. Script</h2>
+<h2 id="sec14">STEP 14：Script</h2>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>Script は、物の動きを C# で書いたファイルです。</p>
@@ -467,7 +467,7 @@ public class <mark class="ct-mark ct-1" data-n="1">Player</mark> : MonoBehaviour
 <p class="note-title">注意</p>
 <p>Inspector で変えた数値は、コードの数値(<code>3f</code>)より<strong>優先されます</strong>。コードを直しても変わらないときは、Inspector の値を確かめてください。</p>
 </div>
-<p>作り方や書き方は、<a href="../unity-csharp/">Unity用のC#基礎</a> の STEP 1 と STEP 7 で説明しています。</p>
+<p>作り方や書き方は、<a href="../unity-csharp/">1.Unity用のC#基礎</a> の STEP 1 と STEP 7 で説明しています。</p>
 </main>
 <footer>資料置き場</footer>
 <script src="../../assets/js/doc.js"></script>

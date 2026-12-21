@@ -2,19 +2,7 @@
 
 ## 目次
 
-1. 用語集
-2. commit とは
-3. branch とは
-4. push とは
-5. merge とは
-6. fetch と pull とは
-7. 逆 merge とは(相手の branch を取り込む)
-8. conflict とは
-9. branch 汚染とは
-10. 安全に試すコツ
-11. 過去の commit に巻き戻す方法
-12. GUIツール(GitHub Desktop・Sourcetree・TortoiseGit)の用語集
-13. 練習問題(reset と revert を GUI で試す)
+:::toc
 
 このページでは、コマンドの打ち方ではなく、**画面に出てくる名前の意味**が分かることを目指します。ボタンやメッセージに出てくる名前を見て、「何をするものか」が分かるようになりましょう。
 
@@ -26,7 +14,7 @@ Git の基本がまだの人は、先に [1.Gitの概念](../naze-nani-git/index
 
 ---
 
-## 1. 用語集
+## STEP 1：用語集
 
 :::note point
 まずは、下の8個を覚えれば大丈夫です。ほかの言葉は、出てきたときに確認します。
@@ -71,7 +59,7 @@ Git の基本がまだの人は、先に [1.Gitの概念](../naze-nani-git/index
 
 ---
 
-## 2. commit とは
+## STEP 2：commit とは
 
 :::note point
 commit は「今の状態をセーブする」こと。変更は **作業中のフォルダ → stage → 自分の PC の記録 → GitHub** の順に進みます。
@@ -118,7 +106,7 @@ commit するときは、**message(何をしたかの説明文)** を書きま�
 
 ---
 
-## 3. branch とは
+## STEP 3：branch とは
 
 :::note point
 branch は「記録の流れを分ける」仕組みです。main を安定版のまま残して、作業は別の branch で行います。
@@ -147,7 +135,7 @@ branch は、commit に付けた名前(しおりのようなもの)です。フ�
 
 ---
 
-## 4. push とは
+## STEP 4：push とは
 
 :::note point
 push は「自分の PC の commit を GitHub に送る」こと。送られるのは **commit 済みの内容だけ**です。
@@ -179,7 +167,7 @@ commit していない変更は送られません。送る単位は branch で�
 
 ---
 
-## 5. merge とは
+## STEP 5：merge とは
 
 :::note point
 merge は「別の branch を、今いる branch に取り込む」こと。**取り込まれる側(main)に移動してから**行います。
@@ -212,7 +200,7 @@ merge のしかたは、main 側に新しい commit があるかどうかで変�
 | commit の数 | 増えない | merge commit が1つ増える |
 
 :::note warn
-merge で変わるのは、今いる branch(merge 先)だけです。取り込んだ側の feature は変わりません。同じ場所を別々に変えていると conflict が起きます(「8. conflict とは」)。
+merge で変わるのは、今いる branch(merge 先)だけです。取り込んだ側の feature は変わりません。同じ場所を別々に変えていると conflict が起きます(「STEP 8：conflict とは」)。
 :::
 
 :::more もっと知りたい人へ:画面に出てくる名前
@@ -226,7 +214,7 @@ merge で変わるのは、今いる branch(merge 先)だけです。取り込�
 
 ---
 
-## 6. fetch と pull とは
+## STEP 6：fetch と pull とは
 
 :::note point
 fetch は「GitHub の更新を**見に行くだけ**」、pull は「見に行って、**作業中の branch に取り込む**」です。pull = fetch + merge。
@@ -261,7 +249,7 @@ fetch は「GitHub の更新を**見に行くだけ**」、pull は「見に行�
 | ahead of 'origin/main' by 1 commit | 手元のほうが1つ先に進んでいる。まだ push していない commit がある |
 
 :::note info
-迷ったら、まず fetch で確かめてから取り込むのが安全です。pull では、取り込み中に conflict が起きることがあります(「8. conflict とは」)。
+迷ったら、まず fetch で確かめてから取り込むのが安全です。pull では、取り込み中に conflict が起きることがあります(「STEP 8：conflict とは」)。
 :::
 
 :::more もっと知りたい人へ:fetch のあとの確認と、pull の merge commit
@@ -276,7 +264,7 @@ pull しても、手元に push していない commit がなければ fast-forw
 
 ---
 
-## 7. 逆 merge とは(相手の branch を取り込む)
+## STEP 7：逆 merge とは(相手の branch を取り込む)
 
 :::note point
 逆 merge は、**最新の main を、自分の branch に取り込む**こと。conflict を、自分の branch の上で早めに直せます。
@@ -308,7 +296,7 @@ pull しても、手元に push していない commit がなければ fast-forw
 | main を取り込む | merge | Branch → Merge into Current Branch → main を選ぶ | main を右クリック → Merge | Merge → main を選ぶ |
 
 :::note warn
-merge する前に、**自分の branch に切り替わっていること**を必ず確認します。main にいるまま実行すると、向きが逆になります。同じ場所を変えていると、逆 merge でも conflict が起きます(「8. conflict とは」)。
+merge する前に、**自分の branch に切り替わっていること**を必ず確認します。main にいるまま実行すると、向きが逆になります。同じ場所を変えていると、逆 merge でも conflict が起きます(「STEP 8：conflict とは」)。
 :::
 
 :::more もっと知りたい人へ:origin/main を直接取り込む・rebase
@@ -323,7 +311,7 @@ fetch したあとなら、`main` に切り替えずに、`origin/main` を自�
 
 ---
 
-## 8. conflict とは
+## STEP 8：conflict とは
 
 :::note point
 conflict は、エラーではなく「**ここは人が決めてください**」という Git からの確認です。
@@ -397,7 +385,7 @@ conflict を減らすには、作業を始める前に pull で最新にして�
 
 ---
 
-## 9. branch 汚染とは
+## STEP 9：branch 汚染とは
 
 :::note point
 branch 汚染は、入れたくないものが branch に混ざった状態です。**Pull Request で、merge する前に中身を確認**すれば防げます。
@@ -463,7 +451,7 @@ GitHub Desktop には untrack のメニューがないので、コマンドを�
 
 ---
 
-## 10. 安全に試すコツ
+## STEP 10：安全に試すコツ
 
 :::note point
 巻き戻しの前に、**バックアップ用の branch** を作っておきます。失敗しても、その branch の状態に戻せます。
@@ -475,7 +463,7 @@ GitHub Desktop には untrack のメニューがないので、コマンドを�
 
 ---
 
-## 11. 過去の commit に巻き戻す方法
+## STEP 11：過去の commit に巻き戻す方法
 
 :::note point
 **まだ push していなければ reset、push 済みなら revert** が目安です。
@@ -556,7 +544,7 @@ reflog の記録は一定期間(標準では約90日)で消えます。戻すな
 
 ---
 
-## 12. GUIツールの用語集
+## STEP 12：GUIツールの用語集
 
 :::note point
 ボタンの名前はツールごとに違っても、中でしていることは同じです。左の「Git の用語」が分かれば、どのツールでも迷いません。
@@ -596,7 +584,7 @@ Fork を使っている場合も、ボタンの名前は Sourcetree とほぼ同
 
 ---
 
-## 13. 練習問題(reset と revert を GUI で試す)
+## STEP 13：練習問題(reset と revert を GUI で試す)
 
 :::note point
 練習用の repository で、reset と revert を実際に試してみます。GitHub Desktop・Sourcetree・TortoiseGit のどれでも、同じ流れでできます。

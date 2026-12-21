@@ -1,31 +1,18 @@
-# 【C#基礎が理解できた人向け】Unityの基礎用語
+# 2.Unityの基礎用語
 
 ## 目次
 
-1. Unity Editor
-2. Scene
-3. GameObject
-4. Component
-5. Transform
-6. Inspector
-7. Hierarchy
-8. Scene View / Game View
-9. Prefab
-10. Rigidbody
-11. Collider
-12. Material
-13. Asset
-14. Script
+:::toc
 
 Unity でよく使う言葉を、**実際の画面**を見ながら覚えるページです。画面の**番号と色**は、すぐ下の説明と対応しています。
 
 :::note info
-画面は Unity 6.3(英語表示)です。ほかのバージョンでは、見た目や名前が少し違うことがあります。C# がはじめての人は、先に [Unity用のC#基礎](../unity-csharp/) を読んでください。
+画面は Unity 6.3(英語表示)です。ほかのバージョンでは、見た目や名前が少し違うことがあります。C# がはじめての人は、先に [1.Unity用のC#基礎](../unity-csharp/) を読んでください。
 :::
 
 ---
 
-## 1. Unity Editor
+## STEP 1：Unity Editor
 
 :::note point
 Unity Editor は、ゲームを作るための作業画面です。
@@ -47,7 +34,7 @@ Unity Editor は、ゲームを作るための作業画面です。
 
 ---
 
-## 2. Scene
+## STEP 2：Scene
 
 :::note point
 Scene は、ゲームの「場面」です。
@@ -63,7 +50,7 @@ Scene に物を置いたら、**Ctrl + S**(Mac は Command + S)で保存しま�
 
 ---
 
-## 3. GameObject
+## STEP 3：GameObject
 
 :::note point
 GameObject は、Scene に置く「物」です。
@@ -81,7 +68,7 @@ GameObject は、Scene に置く「物」です。
 
 ---
 
-## 4. Component
+## STEP 4：Component
 
 :::note point
 Component は、GameObject に付ける「機能」です。
@@ -92,8 +79,8 @@ GameObject は、付いている Component によって、できることが決�
 :::shot images/component.png Player に付いている Component の一覧
 1 Transform @ 4,108,467,112 | 位置・向き・大きさ。すべての物に付いている
 2 見た目 @ 24,226,447,24,L | Mesh Filter は形。2つ下の Mesh Renderer が、その形を画面に表示する
-3 Rigidbody @ 24,311,447,24,L | 重力で落ちるようになる(10章)
-4 自分で書いた Script @ 24,339,447,24,L | スクリプトも Component の1つ(14章)
+3 Rigidbody @ 24,311,447,24,L | 重力で落ちるようになる(STEP 10)
+4 自分で書いた Script @ 24,339,447,24,L | スクリプトも Component の1つ(STEP 14)
 5 Add Component @ 94,459,287,30,L | 押すと、新しい Component を追加できる
 :::
 
@@ -103,7 +90,7 @@ GameObject は、付いている Component によって、できることが決�
 
 ---
 
-## 5. Transform
+## STEP 5：Transform
 
 :::note point
 Transform は、位置・向き・大きさを決める Component です。
@@ -125,7 +112,7 @@ Scene View では、物に付いた**矢印**を引っぱって動かせます�
 
 ---
 
-## 6. Inspector
+## STEP 6：Inspector
 
 :::note point
 Inspector は、選んだ物の中身を見て、変える場所です。
@@ -144,7 +131,7 @@ Inspector は、選んだ物の中身を見て、変える場所です。
 
 ---
 
-## 7. Hierarchy
+## STEP 7：Hierarchy
 
 :::note point
 Hierarchy は、今の Scene にある物の一覧です。
@@ -155,14 +142,14 @@ Hierarchy は、今の Scene にある物の一覧です。
 2 親 @ 58,137,82,18,L | ほかの物をまとめている物。▼ で開け閉めできる
 3 子 @ 90,157,90,38,L | 親の中に入っている物。親を動かすと、いっしょに動く
 4 選んでいる物 @ 72,197,152,18,L | 青くなる。その中身が Inspector に出る
-5 Prefab から作った物 @ 72,217,160,58,L | 名前とアイコンが青くなる(9章)
+5 Prefab から作った物 @ 72,217,160,58,L | 名前とアイコンが青くなる(STEP 9)
 :::
 
 物を別の物の上にドラッグすると、**親と子**になります。
 
 ---
 
-## 8. Scene View / Game View
+## STEP 8：Scene View / Game View
 
 :::note point
 Scene View は「作る人の画面」、Game View は「遊ぶ人の画面」です。
@@ -198,7 +185,7 @@ Scene View は「作る人の画面」、Game View は「遊ぶ人の画面」�
 
 ---
 
-## 9. Prefab
+## STEP 9：Prefab
 
 :::note point
 Prefab は、GameObject の「ひな形」です。
@@ -220,7 +207,7 @@ C# のクラスとインスタンスに似ています。Prefab が「設計図�
 
 ---
 
-## 10. Rigidbody
+## STEP 10：Rigidbody
 
 :::note point
 Rigidbody は、物に「重力や力で動くしくみ」を付ける Component です。
@@ -236,7 +223,7 @@ Rigidbody は、物に「重力や力で動くしくみ」を付ける Component
 :::
 
 :::note warn
-Rigidbody を付けただけでは、床をすり抜けて落ちます。止まるには、**自分と床の両方に Collider** が必要です(次の章)。
+Rigidbody を付けただけでは、床をすり抜けて落ちます。止まるには、**自分と床の両方に Collider** が必要です(次の STEP)。
 :::
 
 :::more もっと知りたい人へ:スクリプトで動かすとき
@@ -248,7 +235,7 @@ Rigidbody を付けた物は、`transform` ではなく、`AddForce` などの *
 
 ---
 
-## 11. Collider
+## STEP 11：Collider
 
 :::note point
 Collider は、物の「当たり判定」を決める Component です。
@@ -278,7 +265,7 @@ Collider は、物の「当たり判定」を決める Component です。
 
 ---
 
-## 12. Material
+## STEP 12：Material
 
 :::note point
 Material は、物の「色や質感」を決める素材です。
@@ -302,7 +289,7 @@ Material は、物の「色や質感」を決める素材です。
 
 ---
 
-## 13. Asset
+## STEP 13：Asset
 
 :::note point
 Asset は、ゲームに使う「素材のファイル」です。
@@ -330,7 +317,7 @@ Asset の移動や名前の変更は、**Unity の中で**行います。Windows
 
 ---
 
-## 14. Script
+## STEP 14：Script
 
 :::note point
 Script は、物の動きを C# で書いたファイルです。
@@ -374,4 +361,4 @@ public class [[1:Player]] : MonoBehaviour
 Inspector で変えた数値は、コードの数値(`3f`)より**優先されます**。コードを直しても変わらないときは、Inspector の値を確かめてください。
 :::
 
-作り方や書き方は、[Unity用のC#基礎](../unity-csharp/) の STEP 1 と STEP 7 で説明しています。
+作り方や書き方は、[1.Unity用のC#基礎](../unity-csharp/) の STEP 1 と STEP 7 で説明しています。

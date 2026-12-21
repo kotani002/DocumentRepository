@@ -2,13 +2,7 @@
 
 ## 目次
 
-1. まず覚える12の言葉
-2. Git と GitHub の違い
-3. commit と push の違い
-4. stage の役割
-5. branch の仕組み
-6. 開発の始めから終わりまでの流れ
-7. Git を使うためのアプリ(GitHub Desktop・Sourcetree・Fork)
+:::toc
 
 Git を初めて使う人のためのページです。コマンドの打ち方ではなく、**言葉の意味**が分かることを目指します。
 
@@ -20,7 +14,7 @@ Git を初めて使う人のためのページです。コマンドの打ち方�
 
 ---
 
-## 1. まず覚える12の言葉
+## STEP 1：まず覚える12の言葉
 
 :::note point
 最初は、この12個だけ覚えれば大丈夫です。
@@ -54,7 +48,7 @@ Git を初めて使う人のためのページです。コマンドの打ち方�
 
 ---
 
-## 2. Git と GitHub の違い
+## STEP 2：Git と GitHub の違い
 
 :::note point
 Git は「自分の PC で記録する道具」、GitHub は「その記録をネットに預ける場所」です。
@@ -122,7 +116,7 @@ GitHub のような預け先は、ほかにもあります(GitLab、Bitbucket �
 
 ---
 
-## 3. commit と push の違い
+## STEP 3：commit と push の違い
 
 :::note point
 commit は「自分の PC にセーブ」、push は「そのセーブを GitHub に送る」です。
@@ -161,7 +155,7 @@ commit は小まめに、push はひと区切りついたときに、という�
 
 ---
 
-## 4. stage の役割
+## STEP 4：stage の役割
 
 :::note point
 stage は「セーブに入れるものを選ぶかご」です。かごに入れたファイルだけが commit されます。
@@ -210,7 +204,7 @@ GitHub Desktop などのアプリでは、ファイルの横の**チェックボ
 
 ---
 
-## 5. branch の仕組み
+## STEP 5：branch の仕組み
 
 :::note point
 branch は「セーブ枠を分けること」です。本編(main)をこわさずに、別の枠で新しいことを試せます。
@@ -281,7 +275,7 @@ GitHub Desktop では、変更があるまま切り替えると、「今の bran
 
 ---
 
-## 6. 開発の始めから終わりまでの流れ
+## STEP 6：開発の始めから終わりまでの流れ
 
 :::note point
 「コピーする → 枝を作る → セーブ → 送る → 確認してもらう → 合流」の順に進みます。
@@ -341,7 +335,7 @@ branch は、GitHub 上と自分の PC に別々にあります。GitHub 上の 
 
 ---
 
-## 7. Git を使うためのアプリ(GitHub Desktop・Sourcetree・Fork)
+## STEP 7：Git を使うためのアプリ(GitHub Desktop・Sourcetree・Fork)
 
 :::note point
 はじめての人には、GitHub Desktop がおすすめです。どのアプリを使っても、中でしていることは同じです。
