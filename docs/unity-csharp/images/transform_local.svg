@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" font-family="Meiryo, 'Hiragino Sans', 'Noto Sans JP', sans-serif" role="img" aria-label="親が10、子が親から2の所にいるとき、子のワールドの位置は12">
+  <rect x="1" y="1" width="478" height="268" rx="10" fill="#fff" stroke="#bbdefb" stroke-width="2"/>
+  <!-- ワールド -->
+  <text x="20" y="34" font-size="18" font-weight="bold" fill="#0d47a1">position:世界の原点から 12</text>
+  <path d="M40 54H436" stroke="#1565c0" stroke-width="4"/><path d="M448 54l-14-8v16z" fill="#1565c0"/>
+  <path d="M40 46V190M300 126V190M448 46V190" stroke="#90a4ae" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- ローカル -->
+  <text x="444" y="92" text-anchor="end" font-size="18" font-weight="bold" fill="#8a5a00">localPosition:親から 2</text>
+  <path d="M300 112H436" stroke="#f9a825" stroke-width="4"/><path d="M448 112l-14-8v16z" fill="#f9a825"/>
+  <!-- 物 -->
+  <rect x="274" y="138" width="52" height="52" rx="6" fill="#1565c0"/><text x="300" y="171" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">親</text>
+  <rect x="428" y="150" width="40" height="40" rx="6" fill="#f9a825"/><text x="448" y="177" text-anchor="middle" font-size="19" font-weight="bold" fill="#263238">子</text>
+  <!-- 目盛り -->
+  <path d="M20 190H470" stroke="#263238" stroke-width="3"/>
+  <circle cx="40" cy="190" r="6" fill="#263238"/>
+  <g font-size="18" font-weight="bold" fill="#263238" text-anchor="middle"><text x="40" y="220">0</text><text x="300" y="220">10</text><text x="448" y="220">12</text></g>
+  <text x="20" y="250" font-size="16" fill="#455a64">世界の原点</text>
+</svg>

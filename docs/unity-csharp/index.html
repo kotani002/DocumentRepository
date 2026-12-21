@@ -1293,6 +1293,96 @@ public class Mover : MonoBehaviour
 </tr>
 </tbody>
 </table>
+<h4>localとは？</h4>
+<p><strong>「親から見て」という意味</strong>です。Hierarchy で、物を別の物の中に入れると、外側が<strong>親</strong>、内側が<strong>子</strong>になります。</p>
+<div class="figure figure-fit"><picture><source media="(max-width: 640px)" srcset="images/transform_local_sp.svg"><img alt="親から見た位置と、世界の原点から見た位置" src="images/transform_local.svg" /></picture></div>
+<table>
+<thead>
+<tr>
+<th>書き方</th>
+<th>どこから見た位置?</th>
+<th>図の子の値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transform.position</code></td>
+<td>世界の原点から(ワールド)</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>transform.localPosition</code></td>
+<td>親から(ローカル)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>親が動くと、子もいっしょに動きます。このとき、子の <code>position</code> は変わりますが、<code>localPosition</code> は変わりません。</p>
+<p>次のコードを試すときは、空の GameObject の中に Cube を入れ、<strong>Cube(子)</strong> にスクリプトを付けます。</p>
+<div class="code-term">
+<p class="ct-title">親から見て、右に2の所に置く</p>
+<pre tabindex="0"><code>using UnityEngine;
+
+public class Child : MonoBehaviour
+{
+    void Start()
+    {
+        <mark class="ct-mark ct-1" data-n="1">transform.parent</mark>.position =
+            new Vector3(10f, 0f, 0f);
+        transform.<mark class="ct-mark ct-2" data-n="2">localPosition</mark> =
+            new Vector3(2f, 0f, 0f);
+
+        Debug.Log(transform.localPosition.x);
+        Debug.Log(transform.<mark class="ct-mark ct-3" data-n="3">position</mark>.x);
+    }
+}
+</code></pre>
+<div class="ct-result"><p>Console の表示</p><pre><code>2
+12
+</code></pre></div>
+<ul class="ct-terms">
+<li><span class="ct-num ct-1">1</span><div><b>parent</b><code>transform.parent</code><span class="ct-desc">親の Transform。ここでは、親を 10 の所に置いている</span></div></li>
+<li><span class="ct-num ct-2">2</span><div><b>localPosition</b><code>localPosition</code><span class="ct-desc">親から見た位置。親から右に 2 の所に置く</span></div></li>
+<li><span class="ct-num ct-3">3</span><div><b>position</b><code>position</code><span class="ct-desc">世界の原点から見た位置。10 + 2 で 12 になる</span></div></li>
+</ul>
+</div>
+
+<div class="note note-info">
+<p class="note-title">補足</p>
+<p>Inspector の Transform に出ている数値は、<strong>local の値</strong>です。親がいない物は、<code>position</code> と <code>localPosition</code> が同じになります。</p>
+</div>
+<details class="more">
+<summary>もっと知りたい人へ:向きと大きさの local</summary>
+<p>向きと大きさにも、親から見た値があります。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>世界から見た値</th>
+<th>親から見た値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>位置</td>
+<td><code>position</code></td>
+<td><code>localPosition</code></td>
+</tr>
+<tr>
+<td>向き</td>
+<td><code>rotation</code></td>
+<td><code>localRotation</code></td>
+</tr>
+<tr>
+<td>大きさ</td>
+<td><code>lossyScale</code>(見るだけで、変えられない)</td>
+<td><code>localScale</code></td>
+</tr>
+</tbody>
+</table>
+<p>大きさを変えるときは <code>localScale</code> を使います。親の大きさを2倍にすると、子も2倍に見えます。</p>
+<p>位置が「10 + 2」のような足し算になるのは、親の向きと大きさが初期値のときです。親を回したり大きくしたりすると、子の位置もそれに合わせて変わります。</p>
+</details>
 <h3 id="item30">30. GetComponent</h3>
 <p><strong>物に付いている Component を取ってくる命令</strong>です。取ってきた Component は、変数に入れて使います。</p>
 <p>このコードを試すときは、先に Add Component で <strong>Rigidbody</strong> を付けておきます。</p>
