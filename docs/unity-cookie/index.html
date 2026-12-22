@@ -6,6 +6,7 @@
 <title>3.クッキークリッカーを作ってみよう</title>
 <link rel="stylesheet" href="../../assets/css/style.css">
 <script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/phrase.js"></script>
 </head>
 <body>
 <header><div class="inner"><h1>3.クッキークリッカーを作ってみよう</h1></div></header>
@@ -383,22 +384,28 @@ public void OnUpgradeClick()
 <p>この大きさなら、まだ困りません。困るのは、お店・音・セーブなどを<strong>同じクラスに足し続けたとき</strong>です。小さいうちに、分け方を練習しておきます。</p>
 </div>
 <h3 id="item9">9. 3つの問題点</h3>
-<p><strong>問題1：何をしているクラスか、追いづらい</strong></p>
+<div class="problem problem-1">
+<p class="problem-title"><span>問題1</span>何をしているクラスか、追いづらい</p>
 <ul>
 <li>1つの処理を探すために、長いコードを全部読むことになる</li>
 <li>計算だけを試したくても、画面の文字まで用意しないと動かせない(<strong>テストが難しい</strong>)</li>
 <li>計算だけを別のゲームで使いたくても、取り出せない(<strong>再利用が難しい</strong>)</li>
 </ul>
-<p><strong>問題2：直したときの影響が見えにくい</strong></p>
+</div>
+<div class="problem problem-2">
+<p class="problem-title"><span>問題2</span>直したときの影響が見えにくい</p>
 <ul>
 <li>表示を直したつもりが、計算まで変えてしまうことがある</li>
 <li>どこまで確かめればよいか分からず、<strong>バグが入り込みやすい</strong></li>
 </ul>
-<p><strong>問題3：チームで編集がぶつかりやすい</strong></p>
+</div>
+<div class="problem problem-3">
+<p class="problem-title"><span>問題3</span>チームで編集がぶつかりやすい</p>
 <ul>
 <li>計算を直す人も、見た目を直す人も、同じファイルを編集する</li>
 <li>その結果、<strong>コンフリクト(競合)</strong> が起きやすくなる</li>
 </ul>
+</div>
 <div class="note note-info">
 <p class="note-title">補足</p>
 <p>コンフリクトは、同じ所を2人が別々に変えて、Git が自動でまとめられない状態です。直し方は <a href="../git/">2.Git入門</a> で説明しています。</p>
@@ -465,7 +472,7 @@ public void OnUpgradeClick()
 <div class="figure figure-fit"><picture><source media="(max-width: 640px)" srcset="images/roles_sp.svg"><img alt="CookieGameが、Logicに計算を頼み、結果をModelに入れ、Viewに表示を頼む流れ" src="images/roles.svg" /></picture></div>
 <p>一度に全部は変えません。<strong>1つ分けたら再生して、同じ動きかを確かめます。</strong></p>
 <h3 id="item11">11. データを分ける(Model)</h3>
-<p><strong>struct</strong> は、関係のある値をひとまとめにする入れ物です。<code>CookieGame</code> の <code>{ }</code> の<strong>外側(ファイルの一番下)</strong> に書きます。</p>
+<p><strong>struct</strong> は、関係のある値をひとまとめにする入れ物です(<a href="../unity-csharp/#item19">構造体の説明</a>)。<code>CookieGame</code> の <code>{ }</code> の<strong>外側(ファイルの一番下)</strong> に書きます。</p>
 <div class="code-term">
 <p class="ct-title">CookieGame.cs の一番下に追加</p>
 <pre tabindex="0"><code>public <mark class="ct-mark ct-1" data-n="1">struct</mark> CookieModel
@@ -1018,23 +1025,43 @@ public class CookieView
 
 <p><code>CookieGame</code> も <code>CookieView</code> も、<strong>1行も変えていません</strong>。クッキーを12枚ためて Upgrade を押すと、<code>Cookies: 2</code>、<code>+2 / click</code> になります。</p>
 <h3 id="item16">16. 問題はどう変わった？</h3>
-<p>STEP 2 で見た<strong>3つの問題点</strong>が、分けたことでどう直ったのかを確かめます。</p>
-<p><strong>問題1：何をしているクラスか、追いづらい</strong></p>
+<p>STEP 2 で見た<strong>3つの問題点</strong>が、分けたことでどう直ったのかを確かめます。色は、STEP 2 の問題と同じです。</p>
+<div class="problem problem-1">
+<p class="problem-title"><span>問題1</span>何をしているクラスか、追いづらい</p>
+<div class="problem-part">
+<p class="problem-label">分ける前</p>
+<p>計算も表示も <code>CookieGame</code> の中。探すには、全部読むしかなかった</p>
+</div>
+<div class="problem-part is-last">
+<p class="problem-label">分けたあと</p>
 <ul>
-<li><strong>分ける前：</strong> 計算も表示も <code>CookieGame</code> の中。探すには、全部読むしかなかった</li>
-<li><strong>分けたあと：</strong> 計算は <code>CookieLogic</code>、表示は <code>CookieView</code>。<strong>名前を見れば、開くファイルが分かる</strong></li>
-<li><code>CookieLogic</code> は画面の文字を使わないので、計算だけを<strong>テスト</strong>したり、別のゲームで<strong>再利用</strong>したりしやすくなった</li>
+<li>計算は <code>CookieLogic</code>、表示は <code>CookieView</code>。<strong>名前を見れば、開くファイルが分かる</strong></li>
+<li><code>CookieLogic</code> は画面の文字を使わないので、計算だけを<strong>テスト</strong>したり、別のゲームで<strong>再利用</strong>したりしやすい</li>
 </ul>
-<p><strong>問題2：直したときの影響が見えにくい</strong></p>
-<ul>
-<li><strong>分ける前：</strong> 計算と表示が隣どうし。片方を直すと、もう片方まで変えてしまうことがあった</li>
-<li><strong>分けたあと：</strong> 強化の値段をつけたとき、直したのは <code>CookieLogic</code> だけ。<strong>確かめる場所がしぼれるので、バグに気づきやすい</strong></li>
-</ul>
-<p><strong>問題3：チームで編集がぶつかりやすい</strong></p>
-<ul>
-<li><strong>分ける前：</strong> 計算を直す人も、見た目を直す人も、同じ <code>CookieGame.cs</code> を編集していた</li>
-<li><strong>分けたあと：</strong> 計算は <code>CookieLogic.cs</code>、見た目は <code>CookieView.cs</code>。<strong>別々のファイルなので、コンフリクトが起きにくい</strong></li>
-</ul>
+</div>
+</div>
+<div class="problem problem-2">
+<p class="problem-title"><span>問題2</span>直したときの影響が見えにくい</p>
+<div class="problem-part">
+<p class="problem-label">分ける前</p>
+<p>計算と表示が隣どうし。片方を直すと、もう片方まで変えてしまうことがあった</p>
+</div>
+<div class="problem-part is-last">
+<p class="problem-label">分けたあと</p>
+<p>強化の値段をつけたとき、直したのは <code>CookieLogic</code> だけ。<strong>確かめる場所がしぼれるので、バグに気づきやすい</strong></p>
+</div>
+</div>
+<div class="problem problem-3">
+<p class="problem-title"><span>問題3</span>チームで編集がぶつかりやすい</p>
+<div class="problem-part">
+<p class="problem-label">分ける前</p>
+<p>計算を直す人も、見た目を直す人も、同じ <code>CookieGame.cs</code> を編集していた</p>
+</div>
+<div class="problem-part is-last">
+<p class="problem-label">分けたあと</p>
+<p>計算は <code>CookieLogic.cs</code>、見た目は <code>CookieView.cs</code>。<strong>別々のファイルなので、コンフリクトが起きにくい</strong></p>
+</div>
+</div>
 <div class="note note-point">
 <p class="note-title">ひとことで</p>
 <p>役割ごとに分けると、「探しやすい・直しやすい・ぶつかりにくい」コードになります。</p>

@@ -21,6 +21,9 @@
     --red-text: #b71c1c;
     --green-bg: #e8f5e9;
     --green-text: #1b5e20;
+    --p1: #7b1fa2; --p1-bg: #f7eefb;
+    --p2: #c2185b; --p2-bg: #fdeef4;
+    --p3: #00796b; --p3-bg: #e6f5f3;
     --pre-bg: #0d2a4d;
     --header-bg: #1565c0;
     color-scheme: light;
@@ -45,6 +48,9 @@
     --red-text: #ff9e9e;
     --green-bg: #1b3524;
     --green-text: #93dba0;
+    --p1: #d9a5ee; --p1-bg: #2d2138;
+    --p2: #ff9dc0; --p2-bg: #391f2b;
+    --p3: #74d3c6; --p3-bg: #15332f;
     --pre-bg: #0a1420;
     --header-bg: #123a6b;
     color-scheme: dark;
@@ -196,6 +202,13 @@
 
   /* ---- スマホ・タブレット対応 ---- */
   main { overflow-wrap: break-word; }
+  /* 改行の位置:言葉の途中ではなく、文節の切れ目で改行する(画面の幅が変わっても同じ) */
+  body { word-break: auto-phrase; } /* phrase.js が動かないとき用 */
+  .phrase-js header h1, .phrase-js main { word-break: keep-all; overflow-wrap: break-word; } /* 切れ目は phrase.js が入れる */
+  h1, h2, h3 { text-wrap: balance; }
+  .phrase-js header h1 { min-width: 0; overflow-wrap: anywhere; } /* 長い題名でも、右上のボタンを画面の外に押し出さない */
+  p, li, td { text-wrap: pretty; } /* 最後の行に1文字だけ残るのを防ぐ */
+  pre, pre code { word-break: normal; overflow-wrap: normal; }
   .figure { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .figure img { margin: 12px auto; }
   @media (max-width: 700px) {
@@ -208,6 +221,8 @@
     header { padding: 20px 8px; }
     header .inner, main, .breadcrumb { padding-left: 12px; padding-right: 12px; }
     h1 { font-size: 1.35rem; }
+    header .inner { gap: 8px; }
+    @media (max-width: 400px) { h1 { font-size: 1.15rem; } } /* 長い題名も、言葉の切れ目で折り返せる大きさにする */
     h2 { font-size: 1.2rem; padding: 5px 10px; border-left-width: 6px; margin-top: 2em; }
     h3 { font-size: 1.05rem; }
     pre { padding: 10px 12px; font-size: 0.85rem; }
@@ -230,6 +245,21 @@
     .figure-photo img { width: 100%; max-width: 100%; margin: 8px auto; }
     .figure-photo::before { content: none; }
   }
+
+  /* 問題ごとに色が違うボックス(同じ番号は、ページのどこでも同じ色) */
+  .problem { margin: 1.4em 0; padding: 0 16px 10px; border: 2px solid var(--pc); border-radius: 10px; background: var(--surface); overflow: hidden; }
+  .problem-1 { --pc: var(--p1); --pc-bg: var(--p1-bg); }
+  .problem-2 { --pc: var(--p2); --pc-bg: var(--p2-bg); }
+  .problem-3 { --pc: var(--p3); --pc-bg: var(--p3-bg); }
+  .problem-title { display: flex; align-items: center; gap: 10px; margin: 0 -16px 12px; padding: 10px 16px; font-weight: bold; color: var(--pc); background: var(--pc-bg); }
+  .problem-title span { flex: none; padding: 2px 10px; border-radius: 999px; font-size: 0.88rem; color: var(--surface); background: var(--pc); }
+  .problem ul { margin: 0.4em 0; padding-left: 1.4em; }
+  .problem li::marker { color: var(--pc); }
+  .problem-part { margin: 10px 0; padding: 10px 14px; border-radius: 8px; background: var(--soft-2); }
+  .problem-part p { margin: 0.3em 0; }
+  .problem-part .problem-label { margin: 0 0 0.2em; font-size: 0.88rem; font-weight: bold; color: var(--muted); }
+  .problem-part.is-last { background: var(--pc-bg); }
+  .problem-part.is-last .problem-label { color: var(--pc); }
 
   /* 素材のダウンロード(画像とボタン) */
   .download { display: block; width: fit-content; margin: 1.4em auto; padding: 16px; text-align: center; text-decoration: none; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); }
@@ -326,7 +356,7 @@
   .ct-terms li { display: flex; gap: 10px; margin: 0; padding: 9px 0; }
   .ct-terms li + li { border-top: 1px solid var(--blue-light); }
   .ct-num { flex: none; width: 1.7em; height: 1.7em; margin-top: 2px; line-height: 1.7; text-align: center; font-size: 0.88rem; font-weight: bold; color: #17212b; background: var(--ct); border-radius: 50%; }
-  .ct-terms b { margin-right: 8px; }
+  .ct-terms b { margin-right: 8px; display: inline-block; } /* 名前とコードの間で改行できるようにする */
   .ct-desc { display: block; font-size: 0.94rem; line-height: 1.65; }
 
   /* ---- 章だけの目次(:::toc) ---- */
