@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Markdown(:::note / :::more / :::anim / :::code / :::shot / :::quiz / :::toc 記法つき)を、共通スタイルのHTMLに変換する。
+"""Markdown(:::note / :::more / :::anim / :::code / :::shot / :::quiz / :::problem / :::toc 記法つき)を、共通スタイルのHTMLに変換する。
 
 使い方(リポジトリのルートで実行):
     python tools/md2html.py docs/git/git-study.md docs/git/index.html
@@ -27,6 +27,29 @@ def convert_notes(src: str) -> str:
         return (f'<div class="note note-{kind}" markdown="1">\n'
                 f'<p class="note-title">{NOTE_LABELS[kind]}</p>\n\n'
                 f'{m.group(2)}\n\n</div>')
+
+    return pattern.sub(repl, src)
+
+
+def convert_problems(src: str) -> str:
+    """:::problem 番号 見出し ... ::: を、番号ごとに色が違うボックスに置き換える。
+
+    「--- 名前」の行で区切ると、名前の付いた枠に分かれる(例: 分ける前 / 分けたあと)。最後の枠だけに色が付く。
+    """
+    pattern = re.compile(r"^:::problem[ \t]+([1-3])[ \t]+(.+?)[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
+
+    def repl(m):
+        parts = re.split(r"^--- (.+?)[ \t]*$", m.group(3), flags=re.M)
+        out = [f'<div class="problem problem-{m.group(1)}" markdown="1">\n'
+               f'<p class="problem-title"><span>問題{m.group(1)}</span>{html_lib.escape(m.group(2))}</p>\n']
+        if parts[0].strip():
+            out.append(parts[0].strip("\n") + "\n")
+        for i in range(1, len(parts), 2):
+            last = " is-last" if i + 2 >= len(parts) else ""
+            out.append(f'<div class="problem-part{last}" markdown="1">\n'
+                       f'<p class="problem-label">{html_lib.escape(parts[i])}</p>\n\n'
+                       + parts[i + 1].strip("\n") + "\n\n</div>\n")
+        return "\n".join(out) + "\n</div>"
 
     return pattern.sub(repl, src)
 
@@ -241,7 +264,7 @@ def main(md_path: str, out_path: str) -> None:
 
     codes = []
     body = markdown.markdown(
-        convert_more(convert_anim(convert_notes(convert_quiz(convert_shot(convert_code(src, codes), codes, os.path.dirname(os.path.abspath(out_path))), codes)))),
+        convert_more(convert_anim(convert_problems(convert_notes(convert_quiz(convert_shot(convert_code(src, codes), codes, os.path.dirname(os.path.abspath(out_path))), codes))))),
         extensions=["tables", "fenced_code", "sane_lists", "md_in_html"],
     )
 
@@ -301,6 +324,7 @@ def main(md_path: str, out_path: str) -> None:
     css = os.path.relpath(os.path.join(ROOT, "assets", "css", "style.css"), out_dir).replace(os.sep, "/")
     js = os.path.relpath(os.path.join(ROOT, "assets", "js", "doc.js"), out_dir).replace(os.sep, "/")
     theme = os.path.relpath(os.path.join(ROOT, "assets", "js", "theme.js"), out_dir).replace(os.sep, "/")
+    phrase = theme.replace("theme.js", "phrase.js")
     anim = ""
     if 'class="anim"' in body:
         js_dir = os.path.relpath(os.path.join(ROOT, "assets", "js"), out_dir).replace(os.sep, "/")
@@ -319,6 +343,7 @@ def main(md_path: str, out_path: str) -> None:
 <title>{title}</title>
 <link rel="stylesheet" href="{css}">
 <script src="{theme}"></script>
+<script src="{phrase}"></script>
 </head>
 <body>
 <header><div class="inner"><h1>{title}</h1></div></header>
